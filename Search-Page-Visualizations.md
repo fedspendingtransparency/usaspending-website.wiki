@@ -2,7 +2,7 @@
 
 The Search page contains four main visualizations:
 
-- [[Spending Over Time|Search-Page-Visualizations/spendingOverTime]]
+- [[Spending Over Time|#spendingOverTime]]
 - [[Spending by|spendingByCategory]]
   - [[Budget Category|budgetCategory]]
   - [[Awarding or Funding Agency|agency]]
