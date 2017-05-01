@@ -24,6 +24,7 @@ When using `accounts/awards/total`, most award parameters will need to be prepen
 
 ## Spending Over Time
 ##### Unfiltered
+`/tas/categories/total/`
 Spending over time by default should show all spending, including non-award spending, both of which are aggregated within `/tas/categories/total/`.
 
 ```
@@ -37,6 +38,7 @@ Spending over time by default should show all spending, including non-award spen
 ```
 
 ##### Budget Filters
+`/tas/categories/total/`
 This endpoint utilizes File C linkage to apply budget filters to spending data. We use `/tas/categories/total/` because we want to search within both award and non-award spending.
 
 ```
@@ -73,6 +75,7 @@ This endpoint utilizes File C linkage to apply budget filters to spending data. 
 ```
 
 ##### Award Filters
+`/transactions/total/`
 Once award filters (anything that is not a budget filter) are applied, we can only search within awards, since that is the only place where the filter data exists. This requires an endpoint change to `/transactions/total/`. It is safe to use `/transactions/total/` because we are not grouping on a File C field, so there is no risk of multiple aggregations occurring.
 
 ```
@@ -93,6 +96,7 @@ Once award filters (anything that is not a budget filter) are applied, we can on
 ```
 
 ##### Both
+`/transactions/total/`
 Because award filters are included, we can only search within awards, which requires us to use `/transactions/total`.  It is safe to use `/transactions/total/` because we are not grouping on a File C field, so there is no risk of multiple aggregations occurring.
 
 ```
@@ -128,6 +132,7 @@ Because award filters are included, we can only search within awards, which requ
 ### Budget Category
 ---
 ##### Unfiltered
+`/tas/categories/total/`
 This visualization by default should group all spending (both award and non-award) by their budget function titles. We are using `/tas/categories/total/` because we want both award and non-award spending.
 
 ```
@@ -143,6 +148,7 @@ This visualization by default should group all spending (both award and non-awar
 ```
 
 ##### Budget Filters
+`/tas/categories/total/`
 We use `/tas/categories/total/` because we want to return spending for both award and non-award spending.
 
 ```
@@ -162,7 +168,8 @@ We use `/tas/categories/total/` because we want to return spending for both awar
 ```
 
 ##### Award Filters
-We use `/accounts/awards/total` because this endpoint provides linkage via File C to award-only spending, grouped by budget function. We are only searching within awards because award filters can only be applied to awards. We cannot use `/transactions/total/` because we are grouping on a File C field, which has the risk of multiple aggregations occurring in the `/transactions/total` endpoint but not on `/accounts/awards/total/`.
+`/accounts/awards/total/`
+We use `/accounts/awards/total/` because this endpoint provides linkage via File C to award-only spending, grouped by budget function. We are only searching within awards because award filters can only be applied to awards. We cannot use `/transactions/total/` because we are grouping on a File C field, which has the risk of multiple aggregations occurring in the `/transactions/total` endpoint but not on `/accounts/awards/total/`.
 
 ```
 {
@@ -184,6 +191,7 @@ We use `/accounts/awards/total` because this endpoint provides linkage via File 
 ```
 
 ##### Both
+`/accounts/awards/total/`
 We can only search within awards because award filters are included in this query (and we can only apply award filters to award spending). As a result, we will use `/accounts/awards/total/` just like in the Awards Filter query. We cannot use `/transactions/total/` because we are grouping on a File C field, which has the risk of multiple aggregations occurring in the `/transactions/total` endpoint but not on `/accounts/awards/total/`.
 
 ```
@@ -220,6 +228,7 @@ We can only search within awards because award filters are included in this quer
 ### Awarding or Funding Agency
 ---
 ##### Unfiltered
+`/transactions/total/`
 This visualization returns only award spending, grouped by Awarding Agency. It does not return non-award spending because Awarding Agency is an award filter - which can only be applied to awards. Awarding Agency is not a File C field and we are not applying File C filters, so we can safely use `/transactions/total/` without risk of multiple aggregations occurring.
 
 ```
@@ -235,6 +244,7 @@ This visualization returns only award spending, grouped by Awarding Agency. It d
 ```
 
 ##### Budget Filters
+`/accounts/awards/total/`
 This query utilizes the `/accounts/awards/total/` endpoint to take advantage of the endpoint's File C linkage in order to query using budget filters. We cannot use `/transactions/total/` because we are applying a File C filter, which may result in duplicate values being aggregated.
 
 ```
@@ -254,6 +264,7 @@ This query utilizes the `/accounts/awards/total/` endpoint to take advantage of 
 ```
 
 ##### Award Filters
+`/transactions/total/`
 This query utilizes `/transactions/total/` because it only needs award spending. This is because Awarding Agency is an award filter - which can only be applied to awards. Awarding Agency is not a File C field and we are not applying File C filters, so we can safely use `/transactions/total/` without risk of multiple aggregations occurring.
 
 ```
@@ -276,7 +287,8 @@ This query utilizes `/transactions/total/` because it only needs award spending.
 ```
 
 ##### Both
-Because budget filters are included the query, we use the `/accounts/awards/total` endpoint. We cannot use `/transactions/total/` because we are applying a File C filter, which may result in duplicate values being aggregated.
+`/accounts/awards/total/`
+Because budget filters are included the query, we use the `/accounts/awards/total/` endpoint. We cannot use `/transactions/total/` because we are applying a File C filter, which may result in duplicate values being aggregated.
 
 ```
 {
@@ -311,6 +323,7 @@ Because budget filters are included the query, we use the `/accounts/awards/tota
 ### Recipient
 ---
 ##### Unfiltered
+`/transactions/total/`
 This visualization returns only award spending, grouped by Recipient. It does not return non-award spending because Recipient is an award filter - which can only be applied to awards. Recipient is not a File C field and we are not applying File C filters, so we can safely use `/transactions/total/` without risk of multiple aggregations occurring.
 
 ```
@@ -326,6 +339,7 @@ This visualization returns only award spending, grouped by Recipient. It does no
 ```
 
 ##### Budget Filters
+`/accounts/awards/total/`
 This query utilizes the `/accounts/awards/total/` endpoint to take advantage of the endpoint's File C linkage in order to query using budget filters. We cannot use `/transactions/total/` because we are applying a File C filter, which may result in duplicate values being aggregated.
 
 ```
@@ -352,6 +366,7 @@ This query utilizes the `/accounts/awards/total/` endpoint to take advantage of 
 ```
 
 ##### Award Filters
+`/transactions/total/`
 This query utilizes `/transactions/total/` because it only needs award spending. This is because Recipient is an award filter - which can only be applied to awards. Recipient is not a File C field and we are not applying File C filters, so we can safely use `/transactions/total/` without risk of multiple aggregations occurring.
 
 ```
@@ -375,7 +390,8 @@ This query utilizes `/transactions/total/` because it only needs award spending.
 ```
 
 ##### Both
-Because budget filters are included the query, we use the `/accounts/awards/total` endpoint. We cannot use `/transactions/total/` because we are applying a File C filter, which may result in duplicate values being aggregated.
+`/accounts/awards/total/`
+Because budget filters are included the query, we use the `/accounts/awards/total/` endpoint. We cannot use `/transactions/total/` because we are applying a File C filter, which may result in duplicate values being aggregated.
 
 ```
 {
@@ -404,6 +420,7 @@ Because budget filters are included the query, we use the `/accounts/awards/tota
 ## [Spending by Geography](spendingByGeography)
 
 ##### Unfiltered
+`/transactions/total/`
 This visualization populates the map by returning award spending data, grouped by state code. This query only returns award data because place of performance and recipient location are award filters, which can only be applied to awards.
 
 ```
@@ -418,7 +435,8 @@ This visualization populates the map by returning award spending data, grouped b
 ```
 
 ##### Budget Filters
-This query returns award-only spending, with budget filters applied. It is safe to use `/transactions/total` because we are grouping only by place of performance or recipient location (which are not File C fields and thus won't be aggregated multiple times.)
+`/transactions/total/`
+This query returns award-only spending, with budget filters applied. It is safe to use `/transactions/total/` because we are grouping only by place of performance or recipient location (which are not File C fields and thus won't be aggregated multiple times.)
 
 ```
 {
@@ -436,7 +454,8 @@ This query returns award-only spending, with budget filters applied. It is safe 
 ```
 
 ##### Award Filters
-This query returns award-only spending, with budget filters applied. It is safe to use `/transactions/total` because we are grouping only by place of performance or recipient location (which are not File C fields and thus won't be aggregated multiple times.)
+`/transactions/total/`
+This query returns award-only spending, with budget filters applied. It is safe to use `/transactions/total/` because we are grouping only by place of performance or recipient location (which are not File C fields and thus won't be aggregated multiple times.)
 
 ```
 {
@@ -457,7 +476,8 @@ This query returns award-only spending, with budget filters applied. It is safe 
 ```
 
 ##### Both
-This query returns award-only spending, with budget filters applied. It is safe to use `/transactions/total` because we are grouping only by place of performance or recipient location (which are not File C fields and thus won't be aggregated multiple times.)
+`/transactions/total/`
+This query returns award-only spending, with budget filters applied. It is safe to use `/transactions/total/` because we are grouping only by place of performance or recipient location (which are not File C fields and thus won't be aggregated multiple times.)
 
 ```
 {
