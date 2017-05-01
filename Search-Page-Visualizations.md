@@ -2,13 +2,13 @@
 
 The Search page contains four main visualizations:
 
-- [[Spending Over Time|#spending-over-time]]
-- [[Spending by|spendingByCategory]]
-  - [[Budget Category|budgetCategory]]
-  - [[Awarding or Funding Agency|agency]]
+- [[Spending Over Time|spending-over-time]]
+- [[Spending by|spending-by-category]]
+  - [[Budget Category|budget-category]]
+  - [[Awarding or Funding Agency|awarding-or-funding-agency]]
   - [[Recipient|recipient]]
-- [[Spending by Geography|spendingByGeography]]
-- [[Spending by Award|spendingByAward]]
+- [[Spending by Geography|spending-by-geography]]
+- [[Spending by Award|spending-by-award]]
 
 The queries behind each of these visualizations are dependent on the combination of user-selected filters. There are two types of filters - Award and Budget. For the purpose of this document, Budget filters are defined as the below five filters, while Award filters are all other filters:
 
@@ -124,8 +124,8 @@ Because award filters are included, we can only search within awards, which requ
 }
 ```
 
-## [Spending by](spendingByCategory)
-### [Budget Category](budgetCategory)
+## Spending by Category
+### Budget Category
 ---
 ##### Unfiltered
 This visualization by default should group all spending (both award and non-award) by their budget function titles. We are using `/tas/categories/total/` because we want both award and non-award spending.
@@ -217,7 +217,7 @@ We can only search within awards because award filters are included in this quer
 ```
 
 ---
-### [Awarding or Funding Agency](agency)
+### Awarding or Funding Agency
 ---
 ##### Unfiltered
 This visualization returns only award spending, grouped by Awarding Agency. It does not return non-award spending because Awarding Agency is an award filter - which can only be applied to awards. Awarding Agency is not a File C field and we are not applying File C filters, so we can safely use `/transactions/total/` without risk of multiple aggregations occurring.
@@ -308,7 +308,7 @@ Because budget filters are included the query, we use the `/accounts/awards/tota
 ```
 
 ---
-### [Recipient](recipient)
+### Recipient
 ---
 ##### Unfiltered
 This visualization returns only award spending, grouped by Recipient. It does not return non-award spending because Recipient is an award filter - which can only be applied to awards. Recipient is not a File C field and we are not applying File C filters, so we can safely use `/transactions/total/` without risk of multiple aggregations occurring.
@@ -480,7 +480,7 @@ This query returns award-only spending, with budget filters applied. It is safe 
 }
 ```
 
-## [Spending by Award](spendingByAward)
+## Spending by Award
 ##### Unfiltered
 
 
