@@ -22,7 +22,7 @@ When using `/transactions/total`, File C fields will need to be prepended with `
 
 When using `accounts/awards/total`, most award parameters will need to be prepended with `award__`, with the exception of award parameters that begin with `award__financial_set__`, which can be queried without any prefix (because the prefix represents File C, which this endpoint represents).
 
-## [Spending Over Time](spendingOverTime)
+## [Spending Over Time](#spendingOverTime)
 ##### Unfiltered
 Spending over time by default should show all spending, including non-award spending, both of which are aggregated within `/tas/categories/total/`.
 
