@@ -3,12 +3,12 @@
 The Search page contains four main visualizations:
 
 - [[Spending Over Time|Search-Page-Visualizations#spending-over-time]]
-- [[Spending by|spending-by-category]]
-  - [[Budget Category|budget-category]]
-  - [[Awarding or Funding Agency|awarding-or-funding-agency]]
-  - [[Recipient|recipient]]
-- [[Spending by Geography|spending-by-geography]]
-- [[Spending by Award|spending-by-award]]
+- [[Spending by|Search-Page-Visualizations#spending-by-category]]
+  - [[Budget Category|Search-Page-Visualizations#budget-category]]
+  - [[Awarding or Funding Agency|Search-Page-Visualizations#awarding-or-funding-agency]]
+  - [[Recipient|Search-Page-Visualizations#recipient]]
+- [[Spending by Geography|Search-Page-Visualizations#spending-by-geography]]
+- [[Spending by Award|Search-Page-Visualizations#spending-by-award]]
 
 The queries behind each of these visualizations are dependent on the combination of user-selected filters. There are two types of filters - Award and Budget. For the purpose of this document, Budget filters are defined as the below five filters, while Award filters are all other filters:
 
