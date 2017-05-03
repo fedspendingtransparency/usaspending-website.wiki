@@ -4,8 +4,8 @@ The federal account page contains:
 
 * A [Sankey diagram](#sankey-and-narrative) and text narrative for the current fiscal year (not affected by filters)
 * [Spending Over Time](#spending-over-time)
-* Spending by Category
-* Spending by Award
+* [Spending by Category](#spending-by-category)
+* [Spending by Award](#spending-by-award)
 
 ## Sankey and Narrative
 The Sankey and text narrative do not respond to any filters.
@@ -420,4 +420,48 @@ You will need to perform this API call for these fields:
 
 ## Spending by Category
 
+POST `/tas/categories/total/`
+
+```
+{
+	"group": "program_activity__program_activity_name",
+	"field": "obligations_incurred_by_program_object_class_cpe",
+	"aggregate": "sum",
+	"order": ["-aggregate"],
+	"filters": [{
+		"field": "treasury_account__federal_account",
+		"operation": "equals",
+		"value": 2357
+	}],
+	"page": 1,
+	"limit": 5
+}
+```
+
+Group values:
+
+* `program_activity__program_activity_name` - Program Activity
+* `object_class__object_class_name` - Object class
+* `treasury_account__tas_rendering_label` - TAS
+
 ## Spending by Award
+
+POST `/awards/`
+
+```
+{
+	"page": 1,
+	"fields": ["id", "piid", "fain", "uri", "recipient", "period_of_performance_start_date", "period_of_performance_current_end_date", "total_obligation", "type_description", "funding_agency"],
+	"filters": [{
+		"field": "type",
+		"operation": "in",
+		"value": ["A", "B", "C", "D"]
+	}, {
+		"field": "financial_set__treasury_account__federal_account",
+		"operation": "equals",
+		"value": 2357
+	}],
+	"order": ["-total_obligation"],
+	"limit": 60
+}
+```
