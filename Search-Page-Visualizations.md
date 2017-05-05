@@ -7,6 +7,8 @@ The Search page contains four main visualizations:
   - [[Budget Category|Search-Page-Visualizations#budget-category]]
   - [[Awarding or Funding Agency|Search-Page-Visualizations#awarding-or-funding-agency]]
   - [[Recipient|Search-Page-Visualizations#recipient]]
+  - [[CFDA|Search-Page-Visualizations#cfda]]
+  - [[Industry Code|Search-Page-Visualizations#industry-code]]
 - [[Spending by Geography|Search-Page-Visualizations#spending-by-geography]]
 - [[Spending by Award|Search-Page-Visualizations#spending-by-award]]
 
@@ -432,6 +434,231 @@ Because budget filters are included the query, we use the `/accounts/awards/tota
 	"page":1,
 }
 ```
+
+---
+### CFDA
+---
+##### Unfiltered
+`/transactions/total/`
+
+This visualization returns only award spending, grouped by Recipient. It does not return non-award spending because Recipient is an award filter - which can only be applied to awards. Recipient is not a File C field and we are not applying File C filters, so we can safely use `/transactions/total/` without risk of multiple aggregations occurring.
+
+```
+{
+	"field":"federal_action_obligation",
+	"group":["assistance_data__cfda_number", "assistance_data__cfda_title"],
+	"order":["-aggregate"],
+	"aggregate":"sum",
+	"filters":[],
+	"limit":5,
+	"page":1
+}
+```
+
+##### Budget Filters
+`/accounts/awards/total/`
+
+This query utilizes the `/accounts/awards/total/` endpoint to take advantage of the endpoint's File C linkage in order to query using budget filters. We cannot use `/transactions/total/` because we are applying a File C filter, which may result in duplicate values being aggregated.
+
+```
+{
+	"field":"transaction_obligated_amount",
+	"group":["award__transaction__assistance_data__cfda_number", "award__transaction__assistance_data__cfda_title"],
+	"order":["-aggregate"],
+	"aggregate":"sum",
+	"filters":[
+		{
+			"field":"object_class__major_object_class",
+			"operation":"in",
+			"value":["40"]
+		},
+		{
+			"field":"object_class__major_object_class",
+			"operation":"in",
+			"value":["40"]
+		}
+	],
+	"limit":5,
+	"page":1,
+}
+```
+
+##### Award Filters
+`/transactions/total/`
+
+This query utilizes `/transactions/total/` because it only needs award spending. This is because Recipient is an award filter - which can only be applied to awards. Recipient is not a File C field and we are not applying File C filters, so we can safely use `/transactions/total/` without risk of multiple aggregations occurring.
+
+```
+{
+	"field":"federal_action_obligation",
+	"group":["assistance_data__cfda_number", "assistance_data__cfda_title"],
+	"order":["-aggregate"],
+	"aggregate":"sum",
+	"filters":[
+	{
+		"combine_method":"OR",
+		"filters":[{
+			"field":"federal_action_obligation",
+			"operation":"less_than_or_equal",
+			"value":1000000
+		}]
+	}],
+	"limit":5,
+	"page":1,
+}
+```
+
+##### Both
+`/accounts/awards/total/`
+
+Because budget filters are included the query, we use the `/accounts/awards/total/` endpoint. We cannot use `/transactions/total/` because we are applying a File C filter, which may result in duplicate values being aggregated.
+
+```
+{
+	"field":"transaction_obligated_amount",
+	"group":["award__transaction__assistance_data__cfda_number", "award__transaction__assistance_data__cfda_title"],
+	"order":["-aggregate"],
+	"aggregate":"sum",
+	"filters":[
+	{
+		"combine_method":"OR",
+		"filters":[{
+			"field":"award__total_obligation",
+			"operation":"less_than_or_equal",
+			"value":1000000
+		}]
+	},	{
+		"field":"object_class__major_object_class",
+		"operation":"in",
+		"value":["40"]
+	}],
+	"limit":5,
+	"page":1,
+}
+```
+
+
+---
+### Industry Codes
+---
+##### Unfiltered
+`/transactions/total/`
+
+This visualization returns only award spending, grouped by Recipient. It does not return non-award spending because Recipient is an award filter - which can only be applied to awards. Recipient is not a File C field and we are not applying File C filters, so we can safely use `/transactions/total/` without risk of multiple aggregations occurring.
+
+```
+{
+	"field":"federal_action_obligation",
+	"group":["contract_data__product_or_service_code"],
+	"order":["-aggregate"],
+	"aggregate":"sum",
+	"filters":[],
+	"limit":5,
+	"page":1
+}
+```
+
+For NAICS, group by:
+
+```
+["contract_data__naics", "contract_data__naics_description"]
+```
+
+##### Budget Filters
+`/accounts/awards/total/`
+
+This query utilizes the `/accounts/awards/total/` endpoint to take advantage of the endpoint's File C linkage in order to query using budget filters. We cannot use `/transactions/total/` because we are applying a File C filter, which may result in duplicate values being aggregated.
+
+```
+{
+	"field":"transaction_obligated_amount",
+	"group":["award__transaction__contract_data__product_or_service_code"],
+	"order":["-aggregate"],
+	"aggregate":"sum",
+	"filters":[
+		{
+			"field":"object_class__major_object_class",
+			"operation":"in",
+			"value":["40"]
+		},
+		{
+			"field":"object_class__major_object_class",
+			"operation":"in",
+			"value":["40"]
+		}
+	],
+	"limit":5,
+	"page":1,
+}
+```
+
+For NAICS, group by:
+
+```
+["award__transaction__contract_data__naics", "award__transaction__contract_data__naics_description"]
+```
+
+
+##### Award Filters
+`/transactions/total/`
+
+This query utilizes `/transactions/total/` because it only needs award spending. This is because Recipient is an award filter - which can only be applied to awards. Recipient is not a File C field and we are not applying File C filters, so we can safely use `/transactions/total/` without risk of multiple aggregations occurring.
+
+```
+{
+	"field":"federal_action_obligation",
+	"group":["contract_data__product_or_service_code"],
+	"order":["-aggregate"],
+	"aggregate":"sum",
+	"filters":[
+	{
+		"combine_method":"OR",
+		"filters":[{
+			"field":"federal_action_obligation",
+			"operation":"less_than_or_equal",
+			"value":1000000
+		}]
+	}],
+	"limit":5,
+	"page":1,
+}
+```
+
+##### Both
+`/accounts/awards/total/`
+
+Because budget filters are included the query, we use the `/accounts/awards/total/` endpoint. We cannot use `/transactions/total/` because we are applying a File C filter, which may result in duplicate values being aggregated.
+
+```
+{
+	"field":"transaction_obligated_amount",
+	"group":["award__transaction__contract_data__product_or_service_code"],
+	"order":["-aggregate"],
+	"aggregate":"sum",
+	"filters":[
+	{
+		"combine_method":"OR",
+		"filters":[{
+			"field":"award__total_obligation",
+			"operation":"less_than_or_equal",
+			"value":1000000
+		}]
+	},	{
+		"field":"object_class__major_object_class",
+		"operation":"in",
+		"value":["40"]
+	}],
+	"limit":5,
+	"page":1,
+}
+```
+
+For NAICS, group by:
+
+```
+["award__transaction__contract_data__naics", "award__transaction__contract_data__naics_description"]
+```
+
 
 ## [Spending by Geography](spendingByGeography)
 
