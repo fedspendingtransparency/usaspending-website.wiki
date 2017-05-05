@@ -8,7 +8,7 @@ The Search page contains four main visualizations:
   - [[Awarding or Funding Agency|Search-Page-Visualizations#awarding-or-funding-agency]]
   - [[Recipient|Search-Page-Visualizations#recipient]]
   - [[CFDA|Search-Page-Visualizations#cfda]]
-  - [[Industry Code|Search-Page-Visualizations#industry-code]]
+  - [[Industry Code|Search-Page-Visualizations#industry-codes]]
 - [[Spending by Geography|Search-Page-Visualizations#spending-by-geography]]
 - [[Spending by Award|Search-Page-Visualizations#spending-by-award]]
 
