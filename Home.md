@@ -72,6 +72,62 @@ A wiki for the beta version of USAspending.gov.
 * Update program activity lookup to include budget year and agency
 * Fix transaction <--> award mapping that was causing display of duplicate award records
 
+## April 5 2017
+
+### Website
+
+* Add homepage
+* Add account overview
+* Update search results _Spending By Award_ table to include grant-specific information
+* Update grant details to display Catalog of Federal Domestic Assistance (CFDA) information
+* Update contract details to display _Davis Bacon Act_
+* Update keyword search to search individual transactions instead of awards
+* Fix miscellaneous minor formatting and styling issues
+
+### API
+
+* Add caching for API requests
+* Add `financial_accounts/` endpoint
+* Add endpoints to surface spending by treasury account symbol/program activity/object class: `tas/balances/`, `tas/categories/`, and `tas/autocomplete`
+* Add `major_object_class` and `major_object_class_code` to serialized object class information
+* Update `tas/balances/` endpoint to return a single set of numbers per fiscal year
+* Update `submissions` to return reporting fiscal year and quarter
+* Update API documentation to be more beginner-friendly
+* Fix string search
+
+### Data Loads
+
+* Add caching to award load
+* Add federal account load process
+* Fix award update bug
+
+## March 22, 2017
+
+### Website
+
+* Add _Financial Systems Detail_ table to award page
+* Update visualizations to display by federal fiscal year instead of calendar year
+* Update search page filters to include award id, award amount, and keyword searches
+* Update contract details to display _IDV Type_, _IDC Type_, _IDV Agency Identifier_, and _Multiple or Single Award IDV_ information
+* Fix various formatting, style, and responsive design issues
+* Fix autocomplete search bugs
+* Fix award table sorting
+
+### API
+
+* Add `references/cfda/` endpoint to surface data from the Catalog of Federal Domestic Assistance (CFDA)
+* Add transaction obligation amount to financial accounts by awards data
+* Update `awards/` endpoint to include each award's most recent transaction
+* Update API docs to include a complete endpoint list, recipes, introduction for new users
+* Fix case sensitivity in string searches
+* Fix full text search regression
+* Fix performance issue caused by page metadata/pagination
+
+### Data Loads
+
+* Add updated version of agency list, including agency abbreviations
+* Add various performance fixes
+
 # Website Documentation
 
 ### [Search Page Visualizations](Search-Page-Visualizations)
