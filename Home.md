@@ -131,6 +131,35 @@ A wiki for the beta version of USAspending.gov.
 * Add updated version of agency list, including agency abbreviations
 * Add various performance fixes
 
+## March 3, 2017
+
+### Website
+
+* Add awarding and funding agency filters to search page
+* Add recipient filter to search page
+* Add visualizations to search page
+* Add hovers to _Spending by Geography_ map on search page
+* Add award contract page
+* Add analytics tracking
+* Add contract amount visualization
+* Fix label and formatting issues
+
+### API
+
+* Add a single `transactions/` endpoint that returns information common to all award types (contracts, grants, etc.)
+* Add an API landing page and style the API documentation
+* Add API request logging
+* Update `awards/` response to remove nested account activity. There is now a separate endpoint for retrieving that data: `financial_activities/award/`
+* Update `totals/` series of endpoints to handle aggregations by fiscal year
+
+### Data Loads
+
+* Add awarding agency to award mapping criteria
+* Update program activity and object class loads
+* Fix issue with updating a legal entity (_i.e._, award recipient) when it already exists
+* Fix date parsing error
+* Fix a loading issue caused by invalid states
+
 # Website Documentation
 
 ### [Search Page Visualizations](Search-Page-Visualizations)
