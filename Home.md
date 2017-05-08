@@ -2,7 +2,8 @@ A wiki for the beta version of USAspending.gov.
 
 # Vision Board
 
-* An easier-to-use API
+* USAspending API 2.0: simplified and friendlier to users without knowledge of the federal spending domain
+* Agency profile pages on the website
 
 # Upcoming Work
 
