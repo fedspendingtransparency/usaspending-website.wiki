@@ -4,6 +4,8 @@ A wiki for the beta version of USAspending.gov.
 
 * USAspending API 2.0: simplified and friendlier to users without knowledge of the federal spending domain
 * Agency profile pages on the website
+* Location search and mapping by congressional district, county, city
+* Smarter search that allows for easier searching across different facets (see [wireframe](http://k5ckfa.axshare.com/#g=1&p=search_results_v2&c=1), type 'edu' into search box)
 
 # Upcoming Work
 
