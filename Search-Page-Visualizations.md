@@ -5,7 +5,8 @@ The Search page contains four main visualizations:
 - [[Spending Over Time|Search-Page-Visualizations#spending-over-time]]
 - [[Spending by|Search-Page-Visualizations#spending-by-category]]
   - [[Budget Category|Search-Page-Visualizations#budget-category]]
-  - [[Awarding or Funding Agency|Search-Page-Visualizations#awarding-or-funding-agency]]
+  - [[Awarding Agency|Search-Page-Visualizations#awarding-agency]]
+  - [[Funding Agency|Search-Page-Visualizations#funding-agency]]
   - [[Recipient|Search-Page-Visualizations#recipient]]
   - [[CFDA|Search-Page-Visualizations#cfda]]
   - [[Industry Codes|Search-Page-Visualizations#industry-codes]]
@@ -235,7 +236,7 @@ We can only search within awards because award filters are included in this quer
 ```
 
 ---
-### Awarding or Funding Agency
+### Awarding Agency
 ---
 ##### Unfiltered
 `/transactions/total/`
@@ -308,6 +309,105 @@ Because budget filters are included the query, we use the `/accounts/awards/tota
 {
 	"field": "transaction_obligated_amount",
 	"group": "award__awarding_agency__toptier_agency__name",
+	"order": ["-aggregate"],
+	"aggregate": "sum",
+	"filters": [
+		{
+			"combine_method": "OR",
+			"filters": [{
+				"field": "transaction_obligated_amount",
+				"operation": "less_than_or_equal",
+				"value": 1000000
+			}]
+		}, {
+			"field"	: "award__type",
+			"operation": "in",
+			"value": ["A", "B", "C", "D"]
+		}, {
+			"field": "object_class__major_object_class",
+			"operation": "in",
+			"value": ["40"]
+		}
+	],
+	"limit": 5,
+	"page": 1
+}
+```
+
+---
+### Funding Agency
+---
+##### Unfiltered
+`/tas/categories/total/`
+
+This visualization by default should group all spending (both award and non-award) by their toptier Funding Agency names. We are using `/tas/categories/total/` because we want both award and non-award spending.
+
+```
+{
+	"field": "obligations_incurred_by_program_object_class_cpe",
+	"group": "treasury_account__agency_id",
+	"order": ["-aggregate"],
+	"aggregate": "sum",
+	"filters": [],
+	"limit": 5,
+	"page": 1
+}
+```
+
+##### Budget Filters
+`/tas/categories/total/`
+
+We use `/tas/categories/total/` because we want to return spending for both award and non-award spending.
+
+```
+{
+	"field": "obligations_incurred_by_program_object_class_cpe",
+	"group": "treasury_account__agency_id",
+	"order": ["-aggregate"],
+	"aggregate": "sum",
+	"filters": [{
+		"field": "object_class__major_object_class",
+		"operation": "in",
+		"value": ["40"]
+	}],
+	"limit": 5,
+	"page": 1
+}
+```
+
+##### Award Filters
+`/accounts/awards/total/`
+
+We use `/accounts/awards/total/` because this endpoint provides linkage via File C to award-only spending, grouped by Funding Agency. We are only searching within awards because award filters can only be applied to awards. We cannot use `/transactions/total/` because we are grouping on a File C field, which has the risk of multiple aggregations occurring in the `/transactions/total` endpoint but not on `/accounts/awards/total/`.
+
+```
+{
+	"field": "federal_action_obligation",
+	"group": "award__funding_agency__toptier_agency__name",
+	"order": ["-aggregate"],
+	"aggregate": "sum",
+	"filters": [{
+		"combine_method": "OR",
+		"filters": [{
+			"field": "federal_action_obligation",
+			"operation": "range",
+			"value": [1000000, 25000000]
+		}]
+	}],
+	"limit": 5,
+	"page": 1
+}
+```
+
+##### Both
+`/accounts/awards/total/`
+
+We can only search within awards because award filters are included in this query (and we can only apply award filters to award spending). As a result, we will use `/accounts/awards/total/` just like in the Awards Filter query. We cannot use `/transactions/total/` because we are grouping on a File C field, which has the risk of multiple aggregations occurring in the `/transactions/total` endpoint but not on `/accounts/awards/total/`.
+
+```
+{
+	"field": "transaction_obligated_amount",
+	"group": "award__funding_agency__toptier_agency__name",
 	"order": ["-aggregate"],
 	"aggregate": "sum",
 	"filters": [
