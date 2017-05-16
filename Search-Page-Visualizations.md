@@ -345,7 +345,7 @@ This visualization by default should group all spending (both award and non-awar
 ```
 {
 	"field": "obligations_incurred_by_program_object_class_cpe",
-	"group": "treasury_account__agency_id",
+	"group": "treasury_account__funding_toptier_agency__name",
 	"order": ["-aggregate"],
 	"aggregate": "sum",
 	"filters": [],
@@ -362,7 +362,7 @@ We use `/tas/categories/total/` because we want to return spending for both awar
 ```
 {
 	"field": "obligations_incurred_by_program_object_class_cpe",
-	"group": "treasury_account__agency_id",
+	"group": "treasury_account__funding_toptier_agency__name",
 	"order": ["-aggregate"],
 	"aggregate": "sum",
 	"filters": [{
@@ -382,17 +382,14 @@ We use `/accounts/awards/total/` because this endpoint provides linkage via File
 
 ```
 {
-	"field": "federal_action_obligation",
-	"group": "award__funding_agency__toptier_agency__name",
+	"field": "transaction_obligated_amount",
+	"group": "treasury_account__funding_toptier_agency__name",
 	"order": ["-aggregate"],
 	"aggregate": "sum",
 	"filters": [{
-		"combine_method": "OR",
-		"filters": [{
-			"field": "federal_action_obligation",
-			"operation": "range",
-			"value": [1000000, 25000000]
-		}]
+		field: "award__place_of_performance__location_country_code",
+		operation: "equals",
+		value: "USA"
 	}],
 	"limit": 5,
 	"page": 1
@@ -407,7 +404,7 @@ We can only search within awards because award filters are included in this quer
 ```
 {
 	"field": "transaction_obligated_amount",
-	"group": "award__funding_agency__toptier_agency__name",
+	"group": "treasury_account__funding_toptier_agency__name",
 	"order": ["-aggregate"],
 	"aggregate": "sum",
 	"filters": [
