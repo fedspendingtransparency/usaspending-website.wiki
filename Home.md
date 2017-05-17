@@ -16,6 +16,29 @@ A wiki for the beta version of USAspending.gov.
 
 # Release Log
 
+## May 17, 2017
+
+### Website
+
+* Add inline glossary and definitions
+* Add new spending visualizations: by awarding agency, recipient, industry classification, and Catalog of Federal Domestic Assistance
+* Add reason for modification to the contract table
+* Update styles
+* Update About page
+* Update result sort order of Agency search boxes
+* Update warning banner language to be more explicit about what data is available
+
+### API
+
+* Add endpoint to support the glossary: `/refereces/guide`
+* Improvements for test suite performance
+
+### Data Loads
+
+* Q2 2017 submission data has been added for Barry Goldwater Scholarship and Excellence In Education Foundation
+* Q2 2017 submission data has been updated for the Department of Justice, Department of Agriculture, and Department of Defense
+* Add data loader for glossary definitions
+
 ## May 3, 2017
 
 ### Website
