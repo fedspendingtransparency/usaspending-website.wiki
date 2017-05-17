@@ -30,7 +30,7 @@ A wiki for the beta version of USAspending.gov.
 
 ### API
 
-* Add endpoint to support the glossary: `/refereces/guide`
+* Add endpoint to support the glossary: `/references/guide`
 * Improvements for test suite performance
 
 ### Data Loads
