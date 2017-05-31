@@ -16,6 +16,31 @@ A wiki for the beta version of USAspending.gov.
 
 # Release Log
 
+## May 31, 2017
+
+### Website
+
+* Add a data download option to the award table on the search results page
+* Add a search box to the inline glossary
+* Add program activity filter to account page
+* Add Help and Community links to the home page
+* Update tool tip formatting on Spending Over Time Visualization
+* Update category names and formatting on recipient tree map
+* Update funding agency autocomplete to suppress subtier agencies
+
+### API
+
+* Add ability to download and store data in .csv format
+* Add `awarding_toptier_agency` and `funding_toptier_agency` to the `/tas` endpoint
+* Add `/recipients` endpoint
+* Add `/guide/autocomplete` endpoint
+* Update `field` parameter to accept nested fields
+
+### Data Loads
+
+* Performance improvements to the broker submission loader
+* Q2 2017 data has been updated for the Small Business Administration
+
 ## May 17, 2017
 
 ### Website
