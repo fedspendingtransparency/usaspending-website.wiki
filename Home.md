@@ -9,9 +9,13 @@ A wiki for the beta version of USAspending.gov.
 
 # Upcoming Work
 
-* Data downloads
+* Ability for user to add/remove columns in the award table
+* permalinks for a search
+* apply treatment for mobile/responsive view of filters 
+* Normalization of location search
+* Search/filter by CFDA program, NAICS, PSC, and contract pricing type
+* More detailed search by object class
 * Begin loading historic award transaction data from the current USAspending.gov
-* Integrate glossary into the website
 * Additional user testing on website search and filtering
 
 # Release Log
