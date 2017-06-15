@@ -20,6 +20,36 @@ A wiki for the beta version of USAspending.gov.
 
 # Release Log
 
+## June 14, 2017
+
+### Website
+
+* Allow adding, removing, and reordering columns in the award table
+* Add list view to home page map
+* Add per-capita view to home page map
+* Add category drill down to home page map
+* Fixed tooltip overflow off screen and display on Internet Explorer
+* Add error for results of Funding Agency autocomplete search that contain exclusively Sub-teir Funding Agencies
+* Add total spending metric to tooltip on home page map
+* Utilize new shared checkbox component
+* Fix checkbox filtering expanding automatically to show Sub-tiers when a top-tier box is checked
+* Add Wake and Navassa Islands to US Minor Outlying Islands
+* Update treemap of Budget Functions on home page with drill-down and tooltip capabilities
+* Add meta tags for more information in previews when linking via Facebook, Twitter, and Slack
+* Add support for creating a URL hash based on selected filters and populating filters based on a URL hash
+* Update home page map disclaimer
+
+### API
+
+* Update aggregate endpoints with additional options for handling null values
+* Add /references/filter/ endpoint to retrieve filtering options based on hash input
+* Add /references/hash/ endpoint to create hash based on filtering options as input
+* Removed ability to remove empty federal accounts in the TAS loader
+* Add v2 endpoints
+  * /award_spending/recipient to view spending by Recipient
+  * /award_spending/award_type to view spending by Award Type
+  * /financial_spending/object_class to view spending by Object Class
+
 ## May 31, 2017
 
 ### Website
