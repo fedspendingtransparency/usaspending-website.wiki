@@ -9,8 +9,6 @@ A wiki for the beta version of USAspending.gov.
 
 # Upcoming Work
 
-* Ability for user to add/remove columns in the award table
-* permalinks for a search
 * apply treatment for mobile/responsive view of filters 
 * Normalization of location search
 * Search/filter by CFDA program, NAICS, PSC, and contract pricing type
@@ -29,7 +27,7 @@ A wiki for the beta version of USAspending.gov.
 * Add per-capita view to home page map
 * Add category drill down to home page map
 * Fixed tooltip overflow off screen and display on Internet Explorer
-* Add error for results of Funding Agency autocomplete search that contain exclusively Sub-teir Funding Agencies
+* Add error for results of Funding Agency autocomplete search that contain exclusively Sub-tier Funding Agencies
 * Add total spending metric to tooltip on home page map
 * Utilize new shared checkbox component
 * Fix checkbox filtering expanding automatically to show Sub-tiers when a top-tier box is checked
