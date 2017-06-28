@@ -18,6 +18,17 @@ A wiki for the beta version of USAspending.gov.
 
 # Release Log
 
+## June 28, 2017
+
+* Minor object classes available as checkboxes underneath major object classes
+* Awarding Agency shown by default on Spending by Award table
+* Updated state filters to allow simple searches (e.g., "TX" for "Texas")
+* Corrected state code information for foreign locations
+* Added detailed information on the place of performance and recipient locations
+* Updated Federal Account autocomplete to allow the notation used in the placeholder
+* Updated Federal Account links to work across all browsers
+* Fixed ability to scroll past the homepage map on mobile browsers
+
 ## June 14, 2017
 
 ### Website
