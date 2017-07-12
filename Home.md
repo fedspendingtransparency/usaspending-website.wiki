@@ -18,6 +18,14 @@ A wiki for the beta version of USAspending.gov.
 
 # Release Log
 
+## July 12, 2017
+
+* Spending by Award Type table displays the number of entries resulting from selected filters
+* Added ability to filter on search page on mobile browsers
+* Selected columns will be included when downloading data from the award table
+* Tooltip added to clarify why sub-functions total more than 100% on the homepage tree map
+* Added ability to remove a group of Object Class filters in the top filter bar
+
 ## June 28, 2017
 
 * Minor object classes available as checkboxes underneath major object classes
