@@ -24,7 +24,6 @@ A wiki for the beta version of USAspending.gov.
 * Fixed "See the Breakdown" button on the home page in Firefox
 * Updated site navigation to include additional options
 * Fixed data retrieved based on filters being applied for the Spending by Award table
-* Fixed loading of individual award pages
 
 ## July 12, 2017
 
