@@ -18,6 +18,17 @@ A wiki for the beta version of USAspending.gov.
 
 # Release Log
 
+## August 09, 2017
+
+* Added ability to filter based on CFDA Program, NAICS Code, and PSC Code
+* Updated Award Type filter to include "Other Financial Assistance"
+* Updated Spending by Award table to replace "Insurance" tab with "Other", encompassing both Insurance and Other Financial Assistance awards
+* Enabled every column in the Spending by Award table to be sortable
+* Added tooltips on Federal Account page for Spending over Time and Spending by Category visualizations
+* Added ability to filter based on Parent Recipient/DUNS in Recipient Name/DUNS autocomplete
+* Updated website footer
+* Updated Funding Agency, Awarding Agency, and Recipient autocomplete to provide more accurate results
+
 ## July 26, 2017
 
 * Updated Spending by Award table to show results clearly
