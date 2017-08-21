@@ -22,7 +22,7 @@ The Spending Over Time graph shows all award spending, broken down by the `group
 ```
 {
 	"group": "fiscal_year",
-	"filters": []
+	"filters": {}
 }
 ```
 
@@ -42,7 +42,7 @@ This visualization returns only award spending, grouped by Awarding Agency, and 
 {
     "category": "awarding_agency",
     "scope": "agency"
-    "filters": searchParams,
+    "filters": {},
     "limit": 5,
     "page": 1
 }
@@ -60,7 +60,7 @@ This visualization returns only award spending, grouped by Funding Agency, and f
 {
     "category": "funding_agency",
     "scope": "agency"
-    "filters": [],
+    "filters": {},
     "limit": 5,
     "page": 1
 }
@@ -78,7 +78,7 @@ This visualization returns only award spending, grouped by Recipient, and furthe
 {
     "category": "recipient",
     "scope": "duns",
-    "filters": []
+    "filters": {}
     "limit": 5,
     "page": 1
 }
@@ -95,7 +95,7 @@ This visualization returns only award spending, grouped by CFDA Programs. There 
 ```
 {
     "category": "cfda_programs",
-    "filters": [],
+    "filters": {},
     "limit": 5,
     "page": 1
 }
@@ -113,7 +113,7 @@ This visualization returns only award spending, grouped by Industry Code, and fu
 {
     "category": "industry_codes",
     "scope": "psc",
-    "filters": []
+    "filters": {}
     "limit": 5,
     "page": 1
 }
@@ -130,7 +130,7 @@ This visualization populates the map by returning award spending data, grouped b
 ```
 {
     "scope": "place_of_performance",
-    "filters": []
+    "filters": {}
     "limit": 500,
 }
 ```
@@ -140,4 +140,4 @@ This call expects a state code in the response, alongside the aggregate value.
 ## [Spending by Award](spendingByAward)
 ##### `/v2/search/spending_by_award`
 
-(To do)
+(Todo)
