@@ -2,15 +2,15 @@
 
 The Search page contains four main visualizations:
 
-- [[Spending Over Time|Search-Page-Visualizations#spending-over-time]]
-- [[Spending by Category|Search-Page-Visualizations#spending-by-category]]
-  - [[Awarding Agency|Search-Page-Visualizations#awarding-agency]]
-  - [[Funding Agency|Search-Page-Visualizations#funding-agency]]
-  - [[Recipient|Search-Page-Visualizations#recipient]]
-  - [[CFDA Programs|Search-Page-Visualizations#cfda-programs]]
-  - [[Industry Codes|Search-Page-Visualizations#industry-codes]]
-- [[Spending by Geography|Search-Page-Visualizations#spending-by-geography]]
-- [[Spending by Award|Search-Page-Visualizations#spending-by-award]]
+- [[Spending Over Time|Award-Search-Visualizations#spending-over-time]]
+- [[Spending by Category|Award-Search-Visualizations#spending-by-category]]
+  - [[Awarding Agency|Award-Search-Visualizations#awarding-agency]]
+  - [[Funding Agency|Award-Search-Visualizations#funding-agency]]
+  - [[Recipient|Award-Search-Visualizations#recipient]]
+  - [[CFDA Programs|Award-Search-Visualizations#cfda-programs]]
+  - [[Industry Codes|Award-Search-Visualizations#industry-codes]]
+- [[Spending by Geography|Award-Search-Visualizations#spending-by-geography]]
+- [[Spending by Award|Award-Search-Visualizations#spending-by-award]]
 
 The queries behind each of these visualizations search purely for Award-level data and use the new [SearchAwardsOperation](https://github.com/fedspendingtransparency/usaspending-website/blob/dev/src/js/models/search/SearchAwardsOperation.js) to generate the `filters` object.
 
