@@ -140,4 +140,16 @@ This call expects a state code in the response, alongside the aggregate value.
 ## [Spending by Award](spendingByAward)
 ##### `/v2/search/spending_by_award`
 
-(Todo)
+This visualization populates the Awards table. Each tab in the Awards table (Contracts, Grants, Direct Payments, Loans, and Other) represents a set of Award Types. Any selected Award Type filter will get overriden by the active tab in the table. As such, the request will always contain a group of `award_type_codes`. The `fields` parameter will be populated with all user-selected columns in the table, the selection of which differs between each of the Awards groups.
+
+
+```
+{
+    "fields": ["id","piid","fain","uri","recipient__recipient_name"],
+    "filters": {
+        "award_type_codes": ["A", "B", "C", "D"]
+    },
+    "limit": 60,
+    "page": 1
+}
+```
