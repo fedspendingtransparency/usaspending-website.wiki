@@ -18,6 +18,15 @@ A wiki for the beta version of USAspending.gov.
 
 # Release Log
 
+## August 25, 2017
+
+* Added links to Federal Accounts via Federal Account Name on Financial Systems Detail table on Award Page
+* Added agency abbreviations to all related visualizations
+* Added 404 page for invalid URLs
+* Updated Recipient Business Types on Award Summary pages
+* Updated styling to be consistent for filter pane on Search & Download page across different browsers
+* Updated all links to have consistent styling of blue link text
+
 ## August 09, 2017
 
 * Added ability to filter based on CFDA Program, NAICS Code, and PSC Code
