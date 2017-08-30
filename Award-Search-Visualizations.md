@@ -11,6 +11,7 @@ The Search page contains four main visualizations:
   - [[Industry Codes|Award-Search-Visualizations#industry-codes]]
 - [[Spending by Geography|Award-Search-Visualizations#spending-by-geography]]
 - [[Spending by Award|Award-Search-Visualizations#spending-by-award]]
+- [[Spending by Award Tab Counts|Award-Search-Visualizations#spending-by-award-tab-counts]]
 
 The queries behind each of these visualizations search purely for Award-level data and use the new [SearchAwardsOperation](https://github.com/fedspendingtransparency/usaspending-website/blob/dev/src/js/models/search/SearchAwardsOperation.js) to generate the `filters` object.
 
@@ -153,3 +154,18 @@ This visualization populates the Awards table. Each tab in the Awards table (Con
     "page": 1
 }
 ```
+
+## [Spending by Award Tab Counts](spendingByAwardTabCounts)
+
+##### `/v2/search/spending_by_award`
+
+This populates the tab counts on the headers of the Awards table. Each tab in the Awards table (Contracts, Grants, Direct Payments, Loans, and Other) represents a set of Award Types. 
+
+
+```
+{
+    "filters": {}
+}
+```
+
+This call expects an award type in the response (`contracts`, `grants`, `direct_payments`, `loans`, or `other`), alongside the aggregate value.
