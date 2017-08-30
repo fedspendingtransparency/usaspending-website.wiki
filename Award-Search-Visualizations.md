@@ -15,7 +15,7 @@ The Search page contains four main visualizations:
 
 The queries behind each of these visualizations search purely for Award-level data and use the new [SearchAwardsOperation](https://github.com/fedspendingtransparency/usaspending-website/blob/dev/src/js/models/search/SearchAwardsOperation.js) to generate the `filters` object.
 
-## [Spending Over Time](spendingOverTime)
+## [Spending Over Time](spending-over-time)
 ##### `/v2/search/spending_over_time`
 
 The Spending Over Time graph shows all award spending, broken down by the `group` property, which can be "fiscal_year", "quarter", or "month".
