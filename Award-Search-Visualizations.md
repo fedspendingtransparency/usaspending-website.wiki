@@ -52,7 +52,7 @@ This visualization returns only award spending, grouped by Awarding Agency, and 
 This call expects an agency name and abbreviation in the response, alongside the aggregate value.
 
 ---
-### [Funding Agency](fundingAgency)
+### Funding Agency
 ---
 
 This visualization returns only award spending, grouped by Funding Agency, and further broken down by the `scope`, which can be "agency", "subagency", or, (future) "offices".
@@ -70,7 +70,7 @@ This visualization returns only award spending, grouped by Funding Agency, and f
 This call expects an agency name and abbreviation in the response, alongside the aggregate value.
 
 ---
-### [Recipient](recipient)
+### Recipient
 ---
 
 This visualization returns only award spending, grouped by Recipient, and further broken down by (future) "parent_duns", "duns", or (future) "recipient_type".
@@ -88,7 +88,7 @@ This visualization returns only award spending, grouped by Recipient, and furthe
 This call expects a recipient name and legal entity ID in the response, alongside the aggregate value.
 
 ---
-### [CFDA Programs](cfda_programs)
+### CFDA Programs
 ---
 
 This visualization returns only award spending, grouped by CFDA Programs. There is no `scope` for this visualization.
@@ -105,7 +105,7 @@ This visualization returns only award spending, grouped by CFDA Programs. There 
 This call expects a program title and number in the response, alongside the aggregate value.
 
 ---
-### [Industry Codes](industryCodes)
+### Industry Codes
 ---
 
 This visualization returns only award spending, grouped by Industry Code, and further broken down by "psc" or "naics".
@@ -122,7 +122,7 @@ This visualization returns only award spending, grouped by Industry Code, and fu
 
 This call expects a PSC code _or_ NAICS code and NAICS description in the response, alongside the aggregate value.
 
-## [Spending by Geography](spendingByGeography)
+## Spending by Geography
 
 ##### `/v2/search/spending_by_geography`
 
@@ -138,7 +138,7 @@ This visualization populates the map by returning award spending data, grouped b
 
 This call expects a state code in the response, alongside the aggregate value.
 
-## [Spending by Award](spendingByAward)
+## Spending by Award
 ##### `/v2/search/spending_by_award`
 
 This visualization populates the Awards table. Each tab in the Awards table (Contracts, Grants, Direct Payments, Loans, and Other) represents a set of Award Types. Any selected Award Type filter will get overriden by the active tab in the table. As such, the request will always contain a group of `award_type_codes`. The `fields` parameter will be populated with all user-selected columns in the table, the selection of which differs between each of the Awards groups.
@@ -155,7 +155,7 @@ This visualization populates the Awards table. Each tab in the Awards table (Con
 }
 ```
 
-## [Spending by Award Tab Counts](spendingByAwardTabCounts)
+## Spending by Award Tab Counts
 
 ##### `/v2/search/spending_by_award`
 
