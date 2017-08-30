@@ -15,7 +15,7 @@ The Search page contains four main visualizations:
 
 The queries behind each of these visualizations search purely for Award-level data and use the new [SearchAwardsOperation](https://github.com/fedspendingtransparency/usaspending-website/blob/dev/src/js/models/search/SearchAwardsOperation.js) to generate the `filters` object.
 
-## [Spending Over Time](spending-over-time)
+## Spending Over Time
 ##### `/v2/search/spending_over_time`
 
 The Spending Over Time graph shows all award spending, broken down by the `group` property, which can be "fiscal_year", "quarter", or "month".
@@ -29,12 +29,12 @@ The Spending Over Time graph shows all award spending, broken down by the `group
 
 This call expects the reporting period value (fiscal year, quarter, or month) in the response, alongside the aggregate value.
 
-## [Spending by Category](spendingByCategory)
+## Spending by Category
 ##### `/v2/search/spending_by_category`
 
 Spending by Category is a series of visualizations that break down spending by five categories: Awarding Agency, Funding Agency, Recipient, CFDA Programs, and Industry Codes. This endpoint expects two unique parameters per usage – `category` and `scope`. While the `category` parameter is self-explanatory, the `scope` parameter is unique per visualiztaion.
 
-### [Awarding Agency](awardingAgency)
+### Awarding Agency
 ---
 
 This visualization returns only award spending, grouped by Awarding Agency, and further broken down by the `scope`, which can be "agency", "subagency", or, in the future, "offices".
