@@ -11,12 +11,22 @@ A wiki for the beta version of USAspending.gov.
 
 * apply treatment for mobile/responsive view of filters 
 * Normalization of location search
-* Search/filter by CFDA program, NAICS, PSC, and contract pricing type
-* More detailed search by object class
 * Begin loading historic award transaction data from the current USAspending.gov
 * Additional user testing on website search and filtering
 
 # Release Log
+
+## October 5, 2017
+
+* Launched Spending Explorer to enable users to explore the new DATA Act financial data. Users can navigate the levels of government spending by choosing their starting point, including budget function, agency, and object class. 
+* Updated Search & Download page to be "Award Search" page with the following enhancements:
+  * Utilized new v2 API endpoints
+  * Added ability to view Spending Over Time by quarters and months
+  * Removed Spending by Category option "Budget Category"
+  * Updated filters to move out CFDA, NAICS, and PSC filters to their own group
+* Updated the Homepage styling
+* Updated footer to add link to Analytics home page
+* Loaded additional procurement and financial assistance data for fiscal year 2017. 
 
 ## August 25, 2017
 
