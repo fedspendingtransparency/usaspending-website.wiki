@@ -23,6 +23,7 @@ A wiki for the beta version of USAspending.gov.
   * Utilized new v2 API endpoints
   * Added ability to view Spending Over Time by quarters and months
   * Removed Spending by Category option "Budget Category"
+  * Added filters for Type of Contract Pricing, Type of Set Aside, and Extent Competed
   * Updated filters to move out CFDA, NAICS, and PSC filters to their own group
 * Updated the Homepage styling
 * Updated footer to add link to Analytics home page
