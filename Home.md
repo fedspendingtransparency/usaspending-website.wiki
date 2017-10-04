@@ -26,7 +26,7 @@ A wiki for the beta version of USAspending.gov.
   * Updated filters to move out CFDA, NAICS, and PSC filters to their own group
 * Updated the Homepage styling
 * Updated footer to add link to Analytics home page
-* Loaded additional procurement and financial assistance data for fiscal year 2017. 
+* Loaded additional procurement and financial assistance data for fiscal year 2017
 
 ## August 25, 2017
 
