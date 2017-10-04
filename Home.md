@@ -16,7 +16,7 @@ A wiki for the beta version of USAspending.gov.
 
 # Release Log
 
-## October 5, 2017
+## October 4, 2017
 
 * Launched Spending Explorer to enable users to explore the new DATA Act financial data. Users can navigate the levels of government spending by choosing their starting point, including budget function, agency, and object class. 
 * Updated Search & Download page to be "Award Search" page with the following enhancements:
