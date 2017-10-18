@@ -16,6 +16,14 @@ A wiki for the beta version of USAspending.gov.
 
 # Release Log
 
+## October 18, 2017
+
+* Updated Spending by Award table to filter on Action Date instead of Period of Performance dates
+* Updated Analytics link in the footer to be referred to as Data Lab
+* Updated performance for NAICS autocomplete
+* Resolved filtering based on a specific Awarding Agency
+* Completed loads for Fiscal Year 2017 Transaction data
+
 ## October 4, 2017
 
 * Launched Spending Explorer to enable users to explore the new DATA Act financial data. Users can navigate the levels of government spending by choosing their starting point, including budget function, agency, and object class. 
