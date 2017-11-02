@@ -16,6 +16,24 @@ A wiki for the beta version of USAspending.gov.
 
 # Release Log
 
+## November 1, 2017
+
+### Website
+* Loaded historical award data (contracts and financial assistance) through Fiscal Year 2010 and surfaced Fiscal Year 2018 data
+* Enabled the “Download” button on the Award Search page so that users can download the results of their query
+* Updated the Spending Explorer to enable users to view results in a table format
+* Made improvements to the user interface for filters on the Award Search page, the Award Summary page, and the Federal Account page
+
+### API
+* Added new endpoints to support Award Search Download:
+  * `/api/v2/download/awards/`
+  * `/api/v2/download/transactions/`
+  * `/api/v2/download/status/`
+  * `/api/v2/download/count/`
+* Resolved response caching for v2 endpoints
+* Updated mis-mapped columns for the `/api/v2/search/spending_by_award/` endpoint
+* Updated endpoints to enhance performance
+
 ## October 18, 2017
 
 * Updated Spending by Award table to filter on Action Date instead of Period of Performance dates
