@@ -16,6 +16,21 @@ A wiki for the beta version of USAspending.gov.
 
 # Release Log
 
+## November 16, 2017
+
+### Website
+* Loaded all fourth quarter DATA Act data.
+* Loaded additional award data through 11/16/2017.
+* Released the "Agency Landing Page" and "Agency Profile" page. Users can navigate to a specific Agency Profile page by selecting an agency via the Agency Landing page.  
+* Improved the filters on the Award Search page including, Product Service Code, CFDA, Recipient Name, Location, and Keyword Search. Keyword Search matches against the following attributes: Recipient Name, Recipient DUNS, Recipient Parent DUNS, NAICS Code, PSC Code, PIID, and FAIN. 
+* Fixed bugs on the Award Profile pages (i.e., Contract Profile, Grant Profile, etc.) so that contract award ceiling is accurate and additional award details are populated.  
+* Fixed bug so that the website can be viewed in Internet Explorer 10. 
+
+### API 
+* Refactored Recipient Autocomplete to return a list of IDs that matched to the string or DUNS to roll up duplicates into a single search result.
+* Added database indexes to help with performance.
+* Updated Spending by Geography API endpoint to enhance performance.
+
 ## November 1, 2017
 
 ### Website
