@@ -16,6 +16,33 @@ A wiki for the beta version of USAspending.gov.
 
 # Release Log
 
+## November 29, 2017
+
+### General
+* Bug fixes and performance improvements
+
+### Website
+* Released the Bulk Download feature (see link in the website footer). Users can download transaction-level award and sub-award data based on the award type, agency, and date. 
+* Loaded and surfaced sub-award data on the Award Profile pages and as an option in the Bulk Download feature.
+* Improved the location search filters on Award Search to include zip code.
+* Updated the "About Page" design and content.
+* Updated Award Profile pages to display additional recipient and place of performance details. 
+* Fixed bug so that Recipient Type filters on the Award Search page return the accurate number of records. 
+* Fixed bug on the Award Profile pages so that the Awarding Agency and Funding Agency for the award consistently populate.
+
+### API
+* Updated award search endpoints to: 
+  * Consume Recipient Name/DUNS values as a text search instead of a list of IDs.
+  * Utilize models for materialized views in order to improve performance.
+  * Refactor how IDV contracts are included in search results.
+  * Allow filtering by zip code.
+* Updated bulk download endpoint to:
+  * Only filter by Awarding Agency.
+  * Include IDV contracts when filtering by contracts.
+  * Multithread download processes to support multiple download requests.
+* Added various indexes to support performance improvement efforts.
+* Updated subaward endpoint to return the appropriate nested objects in the response.
+
 ## November 16, 2017
 
 ### Website
