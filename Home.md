@@ -16,6 +16,31 @@ A wiki for the beta version of USAspending.gov.
 
 # Release Log
 
+## December 13, 2017
+
+### General
+* Bug fixes and performance improvements
+
+### Website
+* Released a tab view of Award Search to make the page easier to navigate.
+* Released new geocoded Spending by Geography maps. Users can now view spending by state, county, and Congressional district for both Place of Performance and Recipient Location. 
+* Fixed the subagency search filters on Bulk Download to remove duplicate subagencies.
+* Fixed bug on the Award Search Spending by Geography map so that awards for multiple recipients are mapped to the correct recipient location.
+* Fixed bug on the Award Profile page so that the CFDA program description populates.
+* Fixed bug in the assistance download files to include additional fields that were previously missing.
+* Fixed the Award ID filter to recognize both upper and lower case letters.
+* Fixed various bugs to improve the speed of several Award Search filters.
+
+### API
+* Removed dependencies on the Request Catalog.
+* Removed unused database indexes.
+* Removed v1 CSV Download endpoint.
+* Updated v1 Award ID Autocomplete endpoint to be case insensitive.
+* Updated v1 Award endpoint to include CFDA objectives.
+* Updated v2 List Agencies endpoint on the bulk download page to use up-to-date agency list in order to prevent duplicates.
+* Updated Award Search endpoints to utilize inclusive filtering on Award Amount, Recipient filtering to be text based, and added ability to consume Zip Code, Congressional District, and Counties in search filters.
+* Updated Bulk Download to use appropriate CFDA columns.
+
 ## November 29, 2017
 
 ### General
