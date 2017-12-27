@@ -16,6 +16,24 @@ A wiki for the beta version of USAspending.gov.
 
 # Release Log
 
+## December 27, 2017
+
+### General
+* Bug fixes and performance improvements
+
+### Website
+* Released feature on the Award Search page so that users can search by the agency acronym (e.g., NASA) in the Awarding and Funding Agency filters.
+* Fixed bug on the Award Search page so that IDV contract types are included in the search results. 
+* Updated the Time Period filter on the Federal Account page so that it only includes relevant fiscal years (i.e., FY 2017 going forward).
+
+### API
+* Updated Award Search endpoints to include congressional and county codes with decimals.
+* Updated Spending over Time & Spending by Geography endpoints to include IDV Contracts when filtering on Transactions.
+* Updated Business Type mappings to include additional mappings.
+* Updated Spending by Award Count endpoint to include IDV Contracts and ignore null award categories.
+* Added ability to utilize caching for Bulk Download if identical requests are encountered during the same day.
+* Updated Spending Explorer endpoint to roll up Army, Navy, Army Corps of Engineers, and Air Force into DOD.
+
 ## December 13, 2017
 
 ### General
