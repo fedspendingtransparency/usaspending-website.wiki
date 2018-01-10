@@ -16,6 +16,25 @@ A wiki for the beta version of USAspending.gov.
 
 # Release Log
 
+## January 10, 2018
+
+### General
+* Bug fixes and performance improvements
+
+### Website
+* Added the Award Data Archive (https://beta.usaspending.gov/#//bulk_download/award_data_archive) feature to the Bulk Download to enable users to quickly download awards for entire fiscal years by federal agency. 
+* Added a Submit button to Award Search so that users select all of their filters before applying them.
+* Improved performance of Bulk Download and added more information to our bulk download messages so that users know what to expect and can copy the link to their download at any time.
+* Fixed bug on the Spending Explorer to enable users to drill down to the recipient and award levels.
+* Fixed bugs related to:
+    * IDV contract details populating in the Spending by Award table
+    * Searching by location for foreign countries returning awards in Award Search
+    * Award details populating on the Award profile pages on initial load
+
+### API
+* Added new API endpoint `list_monthly_files` to support Award Data Archive.
+* General bug fixes and performance improvements.
+
 ## December 27, 2017
 
 ### General
