@@ -16,6 +16,24 @@ A wiki for the beta version of USAspending.gov.
 
 # Release Log
 
+## January 24, 2018
+
+### General
+* Bug fixes and performance improvements
+
+### Website
+* Added hints for the Submit button on Award Search for improved performance
+* Fixed bugs related to:
+    * The date range options on Bulk Download
+    * Object Class values in the Spending Explorer
+    * The display of the Award table when a single record returns
+    * Headers on the Agency Landing Page (edited)
+
+### API
+* Updated logging infrastructure to include additional logs and support for ingestion through ELK stack
+* Updated list_monthly_files endpoint to remove caching in order to always surface the latest files
+* Updated bulk download endpoints to improve performance
+
 ## January 10, 2018
 
 ### General
