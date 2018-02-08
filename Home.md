@@ -16,6 +16,24 @@ A wiki for the beta version of USAspending.gov.
 
 # Release Log
 
+## February 07, 2018
+
+### Website
+
+* Redesigned the site home page to highlight the tools on the site, the variety of download options, and reflect 2017 data
+* Implemented a new navigation pane that shows both Award Search Options and a Download Center dropdown
+* Fixed bugs related to:
+    * The Loans tab loading on Federal Account Pages
+    * Filter summary counts
+    * Formatting and linkages of awards in the Spending Explorer
+    * Tables within Award Summary Pages and on Federal Account Pages
+
+### API
+
+* Updated Bulk Download endpoint:
+    * Limit downloads to 1 year's worth of data 
+    * Removed retry attempts in SQS when a download job encounters an error
+
 ## January 24, 2018
 
 ### General
