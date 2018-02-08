@@ -20,6 +20,7 @@ A wiki for the beta version of USAspending.gov.
 
 ### Website
 
+* Added a keyword search feature that allows users to search award data by keyword
 * Redesigned the site home page to highlight the tools on the site, the variety of download options, and reflect 2017 data
 * Implemented a new navigation pane that shows both Award Search Options and a Download Center dropdown
 * Fixed bugs related to:
