@@ -9,12 +9,25 @@ A wiki for the beta version of USAspending.gov.
 
 # Upcoming Work
 
-* apply treatment for mobile/responsive view of filters 
+* Apply treatment for mobile/responsive view of filters 
 * Normalization of location search
 * Begin loading historic award transaction data from the current USAspending.gov
 * Additional user testing on website search and filtering
 
 # Release Log
+
+## February 21, 2018
+
+### Website
+* Added the ability to download search results on the Keyword Search page.
+* Released the Federal Account landing page allowing users to view all federal accounts and sort by account number, account name, managing agency, and amount of budgetary resources.
+* Implemented the ability to refresh award data daily (e.g., contracts, grants, and other financial assistance data). 
+* Updated styling for title bars on all pages for consistency.
+* Fixed bug on the Contract Profile page related to displaying Indefinite Delivery Vehicle (IDV) contract award details.
+
+### API
+* Updated /v2/download/transactions/ endpoint to have a default limit of 500,000 records, which equals the max limit.
+* Various bug fixes and performance improvements
 
 ## February 07, 2018
 
