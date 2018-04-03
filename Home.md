@@ -2,19 +2,38 @@ A wiki for the beta version of USAspending.gov.
 
 # Roadmap
 
+* Spending Explorer Download: users will be able to download the data displayed on the Spending Explorer 
+* Download Center: users will be able to easily customize and download federal account data (i.e., the new DATA Act data)
+* Recipient Profile Page: users will be able to easily search and view award data by recipient, including awards by state
 * USAspending API 2.0: simplified and friendlier to users without knowledge of the federal spending domain
-* Agency profile pages on the website
-* Location search and mapping by congressional district, county, city
-* Smarter search that allows for easier searching across different facets (see [wireframe](http://k5ckfa.axshare.com/#g=1&p=search_results_v2&c=1), type 'edu' into search box)
 
-# Upcoming Work
-
-* Apply treatment for mobile/responsive view of filters 
-* Normalization of location search
-* Begin loading historic award transaction data from the current USAspending.gov
-* Additional user testing on website search and filtering
 
 # Release Log
+
+## March 2018
+### Website
+* Launched USAspending.gov on March 9, 2018!(Moved from Beta to full production)
+* Added the ability to filter by fiscal year and quarter on the Spending Explorer
+* Added additional information to clarify what data is shown in the Spending Explorer
+* Updated the Spending Over Time chart on the Federal Account page to show multiple fiscal years at a time
+* Updated the Glossary with additional terms and definitions
+* Implemented Accessibility, Privacy Policy, and Freedom of Information Act pages in the footer
+* Added sorting to Bulk Download files
+* Added the Data Lab site link to the header of the website
+* Added Keyword Search into the Advanced Search
+* Standardized headers across the website
+* Fixed bugs related to:
+    * Displaying aggregated recipients in the Spending Explorer so that the Recipient view shows each recipient only once
+    * Displaying the correct summed amounts for Loan awards in tables and visualizations
+    * Updating the logic for Fiscal Year Snapshot Sankey on the Federal Account page
+    * Populating the action type on the Award Summary page
+    * Updated Award Data Archive files
+    * Historical data (pre-2008) for transactions with a blank last modified date
+
+### API
+* Updated API documentation for v2 endpoints
+* Various bug fixes and performance improvements
+
 
 ## February 21, 2018
 
