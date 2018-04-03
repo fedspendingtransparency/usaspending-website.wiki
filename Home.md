@@ -31,6 +31,7 @@ A wiki for the beta version of USAspending.gov.
     * Historical data (pre-2008) for transactions with a blank last modified date
 
 ### API
+* API endpoint updates to support website enhancements listed above
 * Updated API documentation for v2 endpoints
 * Various bug fixes and performance improvements
 
