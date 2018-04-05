@@ -1,4 +1,4 @@
-A wiki for the beta version of USAspending.gov.
+A wiki for USAspending.gov.
 
 # Roadmap
 
