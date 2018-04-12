@@ -10,6 +10,58 @@ A wiki for USAspending.gov.
 
 # Release Log
 
+## April 11, 2018
+### Website
+
+#### New
+* Added sub award download files on the Advanced Search  page
+
+Users can now use the filters to customize your search, then click “Download” to get the sub award results. Note that we are currently working on enhancing the display on the Advanced Search page so that users can also view the sub award results (currently the display only shows prime award data). 
+
+* Added the ability to filter by recipient location in the Custom Award Data download
+
+Users can now further customize their downloads to filtering by recipient location. For example, users can now download all sub awards in a specific state.  
+
+* Added the ability for users to sign up to receive the latest updates on USAspending.gov
+
+Users can stay informed with releases and news by subscribing to our listerv on the bottom of the homepage.
+
+#### Improvements
+* Added clarifying text on Keyword Search page and Federal Account page
+
+We updated the heading on the Keyword Search page to “Spending by Transaction” to clarify that results are at the transaction level, not the award level. We also added the text (i.e., FY 2018 Snapshot) on the Federal Account page to clarify that the Sankey diagram shows data for the current fiscal year. 
+
+* Added additional fields to download files for sub award data
+ 
+Based on user feedback, we added the following columns to the sub award download files (located on the Custom Award data download and Advanced Search pages): prime_award_principal_place_city; prime_award_principal_place_state; prime_award_principal_place_zip; prime_award_principal_place_country; subawardee_dba_name
+
+#### Fixes
+* Fixed a bug on the Federal Account Profile
+
+Fixed a bug on the Federal Account Profile page so that quarters in the chart show in the correct order regardless of the filters applied.
+
+* Fixed a bug on the Spending Explorer
+
+Fixed a bug on the Spending Explorer so that the chart resizes appropriately in Internet Explorer, regardless of the window size.
+
+#### Operations
+* Improved Download speed
+
+We compressed download files across all download options so that users can download and open smaller files in less time.
+
+* Fixed a bug related to the Recipient Type filters in Advanced Search
+
+We updated our recipient type mapping so that only businesses categorized as small businesses return when you filter for small businesses. 
+
+### API 
+* Updated the api/v2/download/transactions and api/v2/download/awards endpoints to include subawards
+* Updated the api/v2/bulk_download/awards endpoint to enable filtering by location
+* Updated all download endpoints to utilize enhanced compression to facilitate faster downloads of smaller files
+* Updated the api/v2/download/awards and api/v2/bulk_download/awards endpoints to incorporate additional sub award fields
+* Updated business category compilation logic
+
+
+
 ## March 2018
 ### Website
 * Launched USAspending.gov on March 9, 2018!(Moved from Beta to full production)
