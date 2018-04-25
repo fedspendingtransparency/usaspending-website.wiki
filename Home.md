@@ -10,6 +10,28 @@ A wiki for USAspending.gov.
 
 # Release Log
 
+## April 25, 2018
+
+### Website
+* Added Sub-Award data to Advanced Search 
+    * Users can now apply the filters within Advanced Search directly to Sub-Awards and see the results in visualizations for Spending by Sub-Award, Spending Over Time and Spending by Geography
+* Added the ability for see the full Award Description within a table
+    * Based on user feedback, we added the ability for users to hover over the award description on the Award Detail page to see the full award description.
+* Updated the Recipient Type filters in Advanced Search
+    * We updated our recipient type mapping so that filtering by the top-level category of “Business” includes the business types listed below it. 
+* Updated the 'total_funding_amount' field in the award download files
+    * The field now correctly sums the obligated_amount and non_federal_funding_amount fields.
+
+### API
+* Updated the following advanced search endpoints and related documentation to support a flag to filter/retrieve subawards:
+    * `spending_by_award`
+    * `spending_by_award_count`
+    * `spending_by_geography`
+    * `spending_over_time`
+* Performance improvements through updates to matviews
+* Bug fixes to ETL implementation
+* Other various technical improvements and bug fixes
+
 ## April 11, 2018
 ### Website
 
