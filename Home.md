@@ -10,6 +10,12 @@ A wiki for USAspending.gov.
 
 # Release Log
 
+## May 09, 2018
+
+### Website
+* Added Featured Content Section to the Homepage
+    * This area will highlight new features and content so that users can stay up-to-date with the latest updates. We are currently featuring the Data Lab, a video tour of the New USAspending.gov, and the option to sign up for updates about the site.
+
 ## April 25, 2018
 
 ### Website
