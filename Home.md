@@ -10,6 +10,29 @@ A wiki for USAspending.gov.
 
 # Release Log
 
+## May 18, 2018
+
+### Website
+* Added the ability to submit multiple keywords, recipients, and award IDs in Advanced Search filters
+    * Users can now use the filters to search for more than one recipient, keyword, or award ID at a time.
+* Improved performance on the Advanced Search page
+    * Users can now consistently see results for sub awards when searching by keyword, among other performance improvements
+* Updated the sub-award loader
+    * Users can now see the relevant sub-awards for a prime award regardless of how dashes are used within the award identifier
+* Updated Program Activity display
+    * Program Activities with the same name are now combined as one filter on the Federal Account page
+
+### API
+* Updating monthly files endpoint to include delta files by default
+* Updated subaward loader to account for dashes in the award identifiers
+* Improved API performance for the advance search page (both prime and subawards)
+* Increased volume of unit and integration tests
+* Updated advanced search API endpoints to support multiple keywords, recipients, and award IDs in search filters.
+* Updated program activity:
+    * Updated backend logic to include the program activity name as part of the unique identifiers
+    * Updated names in the database to have consistent casing
+    * Updated the loader to have consistent casing
+
 ## May 09, 2018
 
 ### Website
