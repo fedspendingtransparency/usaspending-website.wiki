@@ -10,6 +10,41 @@ A wiki for USAspending.gov.
 
 # Release Log
 
+## June 21, 2018
+
+### Website
+* Added Unreported Data to top-level views of Spending Explorer
+    * The Spending Explorer now shows the percentage of Unreported Data at the top-level Budget Function, Agency, and Object Class views. Unreported Data can happen when an agency reports incomplete data, an agency has a submission deadline extension, or an agency is not required to submit certain data elements.
+* Released the Categories tab in Advanced Search
+    * Spending by Category allows users to see the top results by Awarding Agency, CFDA Program, and Industry Code.
+* Updated download files to include DAIMS v1.2
+    * These fields are populated for records that were submitted after 5/18 and fields that can be derived will be populated for historical data later this summer.
+
+### API
+* Updated CFDA ETL script based on latests updates from authoritative source
+* Updated `api/v2/spending/` endpoint to include unreported data amounts
+* Added `api/v2/subawards` endpoint
+* Updated download columns to account for DAIMS 1.2 changes
+* Updated `api/v2/spending_by_category/` endpoint to change "XX-90" to "XX-MULTIPLE DISTRICTS"
+* General fixes and improvements
+
+## June 07, 2018
+
+### Website
+* Added State Profiles 
+    * The profile allows users to view details about the state, an award breakdown by award type, a map of federal spending, the trend of awards over time, and a summary of federal spending through multiple “Top 5” views.  The State Profile is based on awards with a Place of Performance in that state.
+
+### API
+* Added `api/v2/search/spending_by_category/` endpoint to view spending by various category types
+* Added new data load script `load_gtas` to load expected obligation amounts from SF-133 data
+* Added new endpoints to support the State Profile page:
+    * `api/v2/state/`: Landing page
+    * `api/v2/state/[FIPS Code]/`: Metadata for specified FIPS code
+    * `api/v2/state/awards/[FIPS Code]/`: Award breakdown for the specified FIPDS code
+* Updated subaward ETL loader to handle Award IDs with/without dashes
+* Updated ETL scripts for FPDS and FABS data loads to conform to DAIMS 1.2 updates
+* Various fixes and performance improvements
+
 ## May 18, 2018
 
 ### Website
