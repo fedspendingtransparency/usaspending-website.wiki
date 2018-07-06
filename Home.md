@@ -10,7 +10,7 @@ A wiki for USAspending.gov.
 
 # Release Log
 
-## July 6, 2018
+## July 06, 2018
 ### Website
 * Added a Recipients view to the Categories tab in Advanced Search
     * Spending by Category now allows users to see the top results by Awarding Agency, Recipient, CFDA Program, and Industry Code.
