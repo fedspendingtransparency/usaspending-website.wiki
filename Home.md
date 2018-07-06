@@ -10,6 +10,23 @@ A wiki for USAspending.gov.
 
 # Release Log
 
+## July 6, 2018
+### Website
+* Added a Recipients view to the Categories tab in Advanced Search
+    * Spending by Category now allows users to see the top results by Awarding Agency, Recipient, CFDA Program, and Industry Code.
+* Added a link to our new State Profiles on the Homepage
+    * This allows users another way to access these pages and gain insights on the awards performed in that state.
+* Updated the Spending Explorer breadcrumb trail
+    * We updated this trail so that it includes Unreported Data when going back up to the top level of the trail
+* Updated the State Profiles landing page
+    * States are now listed first with territories included at the bottom
+* Updated the Data Model link in Resources
+    * This now takes users to the DATA Act Information Model Schema (DAIMS) area of Data Transparency’s Fiscal Service site
+### API
+* Performance improvements for the Recipient category for the `api/v2/search/spending_by_category` endpoint
+* Overall API performance improvements when using location filters
+* Updated `api/v2/recipient/state/` endpoint to include `type` as part of the response object for each state. Possible values: state, territory, district.
+
 ## June 21, 2018
 
 ### Website
