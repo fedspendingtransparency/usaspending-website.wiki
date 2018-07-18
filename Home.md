@@ -10,6 +10,23 @@ A wiki for USAspending.gov.
 
 # Release Log
 
+## July 18, 2018
+
+### Website
+* Added a Database Download option     
+    * This replaces our Database Snapshot, and is now offered straight from an S3 bucket with a setup guide to help users understand how to download a database of significant size. 
+* Updated the text on our Award Data Archive 
+    * The description now gives more information about how to use our delta files and when to expect updated files.
+* Updated our State Profiles
+    * Users can now search by state abbreviations in the landing page. We also fixed an issue that caused the Guam profile not to load.
+
+### API
+* Fixed monthly file generation script to include missing parameter of “agency_id”
+* Fixed AWS Region settings variable references
+* Fixed delta file generation to allow simultaneous generation script runs
+* Added SQL based logic for File C to D linkage backfilling
+    * This will be used during the nightly ETL process as well
+
 ## July 06, 2018
 ### Website
 * Added a Recipients view to the Categories tab in Advanced Search
