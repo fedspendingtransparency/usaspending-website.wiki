@@ -10,6 +10,29 @@ A wiki for USAspending.gov.
 
 # Release Log
 
+## August 09, 2018
+
+### Website
+* Released a Custom Account Data download
+    * Users can download data at the Federal Account or Treasury Account level and filter the data by agency, federal account, and time period. File options include Account Balances, Account Breakdown by Program Activity & Object Class, and Account Breakdown by Award, which links agency financial data to award data. This feature is currently in Beta and we will continue to make improvements to it as we learn more about how users interact with it.  
+* Updated recipient-level links in the Spending Explorer
+    * Clicking on the recipient name now loads the award results
+* Updated the Keyword explanatory text in Advanced Search
+    * This text now shows upon hover in all browsers with an updated list of included fields
+* Added text to Custom Award Data download
+    * Additional text now clarifies how to download data prior to 2009
+* Updated the Download modal in Advanced Search
+    * The modal now closes once the download is complete
+* Updated the data dictionary link on the About page
+    * The link now directs users to the DAIMS v1.2 area of the Data Transparency fiscal website
+* Added a missing icon for Recipients in the Spending Explorer dropdown  
+
+### API
+* Added repeatable method to resolve Award Financial record linkages to FPDS/FABS Awards
+* Added submission details for Financial Systems Details endpoint on the Awards Profile page to allow compilation of the Submission Date table field
+* Added endpoints to support new Custom Account Download feature
+* Various fixes and improvements
+
 ## July 18, 2018
 
 ### Website
