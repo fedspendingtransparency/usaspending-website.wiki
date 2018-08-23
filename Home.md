@@ -10,6 +10,28 @@ A wiki for USAspending.gov.
 
 # Release Log
 
+## August 22, 2018
+
+### Website
+* **New**
+	* Added Recipient Profiles!
+	* Recipient profiles allow users to explore details about the recipient - including any parent or child recipient relationships - as well as the trend of transactions over time, and multiple “Top 5” summary views. The search page lists recipients in order of the awarded amount in the last 12 months, including lists by award type. These profiles can be accessed from our homepage or the Profiles dropdown.
+
+* **Fixes**
+	* Updated the Financial Systems Details tab in Award Summary pages
+The Submission Date column is now populated with the fiscal year and quarter of the submission
+	* Updated Subaward Data
+Subawards were reloaded to fix an issue that caused subawards to not populate
+
+### API
+* Added new endpoints for Recipient Profiles
+	* `/api/v2/recipient/duns/`
+	* `/api/v2/recipient/duns/<recipient-id>`
+	* `/api/v2/recipient/children/<duns>`
+* Improved C-D linkage logic when using PIID and/or parent PIID
+* Refactored TAS loader
+* Better recipient data sourced from SAM
+
 ## August 09, 2018
 
 ### Website
