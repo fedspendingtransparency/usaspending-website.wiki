@@ -10,6 +10,38 @@ A wiki for USAspending.gov.
 
 # Release Log
 
+## September 11, 2018
+### Website
+**New**
+
+* Added the ability to search for Federal Account Profiles!  
+_Users can now search the nearly 2,000 federal accounts by Account Number, Account Name, or Agency._
+* Updated Glossary terms  
+_The Glossary now includes additional terms related to sub-award data._
+
+**Fixes**
+
+* Updated Subaward Data and Subaward Download files  
+_We added or updated multiple fields, including subawardee_dba_name, subawardee_parent_name, subawardee_parent_duns, prime_award_amount, and highly compensated officer data. We also revised the logic for the recipient name field._  
+* Updated the Recipient Type Categories in Advanced Search   
+_We improved filtering by Business Category at the transaction-level._
+
+
+### API
+**New** 
+ 
+* Improvements to Subaward data
+    * Higher data quality for Subawardee Recipients
+    * Additional columns in subaward download files 
+* Federal Account search! (new keyword filter in `/api/v2/federal_accounts/`)
+* Updates to the USAspending glossary source file
+* New README.md
+
+**Breaking changes**
+
+* Altered `/api/v1/subawards/` response structure. The response JSON doesn't contain as many nested leaf objects, but there are more fields related to the specific subaward in the root object.
+
+
 ## August 22, 2018
 
 ### Website
