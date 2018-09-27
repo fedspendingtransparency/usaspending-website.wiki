@@ -10,7 +10,7 @@ A wiki for USAspending.gov.
 
 # Release Log
 
-## September 26, 2018
+## September 25, 2018
 ### Website
 #### Updates
 * Made sub-agency data easier to find in Advanced Search  
