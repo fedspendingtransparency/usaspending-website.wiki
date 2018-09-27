@@ -10,6 +10,40 @@ A wiki for USAspending.gov.
 
 # Release Log
 
+## September 26, 2018
+### Website
+#### Updates
+* Made sub-agency data easier to find in Advanced Search  
+_Sub-Agency data now returns as the top result in Advanced Search. Specifically, users can now search and get results for the sub-agency “FEMA.”_ 
+* Updated Award Description fields on Award Summary pages  
+_Per user feedback, we have updated our logic to display the most relevant award description. Specifically, we now display the description on the first (base) transaction of the award rather than the latest transaction._
+* Added fields additional financial data to our award download files  
+_Specifically, users can now download financial data related to: Total Dollars Obligated, Inherently Governmental Functions, and Inherently Governmental Functions Description Tag. See our [data dictionary](https://www.fiscal.treasury.gov/fsservices/gov/data-trans/dt-daims.htm) for complete details._
+* Improved the user experience for downloading data in Advanced Search  
+_Users now see the status, “Preparing Download,” while the website assesses if the number of records can be downloaded within Advanced Search._
+* Added NAICS code descriptions for historical codes  
+_We now show descriptions for historical codes back to 2002 in the Top 5 sections in our Recipient and State profiles and users can view results for these NAICS codes in Advanced Search._
+* Updated the Place of Performance filter for foreign locations  
+_Users now see more specific results when searching for foreign locations under the place of performance filter in advanced search. Specifically, the filter now checks both the country code and the country name._ 
+* Added clarifying text to Recipient and State Profiles  
+_Per user feedback, we added additional text to the Recipient Profile to clarify that the States and Countries Top 5 lists are based on the Primary Place of Performance. We also added text to both the State Profiles and Recipient Profiles to clarify that the bar chart is based on the Transaction Amount Obligated._
+
+### API		
+####  New API endpoints:
+	* /api/v2/awards/
+	* /api/v2/budget_functions/list_budget_functions/
+	* /api/v2/budget_functions/list_budget_subfunctions/
+
+#### Reference Data
+* Updated USAspending Glossary
+* Expanded internal NAICS list by including historical records going back to 2002
+
+#### Updates
+* Updated the download API to have the ability to limit columns for the CSV download file
+* Added ATA to TAS when available for account downloads
+* NAICS description in SpendingByCategory are retrieved from official NAICS records instead of only relying on transaction records
+* Improved Primary Place of Performance location filter for domestic vs foreign countries
+
 ## September 11, 2018
 ### Website
 **New**
