@@ -19,7 +19,7 @@ _Users can now filter data in our Custom Account Data download based on Budget F
 * Added a Data Dictionary to our Download Center
 _Per user feedback, we now offer a data dictionary that details the data available in our download files, including the definition of each element and corresponding name on the legacy USAspending.gov website._
 * Improved the user experience for downloading data 
-_Per user feedback, we added a message informing users when the download file is still generating and edited our Award Data Archive files with more specific names to help users organize their files. The file name changes will be visible on the next monthly update._
+_Per user feedback, we added a message informing users when the download file is still generating._
 * Updated the links for our Federal Account Profiles
 _Users now see a predictable, durable URL based on the federal account symbol._
 * Updated the Higher Education filter for Recipient Type
