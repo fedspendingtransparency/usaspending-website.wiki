@@ -14,15 +14,15 @@ A wiki for USAspending.gov.
 ### Website
 __Updates__
 
-* Added the ability to search by high-level category for account data
+* Added the ability to search by high-level category for account data  
 _Users can now filter data in our Custom Account Data download based on Budget Function and Sub-Function in addition to filters by Agency and Federal Account._
-* Added a Data Dictionary to our Download Center
+* Added a Data Dictionary to our Download Center  
 _Per user feedback, we now offer a data dictionary that details the data available in our download files, including the definition of each element and corresponding name on the legacy USAspending.gov website._
-* Improved the user experience for downloading data 
+* Improved the user experience for downloading data  
 _Per user feedback, we added a message informing users when the download file is still generating._
-* Updated the links for our Federal Account Profiles
+* Updated the links for our Federal Account Profiles  
 _Users now see a predictable, durable URL based on the federal account symbol._
-* Updated the Higher Education filter for Recipient Type
+* Updated the Higher Education filter for Recipient Type  
 _Users now see more specific results when searching for higher education recipients under the recipient type filter in advanced search. Specifically, selecting the top-level filter now sums all of the filters below it._
 
 
