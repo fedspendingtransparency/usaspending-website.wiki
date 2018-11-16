@@ -10,6 +10,31 @@ A wiki for USAspending.gov.
 
 # Release Log
 
+## October 31, 2018
+### Website
+__Updates__
+* Updated the Recipient Profile
+_Users can now see connections to more than one Parent recipient when the Parent recipient has changed over time._
+
+* Improved the location filter in Advanced Search
+_Users now see results that display only foreign countries when filtering for “All Foreign Countries” as the Recipient location. Users also now see results for all ZIP codes submitted when applying multiple ZIP codes._
+
+* Updated the Federal Account Profile links on the Spending Explorer
+_Users can now go directly to the Federal Account Profile from the Spending Explorer._
+
+### API
+__New Features__
+
+* New API endpoint for the award count for recipients over time: [`/api/v2/search/new_awards_over_time/`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_docs/api_documentation/advanced_award_search/new_awards_over_time.md)
+* Updated Child Recipient data to include multiple parents [`/api/v2/recipient/duns/{recipient_id}/{?year}`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_docs/api_documentation/recipient/recipient_profile.md#recipient-overview-apiv2recipientdunsrecipient_idyear)
+
+__Improvements__
+
+* Updated the logic for Custom Account Downloads to bring forward any Treasury Accounts not already included in the most recent quarter’s submission
+* Updated the `non_federal_funding_amount` field in award downloads to aggregate the total from all transactions
+* Updated file names for Award Data Archive files to include the Fiscal Year, type of download, and creation date of download. This change will be visible to users in November’s archive files.
+* More accurate location (recipient & primary place of performance) scope filters in Advanced Search
+
 ## October 11, 2018
 ### Website
 __Updates__
