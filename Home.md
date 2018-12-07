@@ -10,23 +10,44 @@ A wiki for USAspending.gov.
 
 # Release Log
 
+## December 7, 2018
+### Website
+__Updates__
+* Added the ability to filter by Indefinite Delivery Vehicles (“Contract IDVs”) in Advanced Search  
+_This allows users to better search contract vehicles that facilitate the delivery of supply and service orders (e.g., Blanket Purchase Agreements)._  
+* Updated our Homepage to show net outlays for Fiscal Year 2018
+
+
+### API
+__New Features__
+
+* Now fully support IDV awards in SpendingByAward and SpendingByAwardCount
+
+__Improvements__
+
+* Update requests library
+* Corrections to Django ORM model definitions
+* Increased dependability for FABS loader during high-volume loads
+
 ## October 31, 2018
 ### Website
 __Updates__
-* Updated the Recipient Profile
+* Updated the Recipient Profile  
 _Users can now see connections to more than one Parent recipient when the Parent recipient has changed over time._
 
-* Improved the location filter in Advanced Search
+* Improved the location filter in Advanced Search  
 _Users now see results that display only foreign countries when filtering for “All Foreign Countries” as the Recipient location. Users also now see results for all ZIP codes submitted when applying multiple ZIP codes._
 
-* Updated the Federal Account Profile links on the Spending Explorer
+* Updated the Federal Account Profile links on the Spending Explorer  
 _Users can now go directly to the Federal Account Profile from the Spending Explorer._
 
 ### API
 __New Features__
 
-* New API endpoint for the award count for recipients over time: [`/api/v2/search/new_awards_over_time/`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_docs/api_documentation/advanced_award_search/new_awards_over_time.md)
-* Updated Child Recipient data to include multiple parents [`/api/v2/recipient/duns/{recipient_id}/{?year}`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_docs/api_documentation/recipient/recipient_profile.md#recipient-overview-apiv2recipientdunsrecipient_idyear)
+* New API endpoint for the award count for recipients over time: [`/api/v2/search/new_awards_over_time/`] 
+ (https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_docs/api_documentation/advanced_award_search/new_awards_over_time.md)
+* Updated Child Recipient data to include multiple parents [`/api/v2/recipient/duns/{recipient_id}/{?year}`] 
+ (https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_docs/api_documentation/recipient/recipient_profile.md#recipient-overview-apiv2recipientdunsrecipient_idyear)
 
 __Improvements__
 
