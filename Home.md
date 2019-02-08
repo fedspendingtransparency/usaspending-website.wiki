@@ -10,6 +10,23 @@ A wiki for USAspending.gov.
 
 # Release Log
 
+## February 7, 2019
+### Website
+__Updates and Fixes__
+* Various backend enhancements and improvements as we prepare to launch updated Award Summary pages, including a new IDV Award summary page.
+* Other minor fixes and improvements (updated external links to Fiscal Service web site, removed small number of subaward data duplicates, remove deprecated React lifecycle methods from the frontend, updated spending explorer to provide clearer sense of when data load is in progress, data dictionary scrolling improvement, spending over time graph year sort order fix, streamlined format of spending by category charts).
+
+### API
+__New Features__
+* New supporting database structures for FPDS IDV data
+* New IDV endpoint: [/api/v2/awards/idvs/amounts/<requested_award>/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_docs/api_documentation/awards/idvs/amounts.md)
+
+__Improvements__
+* Custom account download supports Navy, Army, Air Force for DOD
+* Sweeping database schema improvements
+    * Synchronize production database and Django schemas
+    * Standardize datetypes
+
 ## December 7, 2018
 ### Website
 __Updates__
