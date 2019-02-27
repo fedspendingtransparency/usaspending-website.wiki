@@ -10,6 +10,30 @@ A wiki for USAspending.gov.
 
 # Release Log
 
+## February 25, 2019
+### Website
+__Updates and Fixes__
+* Note: due to the partial government shutdown, FY19Q1 account data will be delayed until 3/21/19.
+* Continued backend improvements related to the upcoming IDV pages.
+* Updated the recipient profile section
+    * Transactions Over Time graph now includes a trendline that provides a count of new awards for each period.
+    * Child pages now show multiple parent relations, if appropriate.
+* Expanded the Data Dictionary (available in the [Download Center](https://www.usaspending.gov/#/download_center/data_dictionary) dropdown) to account for the [Data Act Information Model Schema v1.3.1](https://fiscal.treasury.gov/data-transparency/DAIMS-current.html)
+* Bugfix where Spending Explorer displayed the wrong entrypoint category in certain scenarios.
+* Various backend improvements
+
+
+### API
+__New Features__
+* New IDV endpoint: [/api/v2/awards/idvs/awards/<requested_award>/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_docs/api_documentation/awards/idvs/awards.md)
+
+__Improvements__
+* Updated Data Dictionary to DAIMS 1.3.1
+* Improved FSRS data ETL from Broker to USAspending
+* Refactored `/api/v2/awards/<requested_award>/` code
+* Moving forward Broker Submissions transfered to USAspending are only copying certified data
+
+
 ## February 7, 2019
 ### Website
 __Updates and Fixes__
