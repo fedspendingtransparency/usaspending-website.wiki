@@ -10,6 +10,29 @@ A wiki for USAspending.gov.
 
 # Release Log
 
+## March 11, 2019
+### Website
+__Updates and Fixes__
+* Note: due to the partial government shutdown, FY19Q1 account data will be delayed until 3/21/19.
+* Continued backend improvements related to the upcoming IDV pages.
+* Added IDV subtypes to the Award Type filter on Advanced Search
+* Improved recipient profile name selection logic in the even that names from competing datasets (SAM entry for child, SAM entry for parent, transactional award data for child, transactional award data for parent)
+* Various backend improvements
+
+
+
+### API
+__New Features__
+* New IDV endpoint: [/api/v2/awards/idvs/funding/<requested_award>/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/award/idv/Funding.md)
+* New API Blueprint documents for future automated API tests and better documentation (can be found [here](https://github.com/fedspendingtransparency/usaspending-api/tree/master/usaspending_api/api_contracts/contracts))
+
+__Improvements__
+* Improved logic to determine unique legel entities aka "Recipients" across data sources.
+    * Utilizes SAM, and award transactional data to create the entire list of recipient records.
+    * Less likelihood of a "child recipient" name replacing the ultimate parent recipient's name.
+* Minor changes to address feedback on API documentation and behavior.
+
+
 ## February 25, 2019
 ### Website
 __Updates and Fixes__
