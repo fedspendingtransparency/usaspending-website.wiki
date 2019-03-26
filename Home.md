@@ -26,9 +26,6 @@ __Updates and Fixes__
 * Updated Glossary
 * New management commands
 
-Release of USAspending.gov
-
-Release notes: https://github.com/fedspendingtransparency/usaspending-website/wiki#march-25-2019
 
 ## March 11, 2019
 ### Website
