@@ -10,6 +10,26 @@ A wiki for USAspending.gov.
 
 # Release Log
 
+## March 25, 2019
+### Website
+__Updates and Fixes__
+* Continued backend improvements related to the upcoming IDV summary page.
+* Enhancements to soon-to-be-released IDV award summary page (added federal account funding data and tooltips)
+* Bug fix to custom account download to prevent IDV elements from appearing in the award_type fields and to fix a typo in the `agency_identifier` header.
+* Added additional glossary terms.
+* Fixed an edge case bug which prevented the small number of unlinked subawards from surfacing in the subaward download, even though they appeared in advanced search.
+
+### API
+__Updates and Fixes__
+* Added additional error handling for the Download Service used for all downloads on USAspending.gov
+* Fixing typos in Custom Account Download CSVs
+* Updated Glossary
+* New management commands
+
+Release of USAspending.gov
+
+Release notes: https://github.com/fedspendingtransparency/usaspending-website/wiki#march-25-2019
+
 ## March 11, 2019
 ### Website
 __Updates and Fixes__
