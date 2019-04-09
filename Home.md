@@ -1,14 +1,25 @@
-A wiki for USAspending.gov.
-
-# Roadmap
-
-* Spending Explorer Download: users will be able to download the data displayed on the Spending Explorer 
-* Download Center: users will be able to easily customize and download federal account data (i.e., the new DATA Act data)
-* Recipient Profile Page: users will be able to easily search and view award data by recipient, including awards by state
-* USAspending API 2.0: simplified and friendlier to users without knowledge of the federal spending domain
-
-
 # Release Log
+
+## April 8th, 2019
+### Website
+__Updates and Fixes__
+* Advanced search has been updated to link to the new contract IDV summary page. The contract IDV summary page will be continuously updated and improved in the coming weeks. We welcome and appreciate any feedback on the new IDV summary page!
+* Fixed monthly award archive generation code to include IDVs.
+* Added Contract IDVs as a separate filter option within Custom Award Download.
+* Fixed minor issue where certain CFDA programs were not surfacing in the advanced search filter picklists.
+* Fixed edge case issue with keyword filter in advanced search related to using a numeric keyword and toggling subawards.
+
+### API
+__Updates and Fixes__
+* New endpoint: [/api/v2/awards/idvs/funding_rollup/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/award/idv/FundingMetaData.md).
+* Updated CFDA loader script and scheduled automatic jobs to keep CFDA reference data up-to-date.
+* Technical improvements
+    * Updated Python library versions used by API application.
+    * Refactored internally-shared components.
+    * Including IDV records in contract monthly archive files.
+* Updated historical transactions for agency subtier code 96CE to point to 096 as its toptier agency.
+* Backfilled Assistance data funding and awarding office names for FY19Q1 and FY19Q2, derived via the Federal Hierarchy.
+
 
 ## March 25, 2019
 ### Website
