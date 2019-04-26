@@ -1,6 +1,23 @@
 # Release Log
 
-## April 8th, 2019
+## April 22, 2019
+### Website
+__Updates and Fixes__
+* Various improvements to the IDV Summary pages: the Award Amounts section now intuitively displays edge cases (e.g., obligation exceeding reported ceiling), added minor typographical and edge-case display fixes, and added clear indications of ‘coming soon’ features. Please check back in the coming weeks as we continue to improve the new IDV summary pages!
+* Significantly increased the completeness and accuracy of the IDV type description classifications mappings and related filters on advanced search for IDCs.
+* Improved documentation on api.usaspending.gov
+
+
+### API
+__Updates and Fixes__
+* New endpoints: [/api/v2/references/glossary/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/references/Glossary.md) and [/api/v2/references/autocomplete/glossary/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/autocomplete/Glossary.md)
+* Improved display of Indefinite Delivery Contract sub-types in Advanced Search and the IDV summary pages
+* Reloaded 500K+ FABS transactions from the upstream Broker system for data completeness
+* Added a Keyword filter on Sub-Award downloads for API users
+* Updated endpoint list in our API documentation at https://api.usaspending.gov/docs/endpoints
+
+
+## April 8, 2019
 ### Website
 __Updates and Fixes__
 * Advanced search has been updated to link to the new contract IDV summary page. The contract IDV summary page will be continuously updated and improved in the coming weeks. We welcome and appreciate any feedback on the new IDV summary page!
