@@ -1,12 +1,30 @@
 # Release Log
 
+## May 6th, 2019
+### Website
+__Updates and Fixes__
+* IDV Summary page: download functionality has been added to the IDV award summary page. The download includes all relevant data from the page across several CSV files, along with a text file describing the contents of each file. In the future, we will be rolling out similar download functionality to the other award pages.
+* IDV Summary page: page has been updated across the board to surface ‘grandchild’ awards in three-tier award relationships (e.g., Federal Supply Schedule <- BPA <- BPA Call) and to display the associated data and counts throughout the page.
+* IDV Summary page: fixed the mapping of the Federal Account Name column in the Federal Account Funding tab, which also corrected the Total Count of Federal Accounts in the Federal Account Module
+* Advanced Search: fixed a bug where subawards underneath IDVs were not being displayed properly in the subaward results table and fixed a few typos in existing advanced search filters.
+* Keyword Search: added a Contract IDVs tab to the table of Keyword search results.
+
+### API
+__Updates and Fixes__
+* New Endpoints:
+    * [/api/v2/awards/idvs/accounts/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/award/idv/FundingAccounts.md) for seeing additional information on Federal Account data for IDVs
+    * [/api/v2/download/idv/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/award/idv/Download.md) to download all of the data associated with an IDV
+* Updated Glossary definitions
+* New Sub-tier Agency: _National Endowment for the Humanities_ under National Endowment for the Humanities
+* Advanced Search: Sub-Awards under an IDV are surfaced in Advanced Search
+
+
 ## April 22, 2019
 ### Website
 __Updates and Fixes__
 * Various improvements to the IDV Summary pages: the Award Amounts section now intuitively displays edge cases (e.g., obligation exceeding reported ceiling), added minor typographical and edge-case display fixes, and added clear indications of ‘coming soon’ features. Please check back in the coming weeks as we continue to improve the new IDV summary pages!
 * Significantly increased the completeness and accuracy of the IDV type description classifications mappings and related filters on advanced search for IDCs.
 * Improved documentation on api.usaspending.gov
-
 
 ### API
 __Updates and Fixes__
