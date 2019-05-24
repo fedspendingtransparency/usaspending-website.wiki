@@ -1,6 +1,6 @@
 # Release Log
 
-## May 20th, 2019
+## May 20, 2019
 ### Website
 __Updates and Fixes__
 * IDV Summary page: Completed the Federal Accounts module by adding a treemap and paginated table which shows all federal accounts involved in child award and grandchild award orders under the IDV (note: treemap only includes positive obligated amounts). Added information-rich explanations that trigger upon graph hover in the Awards that Reference this IDV section. Numerous updates, corrections, and improvements to the Additional Information section. Fixed the Total Count of Funding Agencies, which showed an overinflated count in certain edge cases.
@@ -19,7 +19,7 @@ __Updates and Fixes__
 * Added additional agency fields to  `/api/v2/awards/idvs/accounts/`
 
 
-## May 6th, 2019
+## May 6, 2019
 ### Website
 __Updates and Fixes__
 * IDV Summary page: download functionality has been added to the IDV award summary page. The download includes all relevant data from the page across several CSV files, along with a text file describing the contents of each file. In the future, we will be rolling out similar download functionality to the other award pages.
