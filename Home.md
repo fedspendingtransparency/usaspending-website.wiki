@@ -1,5 +1,24 @@
 # Release Log
 
+## May 20th, 2019
+### Website
+__Updates and Fixes__
+* IDV Summary page: Completed the Federal Accounts module by adding a treemap and paginated table which shows all federal accounts involved in child award and grandchild award orders under the IDV (note: treemap only includes positive obligated amounts). Added information-rich explanations that trigger upon graph hover in the Awards that Reference this IDV section. Numerous updates, corrections, and improvements to the Additional Information section. Fixed the Total Count of Funding Agencies, which showed an overinflated count in certain edge cases.
+* Advanced Search: Award-level (as opposed to transaction-level, which was already correct) download now matches the start date in the advanced search results table. Before, it included the start date of the latest transaction. Now, it correctly includes the earliest start date in the series of transactions under the award, just like the search results table.
+* Updated Congressional District geo-json shape files powering USAspending maps (including on state profile pages and advanced search results) to account for updates to congressional district maps in recent years.
+
+
+### API
+__Updates and Fixes__
+* New [Docker compose file](https://github.com/fedspendingtransparency/usaspending-api/blob/master/docker-compose.yaml) to create a local development and testing environment
+* Updated many API Contracts found [here](https://github.com/fedspendingtransparency/usaspending-api/tree/master/usaspending_api/api_contracts/contracts) to meet expected syntax
+* Corrected a few static URLs incorrectly pointing to beta.usaspending.gov or using HTTP instead of HTTPS
+* Added new `unique_award_key` to transaction tables to serve as a foundation for future improvements
+* Endpoints being staged for removal will include a new header: `X-API-Warn` as the first step for notifying users of impending changes
+* Updated `/api/v2/awards/` response for Contracts and IDVs to include more fields and to standardize the field names
+* Added additional agency fields to  `/api/v2/awards/idvs/accounts/`
+
+
 ## May 6th, 2019
 ### Website
 __Updates and Fixes__
