@@ -1,5 +1,20 @@
 # Release Log
 
+## June 4, 2019
+### Website
+__Updates and Fixes__
+* IDV Summary page: changes to a few on-screen labels (including in associated glossary entries) to standardize terminology across the site and for clarity; added 'Awarding Agency' column to Federal Account Funding tab and 'Total Count of Awarding Agencies' to Federal Accounts module; backend work related to the upcoming IDV activity module.
+* Substantial backend work related to upcoming city search functionality in advanced search. This will launch on the frontend soon with additional backend optimizations and changes coming at that time as well.
+
+
+### API
+__Updates and Fixes__
+* New [city key](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/search/AdvancedSearch.md#locationobject-object) for location filters in Advanced Search API endpoints
+* New endpoint for finding cities in transaction data: [/api/v2/autocomplete/city/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/autocomplete/City.md)
+* Updates to /api/v2/awards/idv/accounts/ and /api/v2/awards/idv/funding_rollup/
+* Updates to the IDV glossary terms for consistent naming conventions
+
+
 ## May 20, 2019
 ### Website
 __Updates and Fixes__
