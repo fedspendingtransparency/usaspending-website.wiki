@@ -1,5 +1,23 @@
 # Release Log
 
+## June 14, 2019
+### Website
+__Updates and Fixes__
+* City Search: added City to the Location Filter (Recipient Location and Place of Performance) in Advanced Search, replete with autocomplete (based on city names in our dataset). This represented a significant technical effort. City search is fully functional, but there will be forthcoming tweaks (e.g., to the frontend user experience) in subsequent releases.
+* IDV Summary page: minor label changes to ensure consistency with standardized nomenclature; fixed a bug where Funding/Awarding Office were not being displayed properly in the Additional Information section; continued work on the final module on the page (IDV Activity).
+* Agency Congressional Justifications of Budget (CJ): Added CJ links for each agency to the Agency Profile landing page and individual pages, and a ‘featured content’ pointer on the homepage. Only added CJ links that resolve properly and have CJ content.  
+* Fixed a small issue in advanced search related with loan spending visualizations, where award-level subsidy totals were being used instead of transaction level totals (loans only).
+
+
+### API
+__Updates and Fixes__
+
+* New API endpoint for reviewing IDV Activity: [/api/v2/awards/idvs/activity/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/awards/idvs/Activity.md)
+* Fixed Office Name values in the response from `/api/v2/awards/`
+* Altered Advanced Search visualizations by exchanging the awards' `total_subsidy_cost` field to transactions' `original_loan_subsidy_cost` when aggregating loans
+* Updated the local [Agency List CSV](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/data/authoritative_agency_list.csv)
+* Added new Congressional Justification URLs to [/api/v2/references/toptier_agencies/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/references/ToptierAgencies.md) and [/api/v2/references/agency/{id}/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/references/Agency.md)
+
 ## June 4, 2019
 ### Website
 __Updates and Fixes__
