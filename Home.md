@@ -1,5 +1,37 @@
 # Release Log
 
+## June 28, 2019
+### Website
+__Updates and Fixes__
+* Added unique transaction keys to contract and assistance transaction-level downloads throughout the site. This has been a consistent request from power users of the data.
+    * Assistance records: _assistance_transaction_unique_key_ is a concatenation of _awarding_sub_agency_code_, _award_id_fain_, _award_id_uri_, _cfda_number_, and _modification_number_, with a single underscore ('\_') character inserted in between each.  If a field is blank, it is recorded as "-NONE-".
+    Example: `7200_72068519LA00002_-NONE-_98.001_0000`
+    * Contract Award records: A concatenation of _agencyID_, _parent_award_agency_id_, _award_id_piid_, _modification_number_, _parent_award_id_, and _transaction_number_, with a single underscore ('\_') character inserted in between each. If a field is blank, it is recorded as "-NONE-". agencyID is an FPDS field that captures the SubTier Agency that submitted the transaction to FPDS (often distinct from the awarding agency). These same six fields are part of the unique key for contract awards in FPDS.
+    Example: `1422_1422_INL15PD01092_P00003_INL15PC00159_0`
+    * Contract IDV records: the same format as Contract Award is used, but only _agencyID_, _award_id_piid_, and _modification_number_ are filled in, even if additional fields in the key are present in the IDV record; the rest of the fields are recorded as "- NONE-" for unique key purposes, even when present. This follows the unique key model for contract IDVs in FPDS.
+    Example: `8000_-NONE-_80LARC17C0008_P00019_-NONE-_-NONE-`
+* IDV Summary page: added explanatory tooltip and fixed a mapping and labeling issue in the Orders Made Under this IDV section tables with Awarding Agency
+* Unified unique award key format between USAspending and DATA Act Broker
+* Advanced Search: fixed a bug of recent vintage whereby the download button was clickable in situations when it was intended to be disabled.
+
+
+
+
+### API
+__Updates and Fixes__
+
+* Promotion of _unique_award_key_ into the USAspending _awards_ table to simplify integration with Broker award data and increase data integrity/quality by ensuring more accurate matching during nightly ETL processes.
+* Added awarding agency to the [IDV awards endpoint](https://api.usaspending.gov/api/v2/awards/idvs/awards/).
+* Updated _restock_exec_comp_ to pull from _duns_ table in Broker to ensure better consistency between USAspending and Broker.
+* Backfilled new FABS unique transaction keys to matches changes made in Broker.  In USAspending, these values are used to synchronize transactions between USAspending and Broker.
+* Enhanced FPDS nightly loader to allow reloading of specific transactions.
+
+### Data Notes
+* Beginning June 28, 2019, FPDS.gov (the source of contract data on USAspending at the time of writing)
+    * is reducing the maximum character length of the Award Description (Description of Requirement) field to 250 characters from 4000 for new contract awards (existing awards will be unaffected). You can find more information on this change here: https://www.fpds.gov/wiki/index.php/V1.5_SP_4.0
+    * is applying the same requirements to the Solicitation Date field to civilian agencies as apply to DOD, which will lead to it appearing in more records than at present for new awards from this point forward. More information here: https://www.fpds.gov/wiki/index.php/V1.5_SP_4.0
+
+
 ## June 14, 2019
 ### Website
 __Updates and Fixes__
