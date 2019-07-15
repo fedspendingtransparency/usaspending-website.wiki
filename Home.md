@@ -1,5 +1,30 @@
 # Release Log
 
+## July 15, 2019
+### Website
+__Updates and Fixes__
+* IDV Summary page: added a Recipient Details component to the Additional Information section; various labeling consistency and explanatory improvements to the page; began bundling a copy of the data dictionary with each download originating from the IDV page (to be expanded to other downloads in the future).
+* City Search (Advanced Search): improved how domestic cities are surfaced in search for older data; improved autocomplete result ordering to be more useful (now in order of the # of transactions per city); improved how foreign cities are filtered and displayed; improved how the user interface responds to selecting or deleting from the city typeahead box.
+* Advanced Search (Miscellaneous): fixed a bug where subsidy cost was double-counted for transactional level totals for certain loans
+* Award Summary pages: fixed a bug of recent vintage where the subaward table was failing to scroll properly when large number of subawards were present.
+
+
+
+
+### API
+__Updates and Fixes__
+* Completely redesigned Sub-Award data ETL from source systems to obtain DAIMS 1.3.1 FSRS/Sub-Award data
+    * Includes the creation of a new database model: [broker_subaward](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/awards/models/broker_subaward.py)
+* Updated the reponse of [/api/v2/awards/<award_id>](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/awards/AwardProfile.md):
+    * Includes additional IDV parent and parent recipient details: `agency_name` (under the `parent_award` object), `referenced_idv_agency_desc`, `parent_recipient_name`, `parent_recipient_hash`
+    * Business categories data were changed from column name strings to human-readable text
+* Added parent IDV details to [/api/v2/awards/idvs/activity/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/awards/idvs/Activity.md)
+* [Data Dictionary XLSX](https://www.usaspending.gov/#/download_center/data_dictionary) file is now provided in zip file downloads from the IDV summary pages
+* Improved "City Search" autocomplete in Advanced Search by providing the results by prevelence in transaction data and including the country when searching for cities outside of the United States
+
+### Data Notes
+* On October 26, 2018, FPDS.gov (our underlying data source for contract award data at the time of writing) removed vendor Annual Revenue and Number of Employees elements from their public data feed, after making a legal determination that these elements are For Official Use Only (FOUO) and not intended for public display. Given this, our data for these two fields is increasingly stale, and we will be removing them from our data downloads in the coming months. If you have questions or concerns with this change, you can contact the GSA’s [Integrated Award Environment](https://www.gsa.gov/about-us/organization/federal-acquisition-service/office-of-systems-management/integrated-award-environment-iae), which operates FPDS.gov. You can find more information on this FPDS change here: [https://www.fpds.gov/wiki/index.php/V1.5_SP_3.0](https://www.fpds.gov/wiki/index.php/V1.5_SP_3.0).
+
 ## June 28, 2019
 ### Website
 __Updates and Fixes__
