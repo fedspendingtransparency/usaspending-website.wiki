@@ -1,5 +1,23 @@
 # Release Log
 
+## July 29, 2019
+### Website
+__Updates and Fixes__
+* Advanced Search: Backend work in preparation for adding Treasury Account Symbol (TAS) and Federal Account to _Advanced Search_
+* City Search: added a tooltip clarifying the sparseness of place of performance city data in the case of foreign places of performance; fixed a bug where commas embedded in city name text were not properly translated into search filters.
+* IDV Summary page: added a _Recipient Details_ section to the _Additional Information_ module, added a tooltip explaining the _Federal Accounts_ module, continued work on the _IDV Activity_ module (launching in 1-2 sprints).
+* Site-wide: fixed a bug in tables where the last row of data (particularly when a scrollbar is present) was sometimes cut off and difficult to scroll, view, or select; fixed a bug where the custom award download (transaction-level) and ‘spending over time’ advanced search graph sometimes gave different $ totals.
+* Updated _About_ page to add a brief _'Development and Releases'_ section that includes a link to the release note repository.
+
+### API
+__Updates and Fixes__
+* [Seven new autocomplete endpoints](https://github.com/fedspendingtransparency/usaspending-api/tree/master/usaspending_api/api_contracts/contracts/autocomplete/accounts) for TAS and Federal Accounts
+* New CGAC/AID reference data table.
+* Added new flag to [/api/v2/awards/idvs/activity/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/awards/idvs/Activity.md) to hide edge cases (negative awards or no end date)
+* Updated executive compensation data to be stored with transaction records.
+* Corrected SQL logic used for categorization of loan transactions which was important for accurate aggregations.
+
+
 ## July 15, 2019
 ### Website
 __Updates and Fixes__
