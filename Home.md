@@ -1,5 +1,23 @@
 # Release Log
 
+## August 12, 2019
+### Website
+__Updates and Fixes__
+* Advanced Search: continued backend and frontend work in preparation for adding Treasury Account Symbol (TAS) and Federal Account to Advanced Search; fixed an issue where for a small number of loan awards, the total obligated amount displayed in advanced search did not match the total `original_loan_subsidy_cost` from the transaction download.
+* About page: added a _Licensing_ section to the [About](https://www.usaspending.gov/#/about) page.
+* Award Summary pages: tweaked to display the most recent non-null Executive Compensation data for transactions under the award, rather than the executive compensation data for the latest transaction.
+* IDV Summary page: tweaked the _Award Amounts_ section so that it no longer attempts to graphically display awards when all award amount fields are $0.
+* Fixed an issue of recent provenance with the monthly delta files under _Award Data Archive_ where data for deleted records was displayed in the wrong columns.
+
+### API
+__Updates and Fixes__
+* IDV activity default sorted by the obligated amount.
+* Official glossary entry for Primary Place of Performance Address updated to make it consistent with [standardized definition](https://max.gov/maxportal/assets/public/offm/DataStandardsFinal.htm).
+* Executive officer details added to [/api/v2/awards/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/awards/AwardProfile.md) for assistance awards.
+* Python code style now standardized to [Black](https://github.com/psf/black).
+* [CONTRIBUTING.md](https://github.com/fedspendingtransparency/usaspending-api/blob/master/CONTRIBUTING.md) and [LICENSE](https://github.com/fedspendingtransparency/usaspending-api/blob/master/LICENSE) files added to the project.
+
+
 ## July 29, 2019
 ### Website
 __Updates and Fixes__
