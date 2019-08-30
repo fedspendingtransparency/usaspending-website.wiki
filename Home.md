@@ -1,5 +1,73 @@
 # Release Log
 
+## August 26, 2019
+### Website
+__Updates and Fixes__
+* TAS & Federal Account in Advanced Search and Downloads: Added TAS and Federal Account (sometimes called “Program Source”) to Advanced Search filters and Award data downloads throughout the site. This was a significant technical undertaking that utilizes linked Award-level account spending data from agency financial systems submitted under the DATA Act. This change is a significant step forward in delivering on the promise of the DATA Act to link the Appropriation and Finance realms to Federal Awards. In coming sprints, we will add additional features to TAS/Federal Account search, including searching by title and code and enhanced discoverability and performance. See the Note in the Data and Download section for additional information on this data and its limitations.
+* IDV Summary Page: Added the completed IDV Activity module to the IDV Summary pages. This module provides a powerful, versatile visual overview of child and grandchild award orders under an IDV and their obligated amounts, periods of performance, and % of ceiling obligated. Users can select how many awards to view on screen at a time and see additional information by hovering over each award.
+* City Search: Fixed a bug where foreign locations with aberrant data in country code fields were not surfacing correctly via City Search; Fixed a bug where leading or trailing spaces were not being removed from city names in the autocomplete list.
+* Contract Summary Pages: Updated to source the Award Description from the initial transaction under the award, rather than the latest transaction.
+* Advanced Search: Fixed a bug where in certain edge cases, reloading a previously-searched URL hash would result in a blank screen; Fixed a bug where Sub-Grants connected to non-Grant assistance types displayed a count but no results in the Sub-Award table.
+* Glossary: Updated entry for TAS
+
+
+
+### API
+__Updates and Fixes__
+* Expanded Spending By Sub-Award to search and surface by all award type codes instead of only the contracts (A, B, C, D) and grants (02, 03, 04, 05) subsets.
+* Released new TAS and Federal Account filters in Advanced Search.
+    * [Availability Type Code](https://api.usaspending.gov/api/v2/autocomplete/accounts/a/)
+    * [Agency ID](https://api.usaspending.gov/api/v2/autocomplete/accounts/aid/)
+    * [Allocation Transfer Agency ID](https://api.usaspending.gov/api/v2/autocomplete/accounts/ata/)
+    * [Beginning Period of Availability](https://api.usaspending.gov/api/v2/autocomplete/accounts/bpoa/)
+    * [Ending Period of Availability](https://api.usaspending.gov/api/v2/autocomplete/accounts/epoa/)
+    * [Main Account Code](https://api.usaspending.gov/api/v2/autocomplete/accounts/main/)
+    * [Sub Account Code](https://api.usaspending.gov/api/v2/autocomplete/accounts/sub/)
+* Resolved a number hyperlinks between our [API](https://api.usaspending.gov/) site and the associated API endpoint contracts.
+
+### Data and Download Notes
+* TAS and Federal Account have been added to Award downloads throughout the site. Fields are called federal_accounts_funding_this_award and treasury_accounts_funding_this_award and take this format:
+    * federal_accounts_funding_this_award:
+    ```
+    [Account 1];[Account 2];[Account 3]; ... [Account N]
+    Where N is the total number of accounts associated with the award in Custom Account Data, and [Account] has format
+    [AID]-[MAC]
+        Example: "075-0512;075-0580;075-8004"
+    ```
+
+    * treasury_accounts_funding_this_award:
+  ```
+  [TAS 1];[TAS 2];[TAS 3]; ... [TAS N]
+  Where N is the total number of TAS associated with the award in Custom Account Data, and [TAS] has format
+  [ATA, if applicable]-[AID]-[X or BPOA/EPOA]-[MAC]-[SUB]
+      Example: "012-075-2019/2019-0512-000;075-X-0512-000;075-2017/2018-0512-000;075-X-0580-000;075-2019/2021-8004-000"
+  ```
+    For more information on the TAS components, see [here](https://fiscal.treasury.gov/cars/faqs.html).
+
+**Note**: This filter uses Account Breakdown by Award data (available [here](https://usaspending.gov/#/download_center/custom_account_data) in full) submitted by agencies to Treasury under the requirements of the DATA Act of 2014, which went into effect in FY17Q2. As such, this data (and thus this filter) only covers award transactions from January 2017 onward. Awards that began prior to that point will only surface via this filter if they have financial modifications post-January 2017. Note that a subset of agency-submitted Account Breakdown by Award data is not definitively linkable to a single Federal Award; unlinked data cannot be and is not used by this filter, but is available along with the rest of the Account Breakdown by Award Data in the [Custom Account Data](https://www.usaspending.gov/#/download_center/custom_account_data) section.
+* Action Date Fiscal Year: Action Date Fiscal Year has been added to added to all Prime Award and Sub-Award downloads throughout the site. New fields are called:
+    * `action_date_fiscal_year` (Prime Award download)
+    * `prime_award_action_date_fiscal_year` (Sub-Award download), and
+    * `subaward_action_date_fiscal_year` (Sub-Award download).
+This is a system-derived field that provides the relevant Federal Fiscal year (which runs 10/1 to 9/30) based on the Action Date fields.
+* Executive Compensation: While it was already available on the Award Summary pages, Executive Compensation information sourced from SAM.gov has been added to Award downloads throughout the site. Only recipients that meet certain criteria are required to submit this information; as such, it is only available for a relatively small subset of Awards. New fields are as follows:
+    * `highly_compensated_officer_1_name`
+    * `highly_compensated_officer_1_amount`
+    * `highly_compensated_officer_2_name`
+    * `highly_compensated_officer_2_amount`
+    * `highly_compensated_officer_3_name`
+    * `highly_compensated_officer_3_amount`
+    * `highly_compensated_officer_4_name`
+    * `highly_compensated_officer_4_amount`
+    * `highly_compensated_officer_5_name`
+    * `highly_compensated_officer_5_amount`
+
+
+
+###  Release of USAspending.gov
+
+For a release note archive and additional details, please see our [wiki](https://github.com/fedspendingtransparency/usaspending-website/wiki#august-12-2019).
+
 ## August 12, 2019
 ### Website
 __Updates and Fixes__
