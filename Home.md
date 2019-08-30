@@ -62,12 +62,6 @@ This is a system-derived field that provides the relevant Federal Fiscal year (w
     * `highly_compensated_officer_5_name`
     * `highly_compensated_officer_5_amount`
 
-
-
-###  Release of USAspending.gov
-
-For a release note archive and additional details, please see our [wiki](https://github.com/fedspendingtransparency/usaspending-website/wiki#august-12-2019).
-
 ## August 12, 2019
 ### Website
 __Updates and Fixes__
