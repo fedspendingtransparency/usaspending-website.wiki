@@ -1,6 +1,6 @@
 # Release Log
 
-## September 9, 2019
+## September 20, 2019
 ### Website
 __Updates and Fixes__
 * Added unique award key to contract and assistance data downloads throughout the site. This has been a consistent request of power users of the data, but can help all users understand how transactions relate to one another. All transactions that share a unique award key are rolled up for presentational purposes using that key (e.g., every transaction on a given Award Summary page shares the same unique award key). While the site has always used an internal unique award key, we are now surfacing it. See Data and Download notes below for more information, including format.
