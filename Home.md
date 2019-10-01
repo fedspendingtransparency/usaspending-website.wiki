@@ -10,9 +10,6 @@ __Updates and Fixes__
 * IDV Summary Page: improved hover tooltip on the IDV Activity Chart to distinguish between parent and grandparent IDVs.
 * Glossary: Clarified entry for Sub-Account code; updated entry for TAS to include link to definition for Federal Account.
 
-
-
-
 ### API
 __Updates and Fixes__
 * Two new endpoints to find associated award data:
@@ -39,11 +36,44 @@ __Updates and Fixes__
     * Note 1: an aggregate assistance record includes `record_type` = 1. A non-aggregate record includes `record_type` <> 1.
     * Note 2: `agency_identifier` is an FPDS field capturing the agency that submitted the record to FPDS (often distinct from the awarding or funding agency). We hold it in our database but do not surface it in downloads as a standalone field to avoid confusion with the other agency fields.
 
+## September 9, 2019
+### Website
+__Updates and Fixes__
+* Sub-Award Downloads have been substantially improved throughout the website (see Data and Download notes below for more information).
+* Advanced Search: enhanced performance of TAS/FA filter in edge cases with massive numbers of returned search results; changed AvailabilityTypeCode component of TAS filter to be case-insensitive; fixed a minor bug where mouse click on greyed-out down carets in the location filter errored the page; separated BPOA/EPOA filter tags with a '/' instead of '-' in locked-in filter visual.
+* IDV Page: removed "Federal Accounts" label above treemap view to reduce redundancy and provide a cleaner user experience; fixed a bug where links to non-existent recipient profiles were being created on pre-FY2008 records.
+* About Page: updated link to Federal Government Procurement Data Quality Summary to point to the new FY18 version of the report.
 
 
-###  Release of USAspending.gov
 
-For a release note archive and additional details, please see our [wiki](https://github.com/fedspendingtransparency/usaspending-website/wiki#august-12-2019).
+
+### API
+__Updates and Fixes__
+* Performance improvements to the new TAS and Federal Account filtering in Advanced Search.
+* Subaward downloads are comprised of DAIMS 1.3.1 data and contain updated header.
+* Added solicitation date to different downloads.
+* Improvements to [api/v2/awards/<award_id>/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/awards/award_id.md).
+* Running a mapping check between state code and state name to provide missing values when possible.
+* Display [all CFDA](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/awards/award_id.md#cfdainfo-object) related to an Assistance Award.
+
+
+### Data and Download Notes
+* Sub-Award data downloads throughout the site have been substantially improved in accordance with the changes from the [DATA Act Information Model Schema v1.3.1](https://fiscal.treasury.gov/data-transparency/DAIMS-current.html) (see File F tab [here](https://fiscal.treasury.gov/files/data-transparency/IDD-v1.3.1.xlsx)). In addition to being presented in a more logical order, many new elements have been added, including (but not limited to):
+    * Prime Award
+        * Award Description
+        * Base Action Date
+        * Funding and Awarding Agency
+        * NAICS / CFDA
+        * Place of Performance
+        * Prime Awardee Location
+        * TAS and Federal Account
+        * Unique Award Key
+    * Sub-Award
+        * Executive Compensation
+        * Subawardee Business Types
+        * ZIP Codes
+    * Solicitation Date (`solicitation_date` in the download) has been added to Contract Award downloads throughout the site.
+
 
 ## August 26, 2019
 ### Website
@@ -54,8 +84,6 @@ __Updates and Fixes__
 * Contract Summary Pages: Updated to source the Award Description from the initial transaction under the award, rather than the latest transaction.
 * Advanced Search: Fixed a bug where in certain edge cases, reloading a previously-searched URL hash would result in a blank screen; Fixed a bug where Sub-Grants connected to non-Grant assistance types displayed a count but no results in the Sub-Award table.
 * Glossary: Updated entry for TAS
-
-
 
 ### API
 __Updates and Fixes__
