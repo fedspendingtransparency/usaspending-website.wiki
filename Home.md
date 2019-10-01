@@ -1,5 +1,50 @@
 # Release Log
 
+## September 9, 2019
+### Website
+__Updates and Fixes__
+* Added unique award key to contract and assistance data downloads throughout the site. This has been a consistent request of power users of the data, but can help all users understand how transactions relate to one another. All transactions that share a unique award key are rolled up for presentational purposes using that key (e.g., every transaction on a given Award Summary page shares the same unique award key). While the site has always used an internal unique award key, we are now surfacing it. See Data and Download notes below for more information, including format.
+* Added `treasury_account_name` to Custom Account Download for all TAS-level downloads. This field provides the name of the `treasury_account_symbol field`, which provides useful information on the purpose of the treasury account.
+* Fixed a bug of recent vintage that had disabled a workaround to the FSRS practice of stripping out hyphens in subaward data. With the workaround restored, Prime Awards that contain hyphens in the award_id_fain (FAIN) field will now properly link to their subawards again.
+* Advanced Search: improved Sub-Account Code tooltip explanation within the TAS search filter.
+* IDV Summary Page: improved hover tooltip on the IDV Activity Chart to distinguish between parent and grandparent IDVs.
+* Glossary: Clarified entry for Sub-Account code; updated entry for TAS to include link to definition for Federal Account.
+
+
+
+
+### API
+__Updates and Fixes__
+* Two new endpoints to find associated award data:
+    * [/api/v2/awards/accounts/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/awards/accounts.md)
+    * [/api/v2/awards/funding_rollup/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/awards/funding_rollup.md)
+* Two new download endpoints for contracts and assistance awards:
+    * [/api/v2/download/contract/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/download/contract.md)
+    * [/api/v2/download/assistance/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/download/assistance.md)
+* Added unique award key `award_unique_key` to award and transaction downloads as the first column.
+* Altered the IDVs endpoint root from `/api/v2/awards/idvs/` to `/api/v2/idvs/` [API contracts](https://github.com/fedspendingtransparency/usaspending-api/tree/master/usaspending_api/api_contracts/contracts/v2/idvs).
+* Added `treasury_account_name` to all TAS level custom account downloads.
+
+### Data and Download Notes
+* Added unique award keys to contract and assistance downloads throughout the site. They are created from a concatenation of several fields in each record. If a component of the unique award key isn’t present in a given record, then "-NONE-" is used in place of that component in the concatenated string. Additional formatting information:
+
+| Award Type | Unique Key Element Name | Concatenation of Elements | Example |
+| ---------- | ----------------------- | ------------------------- | ------- |
+| Prime Contract | contract_award_unique_key | "CONT_AWD"; award_id_piid; agency_identifier; parent_award_id; parent_award_agency_id | [CONT_AWD_TDOX11F0020_2001_GS23F0187M_4730](https://www.usaspending.gov/#/award/CONT_AWD_TDOX11F0020_2001_GS23F0187M_4730) |
+| Prime Contract IDV | contract_award_unique_key | "CONT_IDV";  award_id_piid; agency_identifier | [CONT_IDV_TOS15F0019_2001](https://www.usaspending.gov/#/award/CONT_IDV_TOS15F0019_2001) |
+| Prime Financial Assistance Aggregate | assistance_award_unique_key | "ASST_AGG"; award_id_uri; awarding_sub_agency_code | [ASST_AGG_15CA35050692501_12F2](https://www.usaspending.gov/#/award/ASST_AGG_15CA35050692501_12F2) |
+| Prime Financial Assistance Non- Aggregate | assistance_award_unique_key | "ASST_NON"; FAIN; awarding_sub_agency_code | [ASST_NON_1805CA5MAP_7530](https://www.usaspending.gov/#/award/ASST_NON_1805CA5MAP_7530) |
+
+* Notes:
+    * Note 1: an aggregate assistance record includes `record_type` = 1. A non-aggregate record includes `record_type` <> 1.
+    * Note 2: `agency_identifier` is an FPDS field capturing the agency that submitted the record to FPDS (often distinct from the awarding or funding agency). We hold it in our database but do not surface it in downloads as a standalone field to avoid confusion with the other agency fields.
+
+
+
+###  Release of USAspending.gov
+
+For a release note archive and additional details, please see our [wiki](https://github.com/fedspendingtransparency/usaspending-website/wiki#august-12-2019).
+
 ## August 26, 2019
 ### Website
 __Updates and Fixes__
