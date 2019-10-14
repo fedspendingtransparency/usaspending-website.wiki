@@ -16,9 +16,9 @@ __Updates and Fixes__
 __Updates and Fixes__
 * Fixed a bug that resulted in errors in API calls run through the default Django Rest Framework UI in non-local environments.
 * Added several new endpoints to provide additional award details. Further details are provided on the [API documentation site](https://api.usaspending.gov):
-    * [Federal Account count by Award](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/awards/count/federal_account.md).
-    * [Subaward count by Award](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/awards/count/subaward.md).
-    * [Transaction count by Award](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/awards/count/transaction.md).
+    * [Federal Account count by Award](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/awards/count/federal_account.md)
+    * [Subaward count by Award](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/awards/count/subaward.md)
+    * [Transaction count by Award](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/awards/count/transaction.md)
     * [Award funding](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/awards/funding.md), for listing federal account financial data for the requested award
 * Improved accuracy when searching for awards within date range(s)--discussed above.
 * Added support for 2 and 4-digit NAICS codes.
