@@ -1,5 +1,36 @@
 # Release Log
 
+## October 07, 2019
+### Website
+__Updates and Fixes__
+* Advanced Search:
+    * Award Amount filter has been updated to fix a bug with searches involving $0 and to make the $ range search and checkbox search consistent with each other.
+    * Time Period filter has been updated to surface results in the award table whenever the selected time period(s) intersect the earliest or latest action date under the award (looking at all its transactions). Previously, it only looked at the latest action date under the award.
+    * To illustrate: under the previous system, only awards A1, A2, and A4 would surface in the table. Under the new system, awards A3, A5, and A8 will also surface.
+        * ![Award Date Ranges](https://files.usaspending.gov/docs/release_notes/media/award_date_range_filter.jpg)
+    * Links to Prime Recipient profiles have been added throughout the Advanced Search Tables and Categories tabs.
+    * Fixed a bug with the Keyword Search filter that involved redundant double-tagging of active keyword search terms.
+* IDV Award Summary Page: IDV Activity Chart now displays all awards visually regardless of how short the start and end date range is.
+
+### API
+__Updates and Fixes__
+* Fixed a bug that resulted in errors in API calls run through the default Django Rest Framework UI in non-local environments.
+* Added several new endpoints to provide additional award details. Further details are provided on the [API documentation site](https://api.usaspending.gov):
+    * [Federal Account count by Award](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/awards/count/federal_account.md).
+    * [Subaward count by Award](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/awards/count/subaward.md).
+    * [Transaction count by Award](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/awards/count/transaction.md).
+    * [Award funding](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/awards/funding.md), for listing federal account financial data for the requested award
+* Improved accuracy when searching for awards within date range(s)--discussed above.
+* Added support for 2 and 4-digit NAICS codes.
+* Added `parent_generated_unique_award_id` to the procurement award response for [/api/v2/awards/<id>/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/awards/award_id.md), allowing for persistent linking to parent IDVs.
+* Updated `solicitation_date` provided in downloads to type `Date` instead of `Datetime` for a cleaner display.
+
+### Data and Download Notes
+* Custom Account Download: fixed a bug where certain `agency_name` data was erroneously appearing blank.
+* Award data downloads:
+    * Updated award-level downloads site-wide to use the `award_description` from the base transaction rather than from the latest transaction.
+    * Updated award-level downloads site-wide to use the most recent non-null executive compensation data, if any exists.
+
 ## September 20, 2019
 ### Website
 __Updates and Fixes__
