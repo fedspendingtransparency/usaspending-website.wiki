@@ -1,5 +1,26 @@
 # Release Log
 
+## October 21, 2019
+### Website
+__Updates and Fixes__
+Updates and Fixes
+* Site-Wide: updated grouping logic for Department of Defense (DOD) to unroll Corps of Engineers – Civil Works (USACE) from DOD throughout the site. Specific affected areas include:
+    * DOD $ totals and drilldown contents in the Spending Explorer will no longer include USACE. USACE is separately broken out.
+    * Spending by Category in Advanced Search will now break out DOD and USACE.
+    * Downloads in award data archive, custom award download or custom account download where DOD is used as an agency filter will no longer include USACE data. Next sprint, we are adding USACE as a selectable agency filter option in these three downloads.
+* Sub-awards: fixed a bug that duplicated sub-award data on the site whenever we (infrequently) fully reloaded subaward data, and removed all duplicates created through previous reloads.
+* Corrected a bug of recent vintage in the sub-award downloads where `prime_award_funding_agency_code` and `prime_award_funding_agency_name` were mapped to the wrong database fields. They are now mapped correctly.
+
+
+### API
+__Updates and Fixes__
+* Added documentation to the following endpoints:
+    * [/api/v2/award_spending/recipient/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/award_spending/recipient.md)
+    * [/api/v2/federal_accounts/<federal_account_id>/available_object_classes/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/federal_accounts/available_object_classes.md)
+* Added NAICS/PSC hierarchies to [awards endpoint](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/awards/award_id.md)
+* Fixed a bug with API endpoints that accept the columns attribute (e.g., [advanced search award level download API](https://api.usaspending.gov/api/v2/download/awards)). An example use case of columns is asking to return a subset of columns in the award download files, rather than the full set of all columns. Previously, the download generation would fail if any column requested wasn’t present in every file in the generated ZIP.  Now, the download will generate properly as long as the requested columns are in at least one file contained in the generated ZIP.
+
+
 ## October 07, 2019
 ### Website
 __Updates and Fixes__
