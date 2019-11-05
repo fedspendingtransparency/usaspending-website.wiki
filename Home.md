@@ -1,9 +1,52 @@
 # Release Log
 
+## November 04, 2019
+### Website
+__Updates and Fixes__
+* **Award Summary Pages v2.0 Launch**: updated Award Summary Pages to v2.0 and retired v1.0. V2.0 offers a number of improvements, including (but not limited to):
+    * Page URL: the URL is permanent and uses the unique award key rather than the database ID integer. This allows you to move back and forth from downloaded data to the associated Award Summary Page in one step. Note that we will continue to accept the old Award Summary URL format.
+        * Old Format Example: https://www.usaspending.gov/#/award/12178065/
+        * New Format Example: https://www.usaspending.gov/#/award/CONT_AWD_DEAC0500OR22725_8900_-NONE-_-NONE-/
+    * Download: added a download button. The download includes all source data for the page (including award transactions, sub-awards, and federal account data) across several CSV files, along with a text file describing the contents of each file and a copy of the data dictionary.
+    * Page-wide changes:
+        * Added live links to agency profile pages, recipient profile pages, and the parent award page wherever appropriate.
+        * Added extensive hoverable tooltips, which add background information and context helpful to understand the information on the page and how data is being displayed.
+    * Header: added a header section that summarizes key information about the award in one place. Includes a timeline visualization of dates and the amount of time remaining on the award.
+    * Award Amount Section:
+        * Improved visuals and added hover states and a link that scrolls to the transaction table.
+        * Contracts: Updated to clearly distinguish between obligated amount, current award amount, and potential award amount. Added display for many edge cases.
+        * Grants: Updated to visualize non-federal funding amount.
+    * Description Section: for contracts, updated to add context to NAICS / PSC by displaying the full nested hierarchy of the codes attached to the award.
+    * Federal Accounts Section: patterned after the version on the IDV pages, this new section displays the federal accounts that fund the award and includes a scrolling link to the federal account data tab. Users can choose between a table and treemap view.
+    * Award History tabs: added counts, so you can see how many award transactions, Sub-Awards, and federal account funding transactions there are at a glance and prior to clicking the tabs.
+    * Additional Information Section: improved formatting, individual collapsible sections, and new fields.
+    * Coming Soon:
+        * The CFDA Program/Assistance Listing Section on Assistance pages will provide context on the program the award was issued under: program objectives, the applicants and beneficiaries it is intended for, a link to the program website, and a link to the authoritative reference information on the program at sam.gov.
+        * Contract and Grant Activity charts will visualize award modifications and their $ amounts on a timeline.
+        * The remaining explanatory tooltips will be added to the page in two weeks.
+* **Homepage**: updated the homepage banner numbers for FY 2019. A much more detailed treatment of this information can be found in the refreshed [2019 Your Guide to America’s Finance](https://datalab.usaspending.gov/americas-finance-guide/) on our partner site.
+* **Agency Profile Pages**: added pages for two small agencies: _District of Columbia Courts_ and _Patient-Centered Outcomes Research Trust Fund_.
+
+### API
+__Updates and Fixes__
+* Re-wrote existing API documentation to meet the API Blueprint specification. All API docs are now machine-readable and can be used for conformance tests to reduce regression bugs.
+* Added new endpoint to search for valid NAICS [/api/v2/references/naics/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/references/naics.md).
+* Purged many v1 endpoints from the API as part of the planned lifecycle of the API. The endpoints removed will return a HTTP 410 response for continuity. See [our API docs](https://api.usaspending.gov/docs/endpoints) for the list of active endpoints.
+* Added a [subset of the production database](https://files.usaspending.gov/database_download/) which can be helpful to developers running a local USAspending API application.
+* Refactored how agency data are stored in the database for easier linkage to other data sources (quarterly submission files and transactions).
+
+### Data and Download Notes
+* All Sub-Award data downloads:
+    * Dropped _prime_award_fiscal_year_ from all subaward downloads. It was duplicative of _prime_award_base_action_date_fiscal_year_.
+    * Renamed _prime_award_action_date_fiscal_year_ to _prime_award_base_action_date_fiscal_year_ to be clearer that it represents the fiscal year of the earliest (base) prime award action.
+    * Renamed _prime_award_action_date_ to _prime_award_base_action_date_ to be clearer that it represents the action date of the earliest (base) prime award action.
+* Prime Contract Data:
+    * FPDS.gov (the source of our contract data) has altered their treatment of _period_of_performance_start_date_ (called _Effective Date_ in FPDS). For awards with _action_date_ on or after October 25, 2019, the _period_of_performance_start_date_ will now propagate from the base award (modification_number = 0) instead of allowing each mod to have its own _period_of_performance_start_date_. Data with _action_date_ prior to this point will not be altered. For more information, see [here](https://www.fpds.gov/wiki/index.php/V1.5_SP_5.0).
+
+
 ## October 21, 2019
 ### Website
 __Updates and Fixes__
-Updates and Fixes
 * Site-Wide: updated grouping logic for Department of Defense (DOD) to unroll Corps of Engineers – Civil Works (USACE) from DOD throughout the site. Specific affected areas include:
     * DOD $ totals and drilldown contents in the Spending Explorer will no longer include USACE. USACE is separately broken out.
     * Spending by Category in Advanced Search will now break out DOD and USACE.
