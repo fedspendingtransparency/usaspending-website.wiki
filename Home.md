@@ -1,5 +1,41 @@
 # Release Log
 
+## November 18, 2019
+
+### Website
+__Updates and Fixes__
+* Award Summary Pages
+    * Added a CFDA Program / Assistance Listing section to all financial assistance pages. This section includes a wealth of information sourced from beta.SAM.gov on the predominant CFDA funding the award, including its objectives, website and beta.SAM.gov page links, and eligibility criteria.
+    * ![Award Date Ranges](https://files.usaspending.gov/docs/release_notes/media/2019_11_18_cfda.png)
+    * Added remaining explanatory tooltips across all pages and updated some existing tooltips to display newly-revised definitions and explanations.
+    * Updated Award History section to display counts for Transaction History and Federal Account Funding tabs on the IDV page. On grants and contract pages, updated Sub-Awards tab with improved language and fixed a bug where the _Sub-Award Percentage of Prime Award Obligated Amount_ was miscalculated in some cases.
+    * Updated Additional Information section for contract pages to properly fill out the Parent Award Details.
+    * Minor improvements to the labeling of the date section of financial assistance pages and the spacing of the Description section
+
+### API
+__Updates and Fixes__
+* Improved [/api/v2/awards/<award_id>/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/awards/award_id.md)
+    * Return more parent award details in the contract award response.
+    * Added `record_type`, `applicant_eligibility`, and `beneficiary_eligibility` to the assistance award response.
+    * Added NAICS and PSC hierarchy information to the IDV response.
+* Transaction ETL logic now utilizes the generated `transaction_unique_id` for determinig earliest and latest transactions on an award when `action_date` and `modification_number` are not sufficient to narrow things down to a single transaction.
+    * This field takes into account FPDS's `transaction_number` field which is common for procurement records from DoD.
+* Refactored TAS ETL script to store `internal_end_date` and `internal_start_date` in the database and unified the CSV and Broker-sourced loaders.
+* More API endpoints return the deterministic generated award id `generated_unique_award_id`/`unique_award_key` for easier linking to award summary pages.
+
+### Data and Download Notes
+* In assistance data downloads throughout the site, changed
+    * (award summary level only) `obligated_amount` -> `total_obligated_amount` to highlight that this is a sum total across all the award’s transactions.
+    * (award summary level only) `non_federal_funding_amount` -> `total_non_federal_funding_amount` to highlight that this is a sum total across all the award’s transactions.
+    * (award summary level only) `total_subsidy_cost` -> `total_loan_subsidy_cost` to highlight that this is a field applicable to loans only.
+    * (award summary level only) `total_loan_value` -> `total_face_value_of_loan` to highlight that this is a field applicable to loans only.
+    * (award summary level only) Removed `face_value_of_loan`, `original_subsidy_cost` because they are transaction-level not award summary-level fields.
+* In contract data downloads throughout the site, changed
+    * `commercial_item_test_program_code` -> `simplified_procedures_for_certain_commercial_items_code` to match the same change in FPDS
+    * `commercial_item_test_program` -> `simplified_procedures_for_certain_commercial_items` to match the same change in FPDS.
+    * (award summary level only) `obligated_amount` -> `total_obligated_amount` to highlight that this is a sum total across all the award’s transactions.
+* In account data downloads throughout the site, improved how `agency_name` and `allocation_transfer_agency_name` are populated; they are now based on `agency_identifier` and `allocation_transfer_agency_identifier` exclusively, and are never blank.
+
 ## November 04, 2019
 ### Website
 __Updates and Fixes__
