@@ -5,7 +5,7 @@
 ### Website
 __Updates and Fixes__
 * Fixed a bug which caused the download button and tooltips on Award Summary pages to not display properly in Internet Explorer.
-* Fixed a bug that caused a small number of __Award ID__ links in Keyword Search to go stale.
+* Fixed a bug that caused a small number of _Award ID_ links in Keyword Search to go stale.
 
 ### API
 __Updates and Fixes__
