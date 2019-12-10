@@ -1,5 +1,21 @@
 # Release Log
 
+## December 02, 2019
+
+### Website
+__Updates and Fixes__
+* Fixed a bug which caused the download button and tooltips on Award Summary pages to not display properly in Internet Explorer.
+* Fixed a bug that caused a small number of __Award ID__ links in Keyword Search to go stale.
+
+### API
+__Updates and Fixes__
+* Upgraded target Python version from 3.5 to 3.7 in preparation for Python 3.5's scheduled EOL in 2020. Backward compatibility to older python interpreters will not be maintained.
+* Significantly refactored the FPDS ETL process to improve handling of source data and increase performance.
+* Additional v1 endpoints were deprecated. See [API endpoints](https://api.usaspending.gov/docs/endpoints) for the current list.
+* [/api/v2/search/spending_by_award](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/search/spending_by_award.md) and [/api/v2/search/spending_by_award_count](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/search/spending_by_award_count.md) endpoints now support `object_class` and `program_activity` filters.
+* All API endpoints now return the deterministic generated award id `generated_unique_award_id`/`unique_award_key` for easier linking to award summary pages.
+* Refactored frontend to use v2/awards endpoints instead of v1/awards endpoints.
+
 ## November 18, 2019
 
 ### Website
