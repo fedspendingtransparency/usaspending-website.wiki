@@ -1,5 +1,43 @@
 # Release Log
 
+## December 16, 2019
+
+## Upcoming ZIP File and Filename Changes
+In the January 6th deploy, we will change the naming conventions of downloaded ZIP files and files contained within those ZIPs. The new naming conventions are more internally consistent, legible, information-rich, and perhaps most importantly, include a timestamp on all files; this last change means that you will no longer run into issues concurrently opening two files with the same name that came from separate downloads. In order to ease the transition for all those who have built scripts based on the old names, we are providing the new nomenclature in advance. See [this attachment](https://files.usaspending.gov/docs/release_notes/media/2019_12_16_USAspending_FileNameChangesfor_1-6-2020.xlsx).
+
+
+### Website
+__Updates and Fixes__
+* Advanced Search:
+    * In the Spending by Sub-Award table, entries under the Prime Award ID column now link to the award summary page of the prime award the sub-award is attached to.
+    * <img src="https://files.usaspending.gov/docs/release_notes/media/2019_12_16_primeaward_links.png" alt="PrimeAward Links example" width="258" height="204">
+    * View this update by performing an [Advanced Search](https://www.usaspending.gov/#/search), clicking the Sub-Awards toggle in the top right above the table, and scrolling to the Prime Award ID column.
+* Custom Award Data Download
+    * Enabled the Tab-Separated Value (TSV) file format for downloading data. When selected, it generates a .tsv file. Users may find this a helpful alternative in cases where they've run into trouble loading a .csv that has commas embedded within text fields.
+        * <img src="https://files.usaspending.gov/docs/release_notes/media/2019_12_16_permalinks.png" alt="Permalinks example" width="731" height="162">
+        * View this update by selecting it in the File Format section of our [Custom Award Data Download](https://www.usaspending.gov/#/download_center/custom_award_data) page.
+* Custom Account Data Download
+    * Fixed a bug with the 'Account Breakdown by Program Activity & Object Class' download that prevented the full set of expected data rows from surfacing much of the time due to not properly accounting for the direct_or_reimbursable_funding_source field in the criteria used to determine a unique data row.
+    * Updated the Federal Accounts listed under Department of Defense to include those from Army (017), Navy (021), and Air Force (057).
+        * View this update on our [Custom Account Data Download](https://www.usaspending.gov/#/download_center/custom_account_data) page.
+* Award Summary Pages:
+    * Fixed a bug that caused tooltips to display improperly on Internet Explorer.
+
+
+### API
+__Updates and Fixes__
+* Added `county_code` values to location data returned by [api/v2/awards/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/awards/award_id.md).
+* New capability to serve data downloads in Tab Separated Values (TSV) format in addition to the default CSV format.
+
+### Data and Download Content Notes
+* Added a `usaspending_permalink` header to all award and subaward data downloads that contains a hyperlink to the relevant Award Summary Page. This link will work to navigate you to that page in perpetuity.
+    * View an example of this update by downloading anything from our [Custom Award Data Download](https://www.usaspending.gov/#/download_center/custom_award_data) page.
+* Added `last_reported_submission_period` to account data from the 'Account Balances' and 'Account Breakdown by Program Activity & Object Class' downloads. This header identifies the fiscal year and quarter of the submission that the row of data originated in.
+    * View this update by downloading 'Account Balances' or 'Account Breakdown by Program Activity & Object Class' file types on our [Custom Account Data Download](https://www.usaspending.gov/#/download_center/custom_account_data) page.
+* Updated `direct_or_reimbursable_funding_source` to contain the values 'D' and 'R' instead of '1' and '2' in all account data throughout the site and downloads to make the meaning of the codes more obvious.
+* Updated treatment of the `object_class_code` field in all account data throughout the site and downloads so that the Unknown object class code is consistently conveyed as '000' instead of a mix of '0' and '000'.
+* Removed `annual_revenue` and `number_of_employees` headers from all award data downloads as planned and telegraphed in the July 15, 2019 release notes. This was due to the 2018 removal of these fields from our contract data source, the FPDS Atom feed.
+
 ## December 02, 2019
 
 ### Website
