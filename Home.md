@@ -1,5 +1,42 @@
 # Release Log
 
+## January 06, 2020
+
+### ZIP File and Filename Changes
+In the January 6th deploy, we are changing the naming conventions of downloaded ZIP files and files contained within those ZIPs. The new naming conventions are more internally consistent, legible, information-rich, and perhaps most importantly, include a timestamp on all files; this last change means that you will no longer run into issues concurrently opening two files with the same name that came from separate downloads. See [this XLSX attachment](2020_01_06_USAspendingFileNameChanges_v2.xlsx) for a complete list of the new names.
+_Note: we changed the formatting of one of the Custom Account downloads after some internal testing. These two changes are highlighted in yellow in the attached spreadsheet._
+
+### Website
+__Updates and Fixes__
+* Updated all internal links to Award Summary Pages throughout the site so they serve up a permanent URL containing the unique award key rather than the old internal database ID format.
+    * Example of new URL format: https://www.usaspending.gov/#/award/CONT_AWD_DEAC0500OR22725_8900_-NONE-_-NONE-/
+* Improved the Dates section on the Award Summary Pages 2.0 pages. New features include color coding for date types; coordination of the 'Today' position marker versus end date markers; and a current status indicator positioned directly above this section. Example screenshots:
+    * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_01_06_screenshot_1.png" alt="Dates Example 1" width="330" height="168">
+    * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_01_06_screenshot_2.png" alt="Dates Example 2" width="338" height="190">
+    * View an example of this update on a [contract page from Health and Human Services to the Icahn School of Medicine at Mount Sinai](https://www.usaspending.gov/#/award/CONT_AWD_HHSD200201793428C_7523_-NONE-_-NONE-/).
+* Added hyperlinks from the Sub-Award ID column in Advanced Search to the relevant prime award page. When you click this link, the site opens that prime award page, scrolls down to the Award History section, and opens the sub-award tab.
+    * View an example of this update by performing an [Advanced Search](https://www.usaspending.gov/#/search), toggling the Sub-Awards button, and clicking on any field in the Sub-Award ID column.
+* Updated interior page titles so that they reflect the content of the page. These titles appear as the tab name in web browsers and in search engine results.
+
+### Data and Download Notes
+* Added three new columns to sub-award downloads throughout the site:
+    * `subaward_fsrs_report_last_modified_date`
+        * subcontract and subgrant
+        * date the report that contains the subaward data was last updated in FSRS.
+    * `subaward_fsrs_report_id`
+        * subcontract and subgrant
+        * allows those with appropriate FSRS access to directly link to the FSRS report that led to this subaward record in USAspending. For example, `subaward_fsrs_report_id` = 2975c5062fdc0ecaa2c16c4dd4fab03b is used directly in an FSRS URL to tie back to the [source report](https://www.fsrs.gov/index.php?s=manager_ffata_reports&_mode=_form&_tab=core&id=2975c5062fdc0ecaa2c16c4dd4fab03b)
+    * `prime_award_project_title`
+        * subcontract only
+        * information on the project entered by the prime contractor into FSRS
+* Updated the titles for two existing columns in sub-award downloads throughout the site for clarity:
+    * `subaward_report_year` is now `subaward_fsrs_report_year`
+    * `subaward_report_month` is now `subaward_fsrs_report_month`
+* Updated `submission_period` column in Account Breakdown by Award download (Custom Account Data) and Award Summary Page download (Federal Account Funding file). This field is now formatted as "FY" + #### + "Q" + # (e.g., FY2019Q3 for Fiscal Year 2019 Quarter 3). Previously it just listed the last day of the submission period.
+* Updated `object_class_code` classification such that 0, 00, 000, and 0000 are treated identically. These numbers will now always appear as _000_ in Downloads.
+* Updated values for `direct_or_reimbursable_funding_source`, which now displays as either "D" for direct or "R" for reimbursable. Previously these values were denoted by "1" and "2" respectively.
+* Updated download status page title and text to more accurately describe the status of download file generation, particularly for downloads that failed to generate. (Prior to these changes, failed downloads were described as 'in progress' on this page.)
+
 ## December 16, 2019
 
 ## Upcoming ZIP File and Filename Changes
