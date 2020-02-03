@@ -1,5 +1,83 @@
 # Release Log
 
+## January 27, 2020
+
+### Website
+__Updates and Fixes__
+* Award Summary Pages
+    * Added recipient address to the header section of the site so it can be quickly viewed as soon as the page is loaded. A special version is displayed for awards with aggregated recipients or recipients that have been redacted to protect personally-identifiable information (PII) of individuals. The corresponding glossary entries for these special recipient types were also updated.
+    * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_01_27_award_summary_1.png" alt="Recipient Example" width="600" height="237">
+    * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_01_27_award_summary_2.png" alt="Multiple Recipient Example" width="595" height="318">
+    * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_01_27_award_summary_3.png" alt="Redacted PII Example" width="560" height="304">
+    * Added the NAICS/PSC hierarchy and an improved tooltip to the Description section of Contract IDV pages. It had previously been added to Contract pages.
+    * Check out these updates in this [award from the Department of Energy to the Regents of the University of California to fund the Lawrence Berkeley National Laboratory](https://www.usaspending.gov/?utm_source=email&utm_medium=releasenotes&utm_campaign=98#/award/CONT_AWD_DEAC0205CH11231_8900_-NONE-_-NONE-)
+* Updated Award Summary Page URLs to properly URL-encode characters that are in the unique award key but are non-standard for URLs (e.g., spaces or $ ^ @ / ' # % Â or ! characters). With this update, these characters are now properly URL-encoded in the `usaspending_permalink` field in the download and the URLs created when users navigate to affected award summary pages on the site. The unique award keys themselves are unchanged and continue to include the original characters. This preserves the original unique_award_key data, the direct link between them and the Award Summary Page URLs, and the functionality of those URLs when special characters are involved.
+    * Example of non-functional old URL with non-standard characters:
+        * `usaspending.gov/#/award/ASST_NON_R!D1102A37    10_12E2`
+    * Functional URL for same page after URL-encoding non-standard characters:
+        * `usaspending.gov/#/award/ASST_NON_R%21D1102A37%20%20%20%2010_12E2/`
+* Advanced Search
+    * Updated the 'Award ID' filter such that it now accepts quotation marks that, when provided, force a search for the entire string as one unit matched against the entire Award ID. This affects Award IDs that contain characters that are interpreted as delimiters (most commonly: spaces, `-`, or `_` characters), whose components continue to be searched like separate 'words in a sentence' if they are not wrapped in quotation marks.
+        * For example, compare the following Award ID searches:
+            * `"RRB_201902_ 8051_ AL*003"` yields 1 result
+            * `RRB_201902_ 8051_ AL*003` yields 1 result
+            * `RRB_201902` yields 11,020 results
+            * `AL**003` yields 155 results
+            * `"AL**003"` yields 0 results
+            * `0001` yields 230 grant Award IDs that contain "0001" such as `FR-INF-0001-17`
+            * `"0001"` yields 0 grant Award IDs, since none of these Award IDs solely consist of `0001`
+    * Fixed a bug in the link from the Sub-Awards ID field in Advanced Search. Previously, the link would open the relevant Award Summary Page but did not always properly scroll to the Sub-Award section of the page.
+    * Fixed a bug that prevented users of Internet Explorer or Microsoft Edge from using the Program Source (TAS) filter successfully.
+
+### API
+__Updates and Fixes__
+* Improved the API response when requesting downloads to reduce confusion and point API users to the relevant status endpoint to monitor download generation progress.
+* Improved messages for success and error responses for those API endpoints limited by design to only surface award data from FY2008-present.
+* Refactored code so now-redundant `legal_entity` table could be removed from database, reducing database size significantly.
+* Improved queue classes and functionality which are a core component of the download generation process.
+* Optimized unit and integration tests, significantly reducing runtime for test executions.
+* Squashed database schema definition files to simplify database initializations, which is a common activity during code tests.
+
+###  Release of USAspending.gov
+* Account Data
+    * Added 'last_modified_date' to all Account Data downloads. This field conveys the date a given row of data was published.
+    * For Account Breakdown by Award downloads throughout the site:
+        * For clarity and consistency across files, renamed:
+            * 'piid' to 'award_id_piid'
+            * 'parent_award_piid' to 'parent_award_id_piid'
+            * 'fain' to 'award_id_fain'
+            * 'uri' to 'award_id_uri'
+            * 'primary_place_of_performance_zip_4' to 'primary_place_of_performance_zip_code'
+        * To add value and improve consistency across files (note that all of these fields require that the Account Breakdown By Award data in the row has been successfully linked to an Award):
+            * Added 'award_unique_key'.
+            * Added 'period_of_performance_start_date', 'period_of_performance_current_end_date', and 'ordering_period_end_date'.
+            * Added 'awarding_office_code', 'awarding_office_name', 'funding_agency_code', 'funding_agency_name', 'funding_sub_agency_code', 'funding_sub_agency_name', 'funding_office_code', and 'funding_office_name'.
+            * Added 'product_or_service_code' and 'product_or_service_code_description.'
+            * Added 'usaspending_permalink'. For Account Breakdown By Award data that has been successfully linked to an Award, this contains the URL of its Award Summary Page.
+            * Added 'recipient_zip_code' and 'primary_place_of_performance_zip_code' to the Federal Account version of the file, where they had been missing.
+    * Improved how federal account level data is collated in regard to direct_or_reimbursable_funding_source and eliminated spurious rows ($0 across all amount fields) where possible from generated downloads for Account Breakdown by Program Activity & Object Class and Account Breakdown by Award files.
+    * Updated 'federal_account_name' to use the title of the newest TAS within the Federal Account. This change applies to all Account Data downloads and Federal Account Profiles.
+* Award Data
+    * For all assistance downloads (**transaction** and **award** level)
+        * Added 'primary_place_of_performance_scope' to reduce confusion surrounding the place of performance fields in assistance data. It clearly conveys the range of the place of performance for a given award, from the narrowest (Single ZIP code) to widest (Multi-state or Foreign Country).
+    * For **transaction-level** assistance downloads (not award-level) throughout the site, made the following changes for clarity and consistency across files, and to add value:
+        * Renamed 'original_subsidy_cost' to 'original_loan_subsidy_cost'
+        * Renamed 'total_subsidy_cost' to 'total_loan_subsidy_cost'
+        * Renamed 'total_loan_value' to 'total_face_value_of_loan'
+        * Added 'total_obligated_amount'
+        * Added 'total_non_federal_funding_amount'
+        * Removed 'total_funding_amount' entirely because it meant something quite different at the transaction level than the award level and contributed to significant confusion as a result. As merely the sum of 'federal_action_obligation' and 'non_federal_funding_amount', it also added little value.
+    * For all contract downloads (transaction and award level) throughout the site:
+        * Renamed 'parent_award_id' to 'parent_award_id_piid' for consistency.
+    * For award-level contract downloads (not transaction-level) throughout the site:
+        * Added 'price_evaluation_adjustment_preference_percent_difference' for consistency with the transaction-level file.
+* Sub-Grant Data
+    * Added 'prime_award_primary_place_of_performance_scope' to all sub-grant data throughout the site.
+* Custom Award Download:
+    * Added a TXT (Pipe-delimited) file format option. Downloads are .txt files with '|' characters separating values in the same row and new lines separating rows. The two existing file format options remain unchanged.
+        * View this update by visiting our [Custom Award Download page](https://www.usaspending.gov/?utm_source=email&utm_medium=releasenotes&utm_campaign=98#/download_center/custom_award_data).
+    * Improved SQL query coding in Custom Award Download so that downloads complete faster.
+
 ## January 06, 2020
 
 ### ZIP File and Filename Changes
