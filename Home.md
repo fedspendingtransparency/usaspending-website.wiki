@@ -111,8 +111,6 @@ __Updates and Fixes__
     * `subaward_report_year` is now `subaward_fsrs_report_year`
     * `subaward_report_month` is now `subaward_fsrs_report_month`
 * Updated `submission_period` column in Account Breakdown by Award download (Custom Account Data) and Award Summary Page download (Federal Account Funding file). This field is now formatted as "FY" + #### + "Q" + # (e.g., FY2019Q3 for Fiscal Year 2019 Quarter 3). Previously it just listed the last day of the submission period.
-* Updated `object_class_code` classification such that 0, 00, 000, and 0000 are treated identically. These numbers will now always appear as _000_ in Downloads.
-* Updated values for `direct_or_reimbursable_funding_source`, which now displays as either "D" for direct or "R" for reimbursable. Previously these values were denoted by "1" and "2" respectively.
 * Updated download status page title and text to more accurately describe the status of download file generation, particularly for downloads that failed to generate. (Prior to these changes, failed downloads were described as 'in progress' on this page.)
 
 ## December 16, 2019
