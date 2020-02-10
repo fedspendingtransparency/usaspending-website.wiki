@@ -38,7 +38,7 @@ __Updates and Fixes__
 * Optimized unit and integration tests, significantly reducing runtime for test executions.
 * Squashed database schema definition files to simplify database initializations, which is a common activity during code tests.
 
-###  Release of USAspending.gov
+### Data and Download Notes
 * Account Data
     * Added 'last_modified_date' to all Account Data downloads. This field conveys the date a given row of data was published.
     * For Account Breakdown by Award downloads throughout the site:
