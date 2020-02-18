@@ -1,5 +1,41 @@
 # Release Log
 
+## February 10, 2020
+
+### Website
+__Updates and Fixes__
+* Improved the Recipient and State profile pages so that they update their URLs when the user selects a Time Period filter (e.g., FY18). Previously, these selections did not change the URL and thus links shared to this page did not capture the specific time frame that the link sharer was viewing.
+    * Check out these updates on our [Recipient](https://usaspending.gov/?utm_source=email&utm_medium=releasenotes&utm_campaign=99#/recipient) and [State](https://www.usaspending.gov/?utm_source=email&utm_medium=releasenotes&utm_campaign=99#/state) Profile pages
+    * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_02_10_fy_picker.gif" alt="FY state in URL" width="908" height="512">
+* Fixed a bug that prevented the Federal Account Profile pages from loading properly on tablet and mobile devices.
+* Fixed a bug in IDV Award Summary Pages where the "This IDV" tab under the "Award Amounts" section was displaying blank data.
+* Fixed a bug that prevented users from typing within Advanced Search filter boxes while the Glossary was open.
+* Fixed a bug that caused the Featured Content section of the homepage to display improperly on Internet Explorer
+* Updated the name of the 'Broadcasting Board of Governors (BBG)' to 'U.S. Agency for Global Media (USAGM)' throughout the site to reflect its name change.
+
+### API
+__Updates and Fixes__
+* Upgraded application from Django 1.11 to 2.2, a significant update to keep the site current and secure.
+* Created new transaction data tables `source_assistance_transaction` and `source_procurement_transaction`, which are exact Schema copies of the `published_award_financial_assistance` and `detached_award_procurement` in the Data Act Broker database, respectively.
+* Removed `references_location` table, which simplifies the Schema and reduces database volume. All data were originally sourced from `transaction_fabs` and `transaction_fpds` and can still be found there.
+* Updated [api/v2/references/naics](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/references/naics.md) response so the `count` value is now 0 instead of 1 for NAICS codes with no children.
+* Updated on-screen version of [api/v2/download/status/](https://api.usaspending.gov/api/v2/download/status) and [api/v2/bulk_download/status/](https://api.usaspending.gov/api/v2/bulk_download/status/) so that they correctly display as GET endpoints (the endpoints themselves were already GET, this was just a display issue).
+* Added more detailed response to download count endpoint [api/v2/download/count/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/download/count.md) to provide more context of the download limit and explain invalid requests.
+* Updated API documentation for [api/v2/search/spending_by_award/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/search/spending_by_award.md) endpoint to state that _award_type_codes_ is a required field. The endpoint itself already required this field; this merely aligned the documentation with the existing function.
+
+### Data and Download Notes
+* In order to align with name changes made in the Federal Procurement Data System (FPDS), updated the following column headers for all Contract Award data downloads (as well as the "Business Types" field of the contract award summary pages)
+    * _gfe_gfp_code_ becomes _government_furnished_property_code_
+    * _gfe_gfp_ becomes _government_furnished_property_
+    * _alaskan_native_owned_corporation_or_firm_ becomes 'alaskan_native_corporation_owned_firm_
+    * _foreign_owned_and_located_ becomes _foreign_owned_
+    * _native_hawaiian_owned_business_ becomes _native_hawaiian_organization_owned_firm_
+    * _tribally_owned_business_ becomes _tribally_owned_firm_
+    * _receives_contracts_and_grants_ becomes _receives_contracts_and_financial_assistance_
+    * _receives_grants_ becomes _receives_financial_assistance_
+* Fixed a bug where _subawardee_business_types_ was being transmitted in the sub-grant downloads as two-character codes instead of the names corresponding to those codes.
+
+
 ## January 27, 2020
 
 ### Website
