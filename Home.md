@@ -1,5 +1,27 @@
 # Release Log
 
+## February 24, 2020
+
+### API
+__Updates and Fixes__
+* Improved the handling of the columns parameter in the download and bulk_download endpoints in cases where the requested columns do not intersect with those in a given download file. In these cases, that file is now appropriately generated with no headers instead of with a single header.
+* Added new endpoints for Spending by Category. The pre-existing [api/v2/search/spending_by_category](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/search/spending_by_category.md) endpoint has not changed behavior, but the following new endpoints specify the `category` in the URL to be more RESTful:
+    * Spending by Awarding Agency: [api/v2/search/spending_by_category/awarding_agency/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/search/spending_by_category/awarding_agency.md)
+    * Spending by Awarding Sub-Agency: [api/v2/search/spending_by_category/awarding_subagency/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/search/spending_by_category/awarding_subagency.md)
+    * Spending by Funding Agency: [api/v2/search/spending_by_category/funding_agency/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/search/spending_by_category/funding_agency.md)
+    * Spending by Funding Sub-Agency: [api/v2/search/spending_by_category/funding_subagency/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/search/spending_by_category/funding_subagency.md)
+
+### Data and Download Notes
+* Added a new column to the beginning of all Custom Account Data Download files called `reporting_agency_name`. This column provides the name of the agency that submitted and certified that row of account data in the DATA Act Broker. Sometimes this agency differs from the owner of the TAS itself (as captured in the `agency_identifier` and `agency_name` fields).
+* Updated the 'File Type' section of Custom Account Data Download so that multiple types can be selected per download, rather than only one of the three. The related [api/v2/download/accounts](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/download/accounts.md) endpoint was also updated to service multiple types at once. When multiple types are selected, they are bundled into a single zip file.
+* Updated federal account bucketing so that certain AID = 011 Federal Accounts are now grouped under the Department of Defense throughout the site. Additional details can be found [here](https://github.com/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/references/constants.py#L11-L25).
+* The API responses for Spending By Category and Spending By Geography endpoints for counties are now grouped by county code instead of name + code to improve consolidation. Also updated reference data of counties and states (used for cleaner aggregations and API responses), which now updates automatically from https://geonames.usgs.gov/docs/federalcodes/NationalFedCodes.zip.
+* Updated the Custom Account Data Download agency dropdown list to show only those agencies that report quarterly to the DATA Act Broker. In so doing, also added two agencies to this list that were previously missing.
+* Fixed a bug of recent vintage on the download waiting pages that could lead to flashing loops.
+* Upper-cased all program activity names to prevent them from being treated as distinct program activities based on casing differences alone and to normalize display.
+* Fixed a bug in the DABS ETL script where a sufficiently large certified DABS submission in Broker could cause an error during the load into [USAspending.gov](http://usaspending.gov/)'s database. The `load_submission` management command was updated to chunk File C during processing instead of loading the entire file into memory.
+
+
 ## February 10, 2020
 
 ### Website
