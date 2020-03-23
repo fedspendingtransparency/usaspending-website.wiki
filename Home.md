@@ -1,6 +1,6 @@
 # Release Log
 
-## March 9, 2020
+## March 09, 2020
 
 ### Note for Delta File Users: February/March Delta Files
 The February delta files for All Financial Assistance and All Contracts did not include every record that they should have. We have incorporated all records that were missing in the February deltas within the March deltas; once you integrate the March deltas, you should be back up to date. If you do not already use the delta files, none of this will have an impact on you. Delta files are located [here](https://www.usaspending.gov/#/download_center/award_data_archive).
