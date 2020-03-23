@@ -1,5 +1,33 @@
 # Release Log
 
+## March 9, 2020
+
+### Note for Delta File Users: February/March Delta Files
+The February delta files for All Financial Assistance and All Contracts did not include every record that they should have. We have incorporated all records that were missing in the February deltas within the March deltas; once you integrate the March deltas, you should be back up to date. If you do not already use the delta files, none of this will have an impact on you. Delta files are located [here](https://www.usaspending.gov/#/download_center/award_data_archive).
+
+### Website
+__Updates and Fixes__
+* Added links at the bottom-right of every page to our social media platforms.
+    * Check out this update by scrolling to the bottom of [any USAspending.gov](https://www.usaspending.gov/?utm_source=email&utm_medium=releasenotes&utm_campaign=101#/) page.
+    * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_03_09_social.png" alt="Social Media Links" width="789" height="287">
+* Added social share buttons to our Glossary entries, including the ability to easily link them.
+    * Check out [one of our Glossary entries](https://www.usaspending.gov/?utm_source=email&utm_medium=releasenotes&utm_campaign=101#/?glossary=obligation) and share it with your friends
+    * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_03_09_glossary.png" alt="Glossary Share Icons" width="281" height="568">
+* Fixed a bug that caused inconsistencies in the 'Unreported Data' field of Spending Explorer between 'Budget Function' and 'Object Class' starting points.
+* Fixed a bug that prevented the federal account dropdown menu from displaying more than 100 federal accounts (e.g., for DOD) on Custom Account Download.
+* Updated the Custom Award Download agency dropdown to remove a couple small agencies with no award data, add a few small agencies that did not previously appear but that do have award data, and to consolidate duplicative SubTier name entries in the dropdown within all agencies that featured them.
+* Fixed a bug of recent vintage that prevented award transactions from appearing on certain assistance Award Summary pages when special characters appeared in the unique award key.
+
+
+### API
+__Updates and Fixes__
+
+### Data and Download Notes
+* The [spending endpoint](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/spending.md) now provides consistent unreported data amounts between `type: budget_function` and `type: object_class`.
+* The [spending by award](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/search/spending_by_award.md) and [spending by award count](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/search/spending_by_award_count.md) no longer accept `recipient_id` as a filter.
+* If a filter is added that an endpoint can't use, an extra message is added to the `messages` array from the response stating that it was not used.
+* Elasticsearch version upgraded from 6.2 to 7.1.
+
 ## February 24, 2020
 
 ### API
