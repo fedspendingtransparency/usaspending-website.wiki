@@ -1,5 +1,39 @@
 # Release Log
 
+## March 23, 2020
+
+### Website
+__Updates and Fixes__
+* Advanced Search:
+    * Updated 'Agency' filter autocomplete so that it only returns Awarding Agencies, Awarding Sub-Agencies, Funding Agencies, and Funding Sub-Agencies that are actually present in the data; if an agency is not listed in the underlying transactional award data, it will not show up here. This change was made so that users aren't presented with selections upfront that can never lead to search results.
+    * Fixed a bug of recent vintage that prevented some Advanced Search URLs from properly replicating the locked-in search filters when pasted in a new tab or shared.
+    * Updated the search results Table so that it properly displays $0 amounts as $0 instead of blank.
+    * Fixed a bug with how the 'Award Amounts' filter interfaces with loan awards.
+    * In the 'Agency' filter: in a few cases, Sub-Agency names were repeated multiple times in the autocomplete for the same TopTier Agency. We updated the autocomplete behavior so that the same Sub-Agency name now only displays once per TopTier Agency. This has no effect on search results.
+    * Visit our [Advanced Search page](https://www.usaspending.gov/?utm_source=releasenotes&utm_medium=email&utm_campaign=102#/search) to view these updates
+* Award Summary Pages:
+    * Fixed a bug so that Recipient addresses are correctly and completely displayed at the top of the page.
+        * Visit any Award Summary page to view this update, such as this [grant from the National Science Foundation](https://usaspending.gov/?utm_source=releasenotes&utm_medium=email&utm_campaign=102#/award/ASST_NON_2024124_4900)
+    * Improved the consistency, clarity of labels, and completeness of the Parent Award Details and Related Awards sections of Contract and IDV Award Summary pages.
+        * Visit any Contract or IDV page to view this update, such as this [delivery order from the Department of Education](https://www.usaspending.gov/?utm_source=releasenotes&utm_medium=email&utm_campaign=102#/award/CONT_AWD_EDFSA15O0090_9100_HHSN316201200026W_7529)
+    * A very small number of agencies have reported award data to FPDS or FABS but do not have agency profile pages, since they do not submit full quarterly DATA Act submissions to Treasury. Up to this point, award summary pages from awards tied to these agencies contained broken links to those agencies' non-existent agency pages. We removed the broken hyperlinks.
+* Fixed a bug related to the rollover to FY20 account data that affected the visual display of the Fiscal Year dropdown in the Spending Explorer pages
+* Fixed a bug of recent vintage that limited the display of results when searching for multiple DUNS at one time (separated by spaces) in the Keyword Search page
+
+### API
+__Updates and Fixes__
+* Bulk Download endpoints now take type codes instead of type names for prime award types and sub award types. See [here](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/bulk_download/awards.md) for more details.
+
+### Data and Download Notes
+* Custom Award Data Download page:
+    * Combined the 'Award Level' and 'Award Types' sections. Users can now more clearly choose the exact award types (including Sub-Award types) they want included in the download. They also may choose Insurance for the first time as a separate category.
+    * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_03_23_award_types.png" alt="New Award Type Selector" width="585" height="706">
+    * Updated the 'Location' section to allows users to choose between Recipient Location and Place of Performance (previously, only Recipient Location was on offer).
+    * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_03_23_locations.png" alt="New PPoP Location Filter" width="395" height="481">
+    * In the 'Agency' section: in a few cases, Sub-Agency names were repeated multiple times in the SUB-AGENCY box for the same TopTier Agency. Now they will only display once. This has no effect on the downloads generated.
+    * Visit our Custom Award Data Download page to view these updates
+* Derived fields `primary_place_of_performance_scope` and `prime_award_primary_place_of_performance_scope` were not properly filled in for a subset of data; updated the data to fill it in for all remaining records.
+
 ## March 09, 2020
 
 ### Note for Delta File Users: February/March Delta Files
