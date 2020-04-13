@@ -1,5 +1,44 @@
 # Release Log
 
+## April 06, 2020
+
+### Website
+__Updates and Fixes__
+* Advanced Search Agency Filter
+    * Fixed a bug that occurred when searching for a Sub-Agency whose name is shared by more than one Top-Tier Agency (e.g., many agencies include an _Office of the Inspector General_ Sub-Agency). Instead of showing results for the specific Top-Tier Agency + Sub-Agency combination you had selected, all records matching the Sub-Agency name would be shown across the government. The filter now applies the full Top-Tier + Sub-Agency combination selected.
+    * To make the selected Top-Tier + Sub-Agency combination clearer, we updated the Sub-Agency selected filter cards to include the associated Top-Tier Agency; previously, they just showed the Sub-Agency Name.
+    * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_04_06_awarding_agency.png" alt="New Awarding Agency Filter Text" width="250" height="60">
+    * View this update by visiting our [Advanced Search page](https://www.usaspending.gov/?utm_source=releasenotes&utm_medium=email&utm_campaign=103#/search).
+* To reduce confusion and redundancy, updated Advanced Search and Custom Award download agency dropdowns so that Sub-Agency names that match the TopTier agency name are no longer returned.
+* Updated the Financial Assistance Award Summary pages to display all Assistance Listings/CFDAs associated with an award, rather than just the predominant CFDA:
+    * When multiple CFDA apply, the CFDA overview at the top of the page shows the predominant CFDA, highlights the total number of programs involved, and provides a link that scrolls to the CFDA Program section for users seeking more detail.
+    * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_04_06_cfda_overview.png" alt="CFDA Overview" width="260" height="82">
+    * When multiple CFDA apply, the CFDA Program section shows each and the funding it contributes. Both table and treemap views are available. Users can click on each CFDA to see more detail about the program.
+    * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_04_06_cfda_table.png" alt="CFDA Table" width="480" height="360">
+    * Added a column for 'CFDA Number' to the _Transaction History_ tab of the Award History table so it is clear which CFDA is associated with each transaction. Also tightened the column widths within the table.
+    * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_04_06_cfda_column.png" alt="New CFDA Column" width="400" height="124">
+    * The screenshots illustrating this update were taken from [this grant](https://www.usaspending.gov/?utm_source=releasenotes&utm_medium=email&utm_campaign=103#/award/ASST_NON_CTF58T440_1450) from the Department of the Interior to the Menominee Indian Tribe of Wisconsin.
+
+### API
+__Updates and Fixes__
+* Added CFDA Number to [transactions endpoint](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/transactions.md).
+* Fixed data source for 'pop_country_name' in the materialized views for FPDS transactions and awards containing FPDS transactions.
+* For search and download endpoints that use the 'filters' key, the 'NAICS' filter now works differently:
+    * While legacy functionality is still supported at present, the [current NAICS filter](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/search_filters.md) functionality will support a NAICS filter object with two arrays.
+    * When 'require' is provided, search will only return results that have a NAICS code that starts with one element from the require list.
+    * When 'exclude' is provided, search will only return results that do NOT have a NAICS code that starts with any element from the exclude list.
+    * If the same code is included in both lists, both rules apply (and no results will be returned).
+    * If a prefix of a code in one list is provided in the other (e.g. exclude contains '11' but require contains '1111'), the more specific (longer) rule supersedes when it applies. In the previous example, '111123' would be returned, but '112223' would not, since it does not start with the '1111' provided in the require array.
+    * If a code is provided to the NAICS filter with less than 6 characters, it will match any NAICS code with the provided characters as a prefix. For example, if '11' is provided, '111111', '112211', '112233', and so on will match. Codes now MUST be 2, 4, or 6 characters in length.
+
+### Data and Download Notes
+* Improved our sub-award linking algorithm and processes:
+    * Aggregate prime awards are now excluded from the consideration pool when looking for a prime award to link a new subaward record to.
+    * In the unlikely event that multiple prime awards match the linking criteria, no link is established.
+* Updated agency reference data, adding and modifying several agency URLs and CJs. This data affects the Agency Profile pages.
+    * View an updated CJ link by visiting the [NWTRB Agency Profile Page](https://www.usaspending.gov/?utm_source=releasenotes&utm_medium=email&utm_campaign=103#/agency/654).
+
+
 ## March 23, 2020
 
 ### Website
