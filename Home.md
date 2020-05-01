@@ -1,5 +1,51 @@
 # Release Log
 
+## April 20, 2020
+
+### Website
+__Updates and Fixes__
+* Added hyperlinks to the Recipient column of the Award table section of the Federal Account Profile pages. The links bring you to the relevant Recipient Profile page.
+    * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_04_20_spending_by_award.png" alt="Spending By Award edits" width="450" height="203">
+    * View this update by visiting the [Science and Technology federal account of the Environmental Protection Agency](https://www.usaspending.gov/?utm_source=releasenotes&utm_medium=email&utm_campaign=104#/federal_account/068-0107), from which the above screenshot was taken
+*  Added a dropdown to the CFDA Program / Assistance Listing Information section of assistance Award Summary Pages that involve multiple CFDA programs. When users drill down to the details for a single CFDA program, they can now switch to other CFDA programs via this dropdown without returning to the full table list.
+    * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_04_20_cfda_table.png" alt="CFDA Table" width="419" height="300">
+    * View this update by visiting this [Direct Payment Summary from the Department of the Interior to the Menominee Indian Tribe of Wisconsin](https://www.usaspending.gov/?utm_source=releasenotes&utm_medium=email&utm_campaign=104#/award/ASST_NON_CTF58T440_1450), from which the above screenshot was taken
+
+### API
+__Updates and Fixes__
+* The following endpoints have been added to replace spending_by_category for each specific value of the 'category' parameter:
+    * [/api/v2/search/spending_by_category/cfda/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/search/spending_by_category/cfda.md)
+    * [/api/v2/search/spending_by_category/country/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/search/spending_by_category/country.md)
+    * [/api/v2/search/spending_by_category/county/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/search/spending_by_category/county.md)
+    * [/api/v2/search/spending_by_category/district/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/search/spending_by_category/district.md)
+    * [/api/v2/search/spending_by_category/federal_account/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/search/spending_by_category/federal_account.md)
+    * [/api/v2/search/spending_by_category/naics/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/search/spending_by_category/naics.md)
+    * [/api/v2/search/spending_by_category/psc/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/search/spending_by_category/psc.md)
+    * [/api/v2/search/spending_by_category/recipient_duns/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/search/spending_by_category/recipient_duns.md)
+    * [/api/v2/search/spending_by_category/state_territory/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/search/spending_by_category/state_territory.md)
+* [TAS filter endpoint](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/references/filter_tree/tas.md) has been created to provide subsets of the hierarchical groupings of Treasury Account Symbols. These endpoints will be used to support future updates to the TAS filter.
+* Spending by Geography now includes values for  'population' and 'per_capita' for each region provided. The numbers are sourced from 2019 U.S. Census estimates. See [endpoint documentation](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/search/spending_by_geography.md) for more details.
+* [/api/v2/federal_accounts/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/federal_accounts.md) endpoint updated to show every federal account with submissions, even if they don't have submissions in the fiscal year requested.
+* Updated the Recipient Profile page workflow and ETL script so that it is no longer dependent on materialized view generation; this dependency sometimes led to oddities on Recipient Profile pages while the matviews were generating
+* Updated links between treasury_appropriation_account, federal_account, and toptier_agency tables, so that each Federal Account is under an Agency, and each TAS is under the same agency as its parent Federal Account. This will cause differences in Custom Account Download and https://www.usaspending.gov/#/federal_account page results. See [here](https://federal-spending-transparency.atlassian.net/browse/DEV-3796) for more details.
+
+### Data and Download Notes
+* Improved our treatment of TAS and Federal Accounts by ensuring that each is assigned a single owning agency and propagating this assignment throughout the site. The previous treatment led to several oddities and was inconsistent between sections of the site to boot (which led to small differences in $ counts by agency between any sections that varied in assignment logic). The assignments are now handled just once during the data load and thus propagate consistently across the site. In the next sprint release, we will add an 'owning_agency_name' to the account download to make the agency TAS and Federal Accounts assignments crystal clear. Here are specific pages that were affected by the assignment logic update:
+    * [Custom Account Data Download](https://www.usaspending.gov/?utm_source=releasenotes&utm_medium=email&utm_campaign=104#/download_center/custom_account_data):
+        * Previously, not every TAS or Federal Account was assigned an agency owner. Now they are, and all TAS within a Federal Account have the same agency owner as the Federal Account as a whole.
+        * Previously, the Federal Account dropdown for agencies that shared an  AID with other agencies (e.g., Peace Corps) showed no results; now, the expected results are shown.
+        * Previously, a Federal Account could be listed twice in downloads if the TAS underneath it were assigned to multiple agencies (the $ amounts were also split according to these assignments, so $ data was not duplicated); now, this cannot happen, since all TAS under a Federal Account have the same assignment as the Federal Account.
+* [Spending Explorer](https://www.usaspending.gov/?utm_source=releasenotes&utm_medium=email&utm_campaign=104#/explorer):
+    * The previous treatment left some data unassigned to any owning agency, which led to an overlarge 'Unreported Data' section when choosing the Agency starting point and to missing unassigned accounts when drilling down to affected agencies. Now, agencies contain all expected accounts and the 'Unreported Data' $ amount is the same for each of the Budget Function, Agency, and Object Class starting points.
+* [Federal Account Profile landing page](https://www.usaspending.gov/?utm_source=releasenotes&utm_medium=email&utm_campaign=104#/federal_account):
+    * The 'Managing Agency' column now shows the correct assignment for each Federal Account per the new logic. This particularly improves agency assignments for Federal Accounts whose AID are shared by more than one agency (e.g., 011, 016, 033).
+* Updated the Federal Account landing page to display all federal accounts that have been submitted since DATA Act data collection began in FY17 Q2. Previously, only accounts submitted during the current fiscal year were shown on the landing page (though the other account pages were still accessible via URL or when linked directly from other sections of the site), which limited the discoverability of older accounts.
+* Updated the [Custom Account Data Download](https://www.usaspending.gov/?utm_source=releasenotes&utm_medium=email&utm_campaign=104#/download_center/custom_account_data) federal account dropdown in a similar manner: it now displays all federal accounts that have been submitted to us across all years, so that older accounts are directly selectable.
+* Fixed a bug that affected the (recently-added) Place of Performance option on [Custom Award Data Download](https://www.usaspending.gov/?utm_source=releasenotes&utm_medium=email&utm_campaign=104#/download_center/custom_award_data). The bug produced a blank contract download file when the 'All Foreign Countries' option was selected, instead of the expected data. With the fix, the complete and expected results are returned.
+* Fixed a bug that prevented certain address fields from displaying at the top of award summary pages for foreign recipient addresses.
+
+
+
 ## April 06, 2020
 
 ### Website
