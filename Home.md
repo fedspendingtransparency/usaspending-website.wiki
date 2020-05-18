@@ -1,5 +1,46 @@
 # Release Log
 
+## May 04, 2020
+
+### Website
+__Updates and Fixes__
+* [Advanced Search](https://www.usaspending.gov/?utm_source=releasenotes&utm_medium=social&utm_campaign=2020.04.30#/search):
+    * Added a toggle to the Map tab to switch between "Total Spending" and "Per Capita Spending" so that users can account for population when comparing spending amounts across geographical regions. This affects both the coloring of the map as well as the individual numbers returned upon hovering over specific regions. This toggle functions with each location level (State, County, and Congressional District) and location category (Place of Performance and Recipient Location).
+    * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_05_04_map.png" alt="Map" width="468" height="310">
+* Added a chart in the "CFDA Program" section of financial assistance Award Summary pages that have multiple CFDA programs ([example award](https://www.usaspending.gov/?utm_source=releasenotes&utm_medium=social&utm_campaign=2020.04.30#/award/ASST_NON_CTF58T440_1450)). This chart appears after you select a specific CFDA program; the chart displays the proportion of funding that the selected program provides out of total funding from all CFDA programs for that award.
+    * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_05_04_cfda.png" alt="CFDA" width="360" height="192">
+* Added a subheading to certain Recipient Profile pages whose DUNS number is associated with multiple names in the historical award transaction data. Clicking the subheading link opens up a modal that lists all these names in alphabetical order. [Here's a page that features the new subheading](https://www.usaspending.gov/?utm_source=releasenotes&utm_medium=social&utm_campaign=2020.04.30#/recipient/bf782d74-80d4-581e-ae9f-3b5b57092d7d-C/latest).
+    * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_05_04_recipient_names.png" alt="Recipient Aliases" width="388" height="158">
+    * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_05_04_recipient_name_list.png" alt="Recipient Name List" width="415" height="242">
+* Fixed an error of recent vintage on the Federal Account Profile pages where the page would break when a program activity or object class filter was engaged.
+
+### API
+__Updates and Fixes__
+* Added `/api/v2/references/award_types/` endpoint based on user requests. The new endpoint lists all categories of award types and all members of each category. This is useful in combination with any other endpoint that leverages the `award_types` parameter. The API contract for the new filter is located [here](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/references/award_types.md).
+* [/api/v2/references/filter_tree/tas](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/references/filter_tree/tas.md) and all "filter_tree" endpoints now support a `filter` query parameter. When present, only results with the filter string in the `id` or `description` will be returned.
+* Added `alternate_names` to the [Recipient Endpoint](https://api.usaspending.gov/api/v2/recipient/duns/99a44eeb-23ef-e7c4-1f84-9a695b6f5d2e-R/).
+* Keyword Search and Spending by Geography are now supported with Elasticsearch.
+* Fixed a bug with character sanitization in Keyword Search that caused it to fail when certain special characters were used.
+* Updated the fields indexed by Keyword Search. You can see the fields used [here](https://usaspending-help.zendesk.com/hc/en-us/articles/360001255774-Keyword-Search-Question-How-does-the-Keyword-Search-work-).
+
+### Data and Download Notes
+* Updated all account downloads in the following ways:
+    * Added a new column called `owning_agency_name` that makes it clear which agency we bucket each TAS/Federal Account (and its budgetary resources or obligated dollars) with throughout the website (e.g., Agency Profile page, Spending Explorer).
+    * Changed `agency_identifier` to `agency_identifier_code` for consistency with how other `codes` are labeled.
+    * Changed `agency_name` column to `agency_identifier_name` for clarity, since this is the name associated with the `agency_identifier_code` TAS component.
+    * Changed `allocation_transfer_agency_identifier` to `allocation_transfer_agency_identifier_code` for consistency with how other `codes` are labeled.
+    * Changed `allocation_transfer_agency_name` to `allocation_transfer_agency_identifier_name` for clarity, since this is the name associated with the `allocation_transfer_agency_identifier_code` TAS component.
+* Updated how TAS are collapsed into Federal Accounts (e.g., in Custom Account Download) in edge-case situations where the TAS being collapsed have more than one `reporting_agency_name`, `budget_function` or `budget_subfunction`. Previously, this prevented full collapsing, and more than one row would remain (one for each separate combination of `reporting_agency_name`, `budget_function` or `budget_subfunction` found among the TAS being collapsed); now, rows are fully collapsed as expected, and the different values found among the TAS are included in the single relevant cell at the Federal Account level, separated by semi-colons.
+* Slightly tweaked our method of determining agency `ownership` of Federal Accounts that have shared AID (e.g., 011). This update only affected two edge cases: after the change, Federal Account 011-0035 is linked to Health and Human Services and Federal Account 011-1475 to Treasury.
+* Added two new columns to award-summary-level award downloads and `account breakdown by award` account downloads to better provide time context for the awards. This is particularly useful for financial assistance awards that may lack period of performance information (which is currently optional for financial assistance):
+    * `award_base_action_date`
+    * `award_base_action_date_fiscal_year`
+* Added three new columns to all sub-award downloads to better provide date context for the associated prime award:
+    * `prime_award_period_of_performance_start_date` (added to sub-contract and sub-grant downloads)
+    * `prime_award_period_of_performance_current_end_date` (added to sub-contract and sub-grant downloads)
+    * `period_of_performance_potential_end_date` (added to sub-contract downloads only)
+
+
 ## April 20, 2020
 
 ### Website
