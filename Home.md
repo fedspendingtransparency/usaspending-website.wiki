@@ -1,5 +1,27 @@
 # Release Log
 
+## May 18, 2020
+
+### Website
+__Updates and Fixes__
+* Integrated Elasticsearch into all parts of [Advanced Search](https://www.usaspending.gov/?utm_source=releasenotes&utm_medium=email&utm_campaign=106#/search) (except for Sub-Awards, which will remain on Postgres for the time being). This is the culmination of a substantial technical effort and will directly pave the way to future improvements to Advanced Search coming later this year. In the meantime, users will notice improvements for most if not all aspects of search performance: _**quicker** results on screen for the initial search, as you move between the tabs or categories after executing a search, or as you change search filters and re-execute a search._ Speed improvements are especially noticeable in the 'Categories' tab and the 'Map' tab (especially the County and Congressional District levels) and with any of the formerly slow filters. _Even if you are not a habitual user of Advanced Search, we encourage you to explore it once again now that we’ve built these improvements under the hood!_
+
+### API and Technical Notes
+* Award Search endpoints are now backed by Elasticsearch instead of Postgres, improving search performance.
+* Added a variety of endpoints for details about a specific agency:
+    * [Basic Info](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/agency/toptier_code.md)
+    * [Count of related Budget Functions](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/agency/toptier_code/budget_function/count.md)
+    * [Count of related Program Activity](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/agency/toptier_code/program_activity/count.md)
+    * [Count of related Federal Account](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/agency/toptier_code/federal_account/count.md)
+    * [Count of related Object Classe](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/agency/toptier_code/object_class/count.md)
+* Fixed minor bug in FPDS nightly loader
+* While legacy functionality is still supported, the [new format for the TAS filter](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/search_filters.md#tas) will be a JSON object with two arrays. See the API contract for more details.
+    * To support searching on the old format, the `treasury_account_components` filter has been added. Unlike other filters, this new filter has an OR relationship with `tas_codes`.
+    * `tas_codes` is NOT supported for subaward search.
+
+### Data and Download Notes
+* Added the columns `national_interest_action_code` and `national_interest_action` to Account Breakdown by Award and Sub-Contract downloads throughout the site. These elements were already captured in Prime Contract data downloads throughout the site, so this is simply a matter of carrying them forward to these additional downloads (which also carry Prime Contract information). These two elements map to 'National Interest Action' in FPDS, an element that captures whether a contract is related to particular 'national interest' items—often natural disasters.
+
 ## May 04, 2020
 
 ### Website
