@@ -1,5 +1,45 @@
 # Release Log
 
+## June 01, 2020
+
+### Website
+__Updates and Fixes__
+
+* We launched a major revamp to the North American Industry Classification System (NAICS), Product or Service Code (PSC), and Treasury Account Symbol (TAS) filters in [Advanced Search](https://www.usaspending.gov/?utm_source=releasenotes&utm_medium=email&utm_campaign=107#/search). This upgrade was in response to longstanding user requests related to discoverability and taking advantage of the embedded NAICS and PSC hierarchies. New features include:
+    * Filters contain a complete list of NAICS, PSC, or TAS (respectively) tied to federal awards in our dataset.
+    * Filters incorporate nested hierarchies, so parent categories of NAICS, PSC, or TAS are easily selectable instead of limiting searches to individual codes. Click a checkbox on any higher-level category to select everything below it.
+    * You can easily search across all NAICS, PSC, or TAS codes and titles to explore the universe of codes before you lock in your filters.
+    * Here's the new NAICS filter:
+        * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_06_01_naics.png" alt="NAICS Filter" width="222" height="435">
+
+* Added a social share button to most USAspending pages with permalinks. The share button allows you to easily copy, e-mail, or share the current URL on social media.
+    * [Spending Explorer landing page](https://www.usaspending.gov/?utm_source=releasenotes&utm_medium=email&utm_campaign=107#/explorer)
+    * [Agency Profile landing page](https://www.usaspending.gov/?utm_source=releasenotes&utm_medium=email&utm_campaign=107#/agency)
+    * [Federal Account Profile landing page](https://www.usaspending.gov/?utm_source=releasenotes&utm_medium=email&utm_campaign=107#/federal_account)
+    * [State Profile landing page](https://www.usaspending.gov/?utm_source=releasenotes&utm_medium=email&utm_campaign=107#/state)
+    * [Recipient Profile landing page](https://www.usaspending.gov/?utm_source=releasenotes&utm_medium=email&utm_campaign=107#/recipient)
+    * All individual Profile pages
+    * All individual Award Summary pages
+    * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_06_01_share.png" alt="Share Button" width="150" height="270">
+
+* Added a hyperlink to the relevant Agency Profile page for each search result row in the [Advanced Search](https://www.usaspending.gov/?utm_source=releasenotes&utm_medium=email&utm_campaign=107#/search) Award Table.
+    * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_06_01_agency_links.png" alt="Agency Links" width="468" height="210">
+
+### API and Technical Notes
+* Fixed a minor issue with the FABS loader that caused a few submissions published in the 1AM EDT timeframe to be skipped. After fixing the issue, we reloaded all affected submissions.
+* Improved error handling for elasticsearch.
+* Added further endpoints for details about a specific agency:
+    * [List of related Budget Functions](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/agency/toptier_code/budget_function.md)
+    * [List of related Program Activity](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/agency/toptier_code/program_activity.md)
+    * [List of related Federal Accounts](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/agency/toptier_code/federal_account.md)
+    * [List of related Object Classes](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/agency/toptier_code/object_class.md)
+    * [Budgetary Resources and Obligations Overview](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/agency/toptier_code/budgetary_resources.md)
+* Added new Advanced Search filters for Treasury Account Symbol (TAS), North American Industry Classification System (NAICS), and Product or Service Code (PSC). Their corresponding endpoints are described and documented here:
+    * https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/search_filters.md#tas
+    * https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/search_filters.md#naics
+    * https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/search_filters.md#psc
+
+
 ## May 18, 2020
 
 ### Website
