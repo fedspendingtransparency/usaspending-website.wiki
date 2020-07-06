@@ -1,5 +1,34 @@
 # Release Log
 
+## June 15, 2020
+
+### Website
+__Updates and Fixes__
+* Added robust burn-up charts in our contract and grant award summary pages that show the running total of spending over time for the award. Capabilities include:
+    * Color-coded date lines for the Start of the award; Current End of the award; Potential End of the award (contracts only); and Today's date.
+    * Modal pop-ups for blue dots representing individual award transactions. Each pop-up lists the transaction's Modification Number; Action Date; Obligated Amount; Total Obligations to Date; Action Type; and Description. Blue arrows at the bottom of the modal move you through multiple transactions on that day, if applicable.
+    * Modal dots are tab-navigable for accessibility and as an alternative for busy charts with numerous dots in close proximity. Try it out by clicking on any individual dot and pressing tab (or shift+tab) to move to an adjacent dot.
+    * 'View transactions table' button scrolls to the source data for the chart in the 'Award History' section.
+    * View this update on a grant summary page from the Department of Commerce funding the Joint Institute for the Study of the Atmosphere and Ocean at the University of Washington.
+        * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_06_15_activity_chart.png" alt="Activity Chart" width="441" height="331">
+* On the Advanced Search and Federal Account award tables, updated the loan tab columns to use more accurate language for the loan context, and added a useful explanatory tooltip.
+* On Contract and Contract IDV Award Summary Pages, added the National Interest Action field to the Additional Details section. This field was already present in the data and in the download; the only change here was adding it on the page.
+
+
+### API and Technical Notes
+* Added `national_interest_action` and `national_interest_action_description` to the [awards endpoint](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/awards/award_id.md).
+* Updated the award transaction loaders to improve accuracy.
+* Added a new table, `disaster_emergency_fund_code`, to record all valid Disaster Emergency Fund codes. This update does not impact the API currently, but will be used to support future features that track COVID spending.
+* Updated our elastic search freetext fields (including recipient, award ID & keyword filters on Advanced Search as well as the Keyword Search page) to sanitize additional characters.
+    * Characters now sanitized (meaning they are ignored from inputs and not part of an executed freetext search): `&|{}()*?:\"+[]<>`
+    * We initially also sanitized these characters, but after user feedback decided to treat them using escape characters instead so they can still be used in freetext searches (e.g., to surface award IDs that contain `-` or `~`): `!-~/^`
+    * If any of the removed characters are useful to you in surfacing specific awards or recipients, feel free to write us and we will consider adjusting the sanitized characters further.
+
+
+### Data and Download
+* Updated the Data Dictionary in our [Download Center](https://www.usaspending.gov/?utm_source=releasenotes&utm_medium=email&utm_campaign=108#/download_center/data_dictionary) and in packaged download ZIP files to reflect the [new DAIMS v2.0](https://fiscal.treasury.gov/data-transparency/DAIMS-current.html), which was created in response to the [OMB memorandum M-20-21](https://www.whitehouse.gov/wp-content/uploads/2020/04/Implementation-Guidance-for-Supplemental-Funding-Provided-in-Response.pdf).
+
+
 ## June 01, 2020
 
 ### Website
