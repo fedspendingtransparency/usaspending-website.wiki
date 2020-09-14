@@ -1,5 +1,255 @@
 # Release Log
 
+## August 24, 2020
+
+### Website
+__Updates and Fixes__
+* Fixed a bug that prevented the [COVID-19 Spending profile page](https://www.usaspending.gov/?utm_source=releasenotes&utm_medium=email&utm_campaign=113#/disaster/covid-19) from loading for users who have WebGL blocked
+* Added [FiscalData.Treasury.gov](https://fiscaldata.treasury.gov/?utm_source=releasenotes&utm_medium=email&utm_campaign=113) to our 'Resources' footer at the bottom of every page
+
+### API and Technical Notes
+* Improved API endpoint performance for several endpoints powering the COVID-19 page
+    * [/api/v2/disaster/agency/count/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/disaster/agency/count.md)
+    * [/api/v2/disaster/award/amount/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/disaster/award/amount.md)
+    * [/api/v2/disaster/recipient/count/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/disaster/recipient/count.md)
+* Simplified a handful of materialized views and tailored them for Elasticsearch ETL
+
+### Data and Download
+* Added the following new Glossary entries:
+    * [Disaster Emergency Fund Code (DEFC)](https://www.usaspending.gov/?utm_source=releasenotes&utm_medium=email&utm_campaign=113#/?glossary=disaster-emergency-fund-code-defc)
+    * [National Interest Action (NIA)](https://www.usaspending.gov/?utm_source=releasenotes&utm_medium=email&utm_campaign=113#/?glossary=national-interest-action-nia)
+* ZIPs and file names generated from [Custom Account Data downloads](https://www.usaspending.gov/?utm_source=releasenotes&utm_medium=email&utm_campaign=113#/download_center/custom_account_data) now reflect Fiscal Year, Quarter, and Period (rather than just Fiscal Year and Quarter), as appropriate.
+* Updated the following column header names in sub-contract downloads throughout the site for consistency with other headers in the file:
+    * `national_interest_action_code` is now called `prime_award_national_interest_action_code`
+    * `national_interest_action` is now called `prime_award_national_interest_action`
+    * `period_of_performance_potential_end_date` is now called  `prime_award_period_of_performance_potential_end_date`
+* Added two new columns in Account Data by Award download files throughout the site that capture the date and fiscal year of the action_date of the most recent FABS or FPDS transaction tied to that award:
+    * `award_latest_action_date`
+    * `award_latest_action_date_fiscal_year`
+
+
+## August 07, 2020
+
+On August 7, 2020 we deployed new features, enhancements, and updates based on user feedback, as well as published COVID-19 spending data in accordance with OMB Memorandum M-20-21:
+<img src="https://files.usaspending.gov/docs/release_notes/media/2020_08_07_homepage.png" alt="Homepage" width="922" height="292">
+
+### Website
+__Updates and Fixes__
+* [COVID-19 Spending profile page](https://www.usaspending.gov/#/disaster/covid-19):
+    * Though we have added COVID-19 spending information to several sections of USAspending, we created an entirely new page to serve as a hub and summary of COVID-19 spending. The page can be accessed under a new section in the Profiles dropdown menu.
+        * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_08_07_profiles.png" alt="Profiles" width="115" height="157">
+    * The page (along with COVID-19 data throughout the site) will be updated at the end of each month as we receive additional data from agencies; to check the latest period of activity covered, see the `data through [date]` notes throughout the page.
+    * Created a bar chart in the Overview section that shows high-level totals of COVID-19 spending.
+        * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_08_07_overview.png" alt="Overview" width="390" height="178">
+    * Created a Total Spending by Budget Category section that breaks down spending by Agencies, Federal Accounts, and Object Classes. A secondary filter breaks down these categories into Total Spending, Award Spending, or Loan Spending.
+        * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_08_07_budgetary_categories.png" alt="Budgetary Categories" width="387" height="182">
+    * Created an Award Spending by Recipient section with tabs for Recipient Locations and Recipients, and filters for award type.
+        * The Recipient Locations tab contains a color-coded map based on the amount of spending, and it can be filtered by area type (state, congressional district, county), spending type (award obligations, award outlays, face value of loans), and amount type (total spending, per capita spending). This map, and the Advanced Search map, now allow users to zoom out when viewing by congressional district or county in order to view all counties or districts nationwide in a single view.
+        * The Recipients tab contains a searchable list of award recipients.
+        * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_08_07_map.png" alt="Recipient Map" width="378" height="258">
+    * Created an Award Spending by Agency section with filters for award type and nested display of sub-agencies.
+        * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_08_07_agencies.png" alt="Agency Table" width="386" height="208">
+    * Created an Award Spending by CFDA Program (Assistance Listing) section with filters for award type. Each CFDA entry contains a link to Advanced Search results with that program pre-selected.
+        * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_08_07_cfda.png" alt="CFDA" width="383" height="211">
+    * Assembled a list of Other Resources with government sites related to COVID-19.
+    * Created a [Data Sources & Methodology (DS&M) page](https://www.usaspending.gov/?utm_source=releasenotes&utm_medium=email&utm_campaign=112#/disaster/covid-19/data-sources) that explains all calculations on the page and the datasets powering it.
+    * Alongside the DS&M page, for those who may have questions about the limitations of our COVID-19 data, we provided a [PDF with disclosure statements from relevant federal agencies](https://www.usaspending.gov/data/data-limitations.pdf?utm_source=releasenotes&utm_medium=email&utm_campaign=112) regarding the known limitations of their COVID-19 data submissions.
+* [Advanced Search](https://www.usaspending.gov/?utm_source=releasenotes&utm_medium=email&utm_campaign=112#/search) – COVID-19 updates:
+    * Added a filter for Disaster Emergency Fund Codes (DEFCs), which surfaces awards that used COVID-19 supplemental appropriations to fund all or part of their activity. Note that many awards that surface based on this filter were funded only in part by these bills (particularly long-standing awards where only recent modifications were funded by the bills). Note also that while COVID-19 supplemental appropriation spending is only available at the award level (not the transaction level), we have chosen to limit prime transactions and subaward transactions surfaced in Advanced Search when the DEFC filter is used to those with Action Date after 4/1/2020, given that our COVID-19 spending data only covers spending activity beginning in April 2020.
+        * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_08_07_advanced_search.png" alt="Advanced Search Filter" width="206" height="356">
+    * Added columns for COVID-19 Obligations and COVID-19 Outlays in the search results Award Table. These capture the exact amount of the award funded by the COVID-19 supplemental appropriation bills. Analogous fields are also present in all award downloads.
+        * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_08_07_new_columns.png" alt="Advanced Search Table" width="468" height="277">
+* [COVID-19 Award Summary pages](https://www.usaspending.gov/?utm_source=releasenotes&utm_medium=email&utm_campaign=112#/award/ASST_NON_DC-2020-005_6955):
+    * Created a purple COVID-19 Spending badge that appears when one or more COVID-19 Disaster Emergency Fund Codes (DEFCs) have funded an award. The badge will not appear in cases where COVID-19 funding nets to $0.
+    * Updated the Federal Account Funding tab to add outlay and DEFC columns (which are also present in the analogous file in the page download).
+    * Added COVID-19 Obligated Amount and COVID-19 Outlayed Amount as elements to the Award Amounts chart.
+        * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_08_07_award_summary.png" alt="Award Summary" width="382" height="463">
+* Other COVID-19 related changes
+    * Updated the [USAspending.gov homepage](https://www.usaspending.gov/#/) to feature COVID-19 spending content and explanations of all the COVID-19 spending related changes on the site.
+    * Updated the [Data Dictionary](https://www.usaspending.gov/#/download_center/data_dictionary); it now includes each of the numerous changes and additions made to our data downloads related to capturing COVID-19 spending.
+    * Added monthly files to the [Agency Submission Files](https://files.usaspending.gov/agency_submissions/) section of the Download Center; per OMB M-20-21, most federal agencies are now submitting DATA Act data on a monthly basis, starting with FY20 P07 data. Monthly files are listed with a period designator corresponding to the month in the federal fiscal year whose activity and balances they capture (e.g., P01 = activity that occurred in October, P02 = activity that occurred in November … P12 = activity that occurred in September). Some smaller agencies will continue to submit data on a quarterly basis until the end of FY21, after which all agencies will submit monthly.
+        * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_08_07_raw_files.png" alt="Raw Files" width="281" height="217">
+
+### API and Technical Notes
+* Added the following new endpoints:
+    * [/api/v2/disaster/cfda/loans/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/disaster/cfda/loans.md)
+    * [/api/v2/disaster/recipient/count/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/disaster/recipient/count.md)
+    * [/api/v2/download/disaster/recipients/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/download/disaster/recipients.md)
+* Updated the following existing endpoints:
+    * [/api/v2/awards/funding/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/awards/funding.md)
+        * Added sort options:
+            * `disaster_emergency_fund_code`
+            * `federal_account`
+            * `gross_outlay_amount`
+        * Added fields to response:
+            * `reporting_fiscal_month`
+            * `is_quartly_submission`
+            * `disaster_emergency_fund_code`
+            * `gross_outlay_amount`
+    * [/api/v2/disaster/agency/loans/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/disaster/agency/loans.md)
+        * Added filter:
+            * `award_type_codes`
+        * Added sort options:
+            * `award_count`
+            * `obligation`
+            * `outlay`
+        * Added fields to response:
+            * `award_count`
+            * `obligation`
+            * `outlay`
+    * [/api/v2/disaster/agency/spending/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/disaster/agency/spending.md)
+        * Response field `count` renamed to `award_count`
+        * Sort option `count` renamed to `award_count`
+    * [/api/v2/disaster/award/amount/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/disaster/award/amount.md)
+        * Added to filters: `award_type`
+        * Added to response: `award_count`
+    * [/api/v2/disaster/cfda/loans/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/disaster/cfda/loans.md)
+        * Added filter: `award_type_codes`
+        * Sort option `count` renamed to `award_count`
+        * Response field `count` renamed to `award_count`
+        * Added fields to response:
+        * `obligation`
+        * `outlay`
+        * `resource_link`
+        * Removed from response: `children`
+    * [/api/v2/disaster/cfda/spending/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/disaster/cfda/spending.md) and [/api/v2/disaster/object_class/spending/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/disaster/object_class/spending.md)
+        * Sort option `count` renamed to `award_count`
+        * Added to response: `award_count`
+    * [/api/v2/disaster/federal_account/loans/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/disaster/federal_account/loans.md) and [/api/v2/disaster/object_class/loans/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/disaster/object_class/loans.md)
+        * Sort option `count` renamed to `award_count`
+        * Added fields to response:
+            * `award_count`
+            * `obligation`
+            * `outlay`
+    * [/api/v2/disaster/overview/{?def_codes}](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/disaster/overview.md)
+        * Added optional `def_codes` filter
+    * [/api/v2/disaster/recipient/count/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/disaster/recipient/count.md)
+        * Added optional `award_type_codes` filter
+    * [/api/v2/disaster/recipient/loans/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/disaster/recipient/loans.md)
+        * Added optional `award_type_codes` filter
+        * Sort option `count` renamed to `award_count`
+        * Added fields to response:
+            * `id` - changed type (required, array[string], fixed-type)
+            * `award_count` (previously `count`)
+            * `obligation`
+            * `outlay`
+    * [/api/v2/disaster/recipient/spending/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/disaster/recipient/spending.md)
+        * Added filter: `query`
+        * Added sort options:
+            * `description`
+            * `award_count`
+            * `obligation`
+            * `outlay`
+        * Added fields to response:
+            * `id` - changed type (required, array[string], fixed-type)
+            * `award_count` (previously `count`)
+            * `obligation`
+            * `outlay`
+    * [/api/v2/disaster/spending_by_geography/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/disaster/spending_by_geography.md)
+        * Added to request: `geo_layer_filters`
+        * Added `spending_type` to response with members:
+            * `obligation`
+            * `outlay`
+            * `face_value_of_loan`
+        * Added `award_count` to response
+    * [/api/v2/idvs/funding/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/idvs/funding.md)
+        * Added to sort:
+            * `disaster_emergency_fund_code`
+            * `gross_outlay_amount`
+        * Added to IDVFundingResponse:
+            * `reporting_fiscal_month`
+            * `is_quarterly_submission`
+            * `disaster_emergency_fund_code`
+            * `gross_outlay_amount`
+    * [/api/v2/search/spending_by_award/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/search/spending_by_award.md)
+        * Added fields to prime award response:
+            * `COVID-19 Outlays`
+            * `COVID-19 Obligations`
+            * `def_codes`
+    * [/api/v2/search/spending_by_geography/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/search/spending_by_geography.md)
+        * Made `geo_layer_filters` request parameter optional
+    * These endpoints now support a new filter: `def_codes`
+        * [/api/v2/download/count/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/download/count.md)
+        * [/api/v2/search/spending_by_award/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/search/spending_by_award.md)
+        * [/api/v2/search/spending_by_award_count/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/search/spending_by_award_count.md)
+        * [/api/v2/search/spending_by_category/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/search/spending_by_category.md)
+        * [/api/v2/search/spending_by_geography/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/search/spending_by_geography.md)
+        * [/api/v2/search/spending_over_time/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/search/spending_over_time.md)
+    * Improved how we update elastic indices when File C data is added or corrected.
+
+### Data and Download
+* COVID-19 Spending profile page:
+    * Added a download button in the top right corner. The zipped download package includes 8 files that contain all the data used on the page.
+        * For more granular Account Data by Award data than what the zipped download contains, use the [Custom Account Data download](https://www.usaspending.gov/?utm_source=releasenotes&utm_medium=email&utm_campaign=112#/download_center/custom_account_data).
+        * Read more about these download options in the [COVID-19 Spending Data Sources & Methodology page](https://www.usaspending.gov/?utm_source=releasenotes&utm_medium=email&utm_campaign=112#/disaster/covid-19/data-sources).
+* New award summary/award transaction/subaward elements added to the noted download type
+    * _Prime Award Summary Level Downloads_
+        * `disaster_emergency_fund_codes`
+            * captures any DEFC that have provided (non-zero) funding for the award
+        * `outlayed_amount_funded_by_COVID-19_supplementals`
+            * captures any outlays under the award funded by COVID-19 supplemental appropriations
+        * `obligated_amount_funded_by_COVID-19_supplementals`
+            * captures any obligations under the award funded by COVID-19 supplemental appropriations
+        * `award_latest_action_date`
+            * captures the latest action date out of all transactions under the award
+        * `award_latest_action_date_fiscal_year`
+            * captures the fiscal year of the latest action date out of all transactions under the award
+    * _Prime Award Transaction Level Downloads_
+        * `disaster_emergency_fund_codes_for_overall_award`
+            * captures any DEFC that have provided (non-zero) funding for the overall award (not necessarily this specific transaction)
+        * `outlayed_amount_funded_by_COVID-19_supplementals_overall_award`
+            * captures any obligations under the overall award (not necessarily this specific transaction) funded by COVID-19 supplemental appropriations
+        * `obligated_amount_funded_by_COVID-19_supplementals_overall_award`
+            * captures any outlays under the overall award (not necessarily this specific transaction) funded by COVID-19 supplemental appropriations
+    * _Prime Award Transaction and Summary Level Downloads_
+        * `object_classes_funding_this_award`
+            * captures any object classes funding the overall award (not necessarily a specific transaction)
+        * `program_activities_funding_this_award`
+            * captures any program activities funding the overall award (not necessarily a specific transaction)
+        * `recipient_county_name` (contract downloads)
+            * captures the county name of the recipient's business address
+    * _Subaward Downloads_
+        * `prime_award_disaster_emergency_fund_codes`
+            * captures any DEFC that have provided (non-zero) funding for the prime award
+        * `prime_award_outlayed_amount_funded_by_COVID-19_supplementals`
+            * captures the total COVID obligations (meaning DEFC = L M N O P) associated with the prime award across all time
+        * `prime_award_obligated_amount_funded_by_COVID-19_supplementals`
+            * captures the total COVID outlays (meaning DEFC = L M N O P) associated with the prime award across all time
+        * `prime_award_latest_action_date`
+            * captures the latest action date of the associated prime award
+        * `prime_award_latest_action_date_fiscal_year`
+            * captures the FY of the latest action date of the associated prime award
+        * `prime_award_object_classes_funding_this_award`
+            * captures any object classes funding the overall prime award (not necessarily a specific sub-award)
+        * `prime_award_program_activities_funding_this_award`
+            * captures any program activities funding the overall prime award (not necessarily a specific sub-award)
+        * `prime_awardee_county_name`
+            * captures the county name of the prime recipient's business address
+* Custom Account Download now only surfaces balance data from the requested period/quarter. Previously, it also surfaced certain balances from previous periods/quarters in the same fiscal year: namely, when an agency had reported a TAS (Account Balances file), combination of TAS + Object Class + Program Activity + DEFC (Account Breakdown by Program Activity & Object Class file), or combination of TAS + Object Class + Program Activity + DEFC + Award (Account Breakdown by Award file) in a previous period/quarter but not in the selected period/quarter.
+    * Due to this change, we have replaced `last_reported_submission_period` with `submission_period` in Account Balances and Account Breakdown by Program Activity & Object Class download files.
+
+
+## July 13, 2020
+
+### Website
+__Updates and Fixes__
+* Fixed some bugs in the Award Summary page Contract and Grant Activity Charts so that the 'Action Type' field displays as intended and the graph displays certain edge cases that were previously not appearing properly.
+
+### API and Technical Notes
+* Added File C obligations and outlays to the award endpoints `api/v2/awards/<award-id>/` and `api/v2/idvs/amounts/<award-id>/`, derived from FinancialAccountsByAwards.
+* Created new endpoints to support data centered around a specific Disaster Emergency Fund Code (DEFC):
+    * [api/v2/disaster/overview/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/disaster/overview.md)
+    * [api/v2/disaster/agency/count/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/disaster/agency/count.md)
+    * [api/v2/disaster/def_code/count/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/disaster/def_code/count.md)
+    * [api/v2/disaster/federal_account/count/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/disaster/federal_account/count.md)
+    * [api/v2/disaster/federal_account/loans/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/disaster/federal_account/loans.md)
+    * [api/v2/disaster/federal_account/spending/](https://github.com/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/api_contracts/contracts/v2/disaster/federal_account/spending.md)
+    * [api/v2/disaster/object_class/count/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/disaster/object_class/count.md)
+
+### Data and Download
+* Updated GTAS loader with many more GTAS datapoints
+* Created New DABS date window reference data table: `dabs_submission_window_schedule`
+
 ## June 15, 2020
 
 ### Website
