@@ -1,5 +1,35 @@
 # Release Log
 
+## September 08, 2020
+
+### Website
+__Updates and Fixes__
+* Modernized our routing approach so that we no longer rely on hash routing. In effect, this means that all of our URLs have changed from the old 'https://www.usaspending.gov/#/search' format to the new 'https://www.usaspending.gov/search' format. We expect this change to improve the searchability of our site pages on various search engines. Note that previously saved links that contain the '#' will remain functional and re-route to the new hashless URL automatically.
+* Updated all spending maps throughout the site so that a message displays if WebGL is disabled that makes it clear that you need to enable WebGL to properly view the map.
+* [Spending Explorer](https://www.usaspending.gov/explorer?utm_source=releasenotes&utm_medium=email&utm_campaign=114):
+    * Updated Spending Explorer so that it now allows users to select monthly data increments starting with April 2020 (Period 07) activity—the first period many agencies began reporting monthly per the requirements in [OMB M-20-21](https://www.whitehouse.gov/wp-content/uploads/2020/04/Implementation-Guidance-for-Supplemental-Funding-Provided-in-Response.pdf). Per the memo, most large agencies will be reporting monthly from now on, while most small agencies are allowed to continue to report quarterly until FY22, at which point all agencies will report monthly. Throughout USAspending (including in Spending Explorer) data for any agencies reporting monthly will be available as soon as that month's reporting period has closed; data for  agencies reporting quarterly will be available as soon as the quarter's reporting period has closed. A schedule of reporting periods can be found [here](https://fiscal.treasury.gov/data-transparency/resources.html).
+* [Advanced Search](https://www.usaspending.gov/search?utm_source=releasenotes&utm_medium=email&utm_campaign=114):
+    * Updated the DEFC filter so that it only surfaces COVID-19 awards that received net funding contributions from COVID-19 DEFC. Previously, the filter merely indicated an association with a COVID-19 DEFC, even if the dollars from COVID-19 DEFC over multiple transactions netted to $0. Because such awards ultimately received no COVID-19 supplemental funding, they should not surface from this filter. This change aligns the COVID-19 award counts on advanced search and the COVID-19 profile page (which already filtered out awards that netted to $0 from COVID-19 supplemental funding).
+    * Fixed a bug that caused the 'Filter Selected' message to behave opposite to expectations.
+    * Fixed a bug of recent vintage in the 'Prime Recipient Name' link in the Subaward Table such that the link now resolves properly
+* [COVID-19 Spending profile](https://www.usaspending.gov/disaster/covid-19?utm_source=releasenotes&utm_medium=email&utm_campaign=114):
+    * Added tooltips with additional information to the Overview bar chart.
+    * Updated the recipient search bar such that it recognizes special characters like commas and hyphens (previously, special characters were ignored and not used in the search). With this change, the list of recipients between the online table and the download package above the table now match exactly (when the table is presenting less than the on-screen maximum of 10k items).
+    * Added a 'Back to the COVID-19 Spending profile' button and a 'Share' button to the Data Sources & Methodology page.
+    * Updated the 'Recipient Locations' map to use a quantile scale. Also updated the map legend to round consistently and display as a gradient rather than a series of six buckets.
+    * Fixed a bug that caused excessive backend API calls to be made by the frontend.
+
+### API and Technical Notes
+* Updated the [/api/v2/bulk_download/awards/](https://github.com/fedspendingtransparency/usaspending-api/blob/qat/usaspending_api/api_contracts/contracts/v2/bulk_download/awards.md) endpoint to clarify that users should use the `toptier_agency_id` number (i.e., the USAspending internal database ID of the agency rather than its 3-digit CGAC or AID code) returned from the [/api/v2/bulk_download/list_agencies/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/bulk_download/list_agencies.md) when specifying an agency in the POST filters.
+* Updated [/api/v2/disaster/spending_by_geography/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/disaster/spending_by_geography.md) to to add a choice between `recipient_location` or `primary_place_of_performance`; previously, only `recipient_location` was available.
+* Updated Spending Explorer endpoint[/api/v2/spending/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/spending.md) to allow monthly financial account periods to be selectable for FY2020 Q3 and forward.
+* Reduced the amount of text sanitization performed for searches to allow exact searches for recipients and awards with various characters outside of `a-z`, `0-9`, and `_-`
+* Improved API performance for various endpoints. Notably:
+    * [/api/v2/disaster/award/amount/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/disaster/award/amount.md)
+    * [/api/v2/references/filter_tree/psc/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/references/filter_tree/psc.md)
+    * [/api/v2/references/filter_tree/tas/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/references/filter_tree/tas.md)
+
+
 ## August 24, 2020
 
 ### Website
