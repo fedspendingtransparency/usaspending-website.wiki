@@ -1,5 +1,71 @@
 # Release Log
 
+## September 21, 2020
+
+### Website
+__Updates and Fixes__
+* Updated our page titles and descriptions to provide more granular information about what each page contains. This affects search engine results for USAspending pages as well as the titles for each page within a web browser.
+    * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_09_21_seo.png" alt="Search Engine Optimizations" width="376" height="76">
+* Added a disclaimer for mobile users so they know that the site is best experienced in landscape view.
+* We fixed several broken agency hyperlinks in the Spending Explorer and COVID-19 Spending page that attempted to take users to nonexistent agency profile pages for the small number of agencies that do not submit data directly to us but whose Treasury Account Symbols (TAS) are nonetheless included in the submissions of larger agencies. Only agencies that submit data directly to us have agency profile pages. The agency names in question are still displayed on-screen, they just no longer contain hyperlinks.
+* [COVID-19 Spending profile page](https://www.usaspending.gov/disaster/covid-19?utm_source=releasenotes&utm_medium=email&utm_campaign=115):
+    * Added a modal pop-up for all rows in the Award Spending by CFDA Program (Assistance Listing) table. The modals show detailed information about the selected CFDA program and provide links to beta.sam.gov and grants.gov related to the CFDA. Users can still click a link at the bottom of the modal to go to Advanced Search and see all COVID-19 awards associated with the selected CFDA program (the previous functionality for the hyperlink prior to the addition of the modal).
+        * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_09_21_cfda_details.png" alt="CFDA Details" width="386" height="209">
+    * Added informational tooltips throughout the COVID-19 Spending profile page, found by hovering over elements of the Overview bar chart as well as all 'i' icons.
+        * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_09_21_award_overview.png" alt="Award Overview" width="399" height="208">
+    * Fixed a bug that mistakenly showed the old outlay balance for an award in cases when the award was omitted from later reporting periods in the fiscal year. The outlay balance now correctly displays as zero for such awards, where the award displays at all.
+    * Added a single row below each of the following tables to account for the difference in the topline sum and the sum of the table entries themselves. In all cases, adding this additional row to the sum of all table entries will yield the relevant high-level amount displayed in the box above the table.
+        * Total Spending by Budget Categories (Total Spending filter selected)
+            * Here the difference is caused by the gap between the obligations/outlays in GTAS (used for the topline numbers) and File B (table contents).
+        * Total Spending by Budget Categories (Award Spending filter selected)
+            * Here the difference is caused by whether File C data is linked to File D1/D2 data. The topline count includes linked + unlinked awards; the table row counts include only linked awards.
+        * Award Spending by Recipient (Recipients tab, All Awards filter)
+            * Here the difference is caused by the topline numbers including linked and unlinked File C data, while the table rows rely on linked data.
+        * Award Spending by Agency (All Awards tab)
+            * Here the difference is caused by the topline numbers including linked and unlinked File C data, while the table rows rely on linked data.
+        * Award Spending by Agency (specific award type tabs)
+            * Here the difference is caused by missing funding agency information on a small subset of linked awards.
+        * Award Spending by CFDA Program (All Assistance Awards tab)
+            * Here the difference is caused by the topline numbers including linked and unlinked File C data, while the table rows rely on linked data.
+* [Spending Explorer](https://www.usaspending.gov/explorer?utm_source=releasenotes&utm_medium=email&utm_campaign=115):
+    * Added a 'Non-Award Spending' category to the Recipient and Award drilldown layers so that the full spending amount contained in the higher level category is represented. Previously, the File B data was discarded when Recipients or Awards were invoked, leading to confusion.
+        * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_09_21_spending_explorer.png" alt="Spending Explorer" width="385" height="160">
+* [State profile pages](https://www.usaspending.gov/state?utm_source=releasenotes&utm_medium=email&utm_campaign=115):
+    * Added information about Face Value of Loans to all state profile pages, as well as an explanatory tooltip. The values are scoped to the selected time period in the sidebar navigator.
+* [Advanced Search](https://www.usaspending.gov/search?utm_source=releasenotes&utm_medium=email&utm_campaign=115) and [Keyword Search](https://www.usaspending.gov/keyword_search?utm_source=releasenotes&utm_medium=email&utm_campaign=115):
+    * Fixed an edge-case bug in the NAICS filter so that searching for a term does not invalidate previously selected items in the hierarchy that match the search term.
+* Award Summary pages:
+    * Updated our logic for usage of the COVID-19 Spending badge. Consistent with our usage across the site, if net obligations and outlays from relevant Disaster Emergency Fund Codes (DEFCs) are $0, then the award is not labeled with the badge (since it is not associated with COVID-19 spending). For contract IDVs, the badge will be displayed if anything associated with the IDV (i.e., any child awards or IDVs, grandchild awards, or the IDV itself) has non-zero obligations or outlays.
+
+### API and Technical Notes
+* Updated Custom Award Download, [/api/v2/bulk_download/awards/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/bulk_download/awards.md), to support filtering by both funding and awarding agency instead of only awarding.
+* Added a new 'totals' object to the response of these endpoints so API clients have the top-level aggregations without the need to paginate through all the results and sum the results together.
+    * [/api/v2/disaster/agency/loans/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/disaster/agency/loans.md)
+    * [/api/v2/disaster/agency/spending/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/disaster/agency/spending.md)
+    * [/api/v2/disaster/cfda/loans/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/disaster/cfda/loans.md)
+    * [/api/v2/disaster/cfda/spending/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/disaster/cfda/spending.md)
+    * [/api/v2/disaster/federal_account/loans/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/disaster/federal_account/loans.md)
+    * [/api/v2/disaster/federal_account/spending/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/disaster/federal_account/spending.md)
+    * [/api/v2/disaster/object_class/loans/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/disaster/object_class/loans.md)
+    * [/api/v2/disaster/object_class/spending/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/disaster/object_class/spending.md)
+    * [/api/v2/disaster/recipient/loans/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/disaster/recipient/loans.md)
+    * [/api/v2/disaster/recipient/spending/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/disaster/recipient/spending.md)
+* Added total prime loan award count, `total_face_value_loan_prime_awards`, and total face value of loan, `total_face_value_loan_amount`, to [/api/v2/recipient/state/{fips}/{?year}](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/recipient/state/fips.md) response
+* Added optional `face_value_of_loan` to [/api/v2/disaster/award/amount/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/disaster/award/amount.md) response
+* Added new endpoints for surfacing additional CFDA details from grants.gov:
+    * [/api/v2/references/cfda/totals/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/references/cfda/totals.md)
+    * [/api/v2/references/cfda/totals/<CFDA/>/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/references/cfda/totals/cfda.md)
+* Made two changes to [/api/v2/spending/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/spending.md)
+    * Response contains a new flag `link` which signals if the agency has published financial account data on USAspending.gov
+    * Response surfaces an aggregate spending amount for awards missing recipient details
+* Reduced the amount of text sanitization being performed on search strings before searching data for a number of endpoints
+    * Removed `& ? * :`
+* Added `load_object_classes` Django management command to `load_reference_data` so the reference data bootstrapping will include Object Class reference data
+
+### Data and Download
+* Updated `object_class_code` in Account downloads and `object_classes_funding_this_award` in Award downloads to be consistent with standard government convention for displaying object classes: the codes now contain a decimal place. For example, previously `object_class_code` might have contained "130"; now, it would contain "13.0" instead.
+
+
 ## September 08, 2020
 
 ### Website
@@ -279,6 +345,26 @@ __Updates and Fixes__
 ### Data and Download
 * Updated GTAS loader with many more GTAS datapoints
 * Created New DABS date window reference data table: `dabs_submission_window_schedule`
+
+
+## June 29, 2020
+
+### Website
+__Updates and Fixes__
+* Updated the Recipient Profile pages to add the amount of loan dollars (known as the loan face value) that a given recipient received in the selected time period as well as the count of loan transactions. Note that loan face value is a distinct concept from the loan component of the ‘Total Awarded Amount’ above it (see the tooltips on the page for an explanation of the difference and interrelationship).
+    * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_06_29_recipient_profile.png" alt="Recipient Profile" width="312" height="234">
+* Fixed a recently-introduced bug that caused filter titles and checkboxes to disappear from the [Federal Account Profile pages](https://www.usaspending.gov/?utm_source=releasenotes&utm_medium=email&utm_campaign=109#/federal_account).
+* Added tooltips to the TAS, NAICS, and PSC filters on Advanced Search.
+
+### API and Technical Notes
+* Created new [DEFC reference data endpoint](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/references/def_codes.md) describing all Disaster and Emergency Funding (DEF) Codes.
+* Added new DEFC columns to the Award response.
+* Added `total_face_value_loan_amount` and `total_face_value_loan_transactions` to the recipient endpoint.
+* [recipient_lookup SQL scripts](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/recipient/management/sql/recipient_lookup/000_temp_relations.sql) now limit data to no older than FY2008 (2007-10-01 and onward). This is not intended to alter any existing functionality, but will prevent very old data from being considered for recipient "alternate name" logic.
+
+### Data and Download
+* Fixed a bug introduced in April that caused certain FABS record deletions to remain unprocessed in USAspending. Such delete requests are now being properly processed and the previously-missed delete requests are being re-run to close the delete gap.
+
 
 ## June 15, 2020
 
