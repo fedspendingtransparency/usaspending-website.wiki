@@ -1,5 +1,50 @@
 # Release Log
 
+## October 05, 2020
+
+### Website
+__Updates and Fixes__
+* [Advanced Search](https://www.usaspending.gov/search?utm_source=releasenotes&utm_medium=email&utm_campaign=116):
+    * Added a column to the Award table that identifies the specific Disaster Emergency Fund Code(s) (DEFC) associated with individual awards (if any).
+    * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_10_05_advanced_search.png" alt="Advanced Search Table" width="690" height="408">
+    * Improved speed of the TAS and PSC filters and fixed a bug that caused top-tier counts in these filters to display incorrect results after searching and then clearing a term from the filter search box.
+* [COVID-19 Spending profile](https://www.usaspending.gov/disaster/covid-19?utm_source=releasenotes&utm_medium=email&utm_campaign=116):
+    * Added an updated statement from the Treasury Department to the ["Known Data Limitations" PDF](https://www.usaspending.gov/data/data-limitations.pdf) linked in the banner.
+    * Improved the positioning of the chart labels in the "Overview" section bar graph.
+    * Updated the map so that it uses a linear instead of a gradient scale in edge cases with very small numbers of values that did not display well with a gradient scale.
+    * Fixed a bug in the "Award Spending by Agency" section that sometimes caused the agency count to differ between the table and the boxed summary number.
+    * Fixed a bug that caused the side navigator box to sometimes behave erratically when scrolling
+* Award Summary pages:
+    * Added a "Unique Award Key" component to the "Additional Details" section at the bottom of the page.
+    * This component includes the "Unique Award Key" field that USAspending uses to identify each award (the same key contained in the URL of each award summary page and the `assistance_award_unique_key` or `contract_award_unique_key` in downloads), followed by separate entries explaining each component of the unique award key. Components of the unique award key vary by award type and record aggregation.
+        * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_10_05_award_details.png" alt="Award Details" width="774" height="194">
+        * View this update on a [formula grant for education for homeless children and youth](https://www.usaspending.gov/award/ASST_NON_S196A090005_9146?utm_source=releasenotes&utm_medium=email&utm_campaign=116).
+    * Added information about grant opportunities from Grants.gov to financial assistance Award Summary pages. This information was previously added to the modal pop-ups in the "Award Spending by CFDA Program" section of the COVID-19 Spending profile page.
+        * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_10_05_cfda_details.png" alt="CFDA Details" width="748" height="144">
+        * View this update on a [formula grant from the federal Department of Education to the California Department of Education](https://www.usaspending.gov/award/ASST_NON_S425D200016_9100?utm_source=releasenotes&utm_medium=email&utm_campaign=116).
+    * Updated the IDV pages so that if COVID amounts are displayed in one tab of the Award Amounts section then they are displayed in the second tab as well.
+    * Fixed a recently introduced bug that had caused the links in the Federal Accounts module to not function.
+* [Spending Explorer](https://www.usaspending.gov/explorer/?utm_source=releasenotes&utm_medium=email&utm_campaign=116):
+    * Updated the visualization to account for results that exceed the displayable limit of 500 in the Recipients and Awards categories (previously they were omitted, leading to incorrect % calculations and summed totals in cases when more than 500 applied). Now, the sum of all results beyond 500 are captured in a box/row labeled "Sum of all [Awards/Recipients] after Top 500" and percentages and totals are accurate.
+    * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_10_05_spending_explorer.png" alt="Spending Explorer" width="798" height="514">
+* [Custom Award Data Download](https://www.usaspending.gov/download_center/custom_award_data?utm_source=releasenotes&utm_medium=email&utm_campaign=116):
+    * Fixed a recently introduced bug that was leading to unexpected blank download files in the Custom Award Download.
+* [Custom Account Data Download](https://www.usaspending.gov/download_center/custom_account_data?utm_source=releasenotes&utm_medium=email&utm_campaign=116):
+    * Added a filter for Disaster Emergency Fund Codes (DEFCs), which identify supplemental appropriation bills targeting disasters and emergencies such as COVID-19. Currently only COVID-19 DEFC are filterable, though codes for future disasters will be added at the appropriate time.
+    * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_10_05_defc_filter.png" alt="DEFC Filter in Custom Account Download" width="586" height="662">
+
+### API and Technical Notes
+* Improved the performance of endpoints that power the TAS and PSC filter trees in Advanced Search:
+    * [/api/v2/references/filter_tree/tas/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/references/filter_tree/tas.md)
+    * [/api/v2/references/filter_tree/psc/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/references/filter_tree/psc.md)
+* Promoted better security of API documentation site by updating various javascript libraries and adhering to best practices for secure session cookies.
+* Modified [/api/v2/award/<award_id>/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/awards/award_id.md) to no longer return `disaster_emergency_fund_codes` since it partially duplicates other fields in the response.
+* Increased the upper-limit of results returned by the Spending Explorer API [/api/v2/spending/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/spending.md) from 500 to 1,000.
+* Updated the DABS submission date windows ETL to also accept a CSV file for loading new dates into the USAspending database.
+* Added a foreign key relationship between `submission_attributes` and `dabs_submission_window_schedule` for streamlining SQL queries.
+* Updated the custom account download generation endpoint [/api/v2/download/accounts/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/download/accounts.md) to accept Disaster and Emergency Fund Codes (DEFCs).
+
+
 ## September 21, 2020
 
 ### Website
