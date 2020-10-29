@@ -1,5 +1,29 @@
 # Release Log
 
+## October 19, 2020
+
+### Website
+__Updates and Fixes__
+* COVID-19 Profile page:
+    * Fixed a bug in the "Overview" section of the page that was causing the tooltips to display inconsistently on hover.
+* Award Summary pages:
+    * Updated our logic for display of the "Non-Federal Funding" amount in the "Award Amounts" section. If this value is $0, this category will still appear in the legend below the bar chart but will not appear in the bar chart itself.
+    * Example screenshot below, or you can view this update in a [direct payment award from the U.S. Treasury Department to the California State Treasurer](https://www.usaspending.gov/award/ASST_NON_SLT0043_2001?utm_source=releasenotes&utm_medium=email&utm_campaign=117)
+    * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_10_19_award_summary.png" alt="Award Summary" width="335" height="317">
+* Recipient Profile pages:
+    * Fixed a bug that caused the "Gathering your data…" message to trigger every time a keyboard key was pressed after selecting one of the award-type tabs.
+
+### API and Technical Notes
+* Improved API POST documentation by adding ready-to-use example JSON in the markdown file that users can copy-paste into the query to get started.
+* Created new v2 endpoints to replace legacy v1 endpoints
+    * Obtain a search hash for saving Advanced Searches:[/api/v2/references/filter/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/references/filter.md)
+    * Obtain the search filter from a search hash: [/api/v2/references/hash/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/references/hash.md)
+* Continued a large refactor effort of the Elasticsearch ETL script for execution performance and extendibility.
+
+### Data and Download
+* Fixed a bug in Custom Award downloads so that sub-contracts and sub-grants appear when "All" awarding or funding agencies are selected.
+
+
 ## October 05, 2020
 
 ### Website
