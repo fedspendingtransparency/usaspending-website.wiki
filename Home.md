@@ -1,5 +1,29 @@
 # Release Log
 
+## November 17, 2020
+
+### Website
+Updates and Fixes
+* [Advanced Search](https://www.usaspending.gov/search?utm_source=releasenotes&utm_medium=email&utm_campaign=119):
+    * Fixed a bug that prevented links to COVID-19 spending Advanced Search results (i.e., searches with DEFC filters applied) from loading the table with the relevant results.
+    * Fixed a bug that re-executed a previous search when navigating to Advanced Search using the top navigation menu, instead of presenting the default search view. Returning to Advanced Search using the back button still preserves any previous search criteria, as intended.
+* [Covid-19 Spending Profile](https://www.usaspending.gov/disaster/covid-19?utm_source=releasenotes&utm_medium=email&utm_campaign=119):
+    * Based on user feedback, we renamed the “Award Spending by Agency” section “Award Spending by Sub-Agency.” This emphasis on sub-agency highlights the nested sub-agency details in the table, and it helps distinguish this section from the “Agencies” tab in the “Total Spending by Budget Category” section.
+* Homepage Link:
+    * Fixed a broken link on the homepage to the [Raw Agency Submission Files](https://files.usaspending.gov/agency_submissions/)
+* [About ("Data Sources" section)](https://www.usaspending.gov/about?utm_source=releasenotes&utm_medium=email&utm_campaign=119):
+    * Added information about the timing of data submissions and uploads to our website.
+    * Updated the Information Flow Diagram (Exhibit 1) that illustrates how financial information flows from various databases to our website.
+    * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_11_17_data_flow.png" alt="Flowchart diagram describing how financial information makes it to the website." width="468" height="280">
+
+### API and Technical Notes
+* Updated the elasticsearch_indexer Django management command to create and incrementally update FABS + File D award data into an Elasticsearch index.
+* Simplified the `transaction_delta_view` used in the Elasticsearch ETL by moving several derived columns to the underlying matviews and the `universal_transaction_matview` (which is a table, not a matview).
+    * Added `etl_update_date` column to `transaction_delta_view`.
+    * Renamed the fields `award_description` to `transaction_description` and `transaction_fiscal_year` to `fiscal_year` in the transaction Elasticsearch index.
+* Fixed a bug that was causing duplicate requests to the [API endpoint for disaster award amount](https://api.usaspending.gov/api/v2/disaster/award/amount/) on initial page load on the COVID-19 Profile page.
+
+
 ## October 19, 2020
 
 ### Website
