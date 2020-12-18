@@ -1,5 +1,29 @@
 # Release Log
 
+## November 30, 2020
+
+### Website
+__Updates and Fixes__
+* [Covid-19 Spending Profile](https://www.usaspending.gov/disaster/covid-19?utm_source=releasenotes&utm_medium=email&utm_campaign=120):
+    * Integrated the data in the “Number of Unlinked Awards” row itself (in the “Total Spending by Budget Category” section with the “Award Spending” filter selected) into the table itself. This row was originally split from the table because of performance considerations, but these issues have since been resolved.
+* [Advanced Search](https://www.usaspending.gov/search?utm_source=releasenotes&utm_medium=email&utm_campaign=120)
+    * Fixed a bug that shifted columns in the “Award Spending by Recipient” table.
+
+
+### API and Technical Notes
+* Simplified the `award_delta_view` used in the Elasticsearch ETL by moving several derived columns to the underlying matviews and the `vw_es_award_search`
+* Refactored several disaster budget category endpoints on the COVID-19 profile page to query the new Elasticsearch Accounts index instead of the PostgreSQL database to improve performance. The endpoints refactored are as follows:
+    * [/api/v2/disaster/agency/loans/](https://github.com/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/api_contracts/contracts/v2/disaster/agency/loans.md)
+    * [/api/v2/disaster/agency/spending/](https://github.com/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/api_contracts/contracts/v2/disaster/agency/spending.md) (when `"spending_type": "award"`)
+    * [/api/v2/disaster/federal_account/loans/](https://github.com/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/api_contracts/contracts/v2/disaster/federal_account/loans.md)
+    * [/api/v2/disaster/federal_account/spending/](https://github.com/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/api_contracts/contracts/v2/disaster/federal_account/spending.md) (when `"spending_type": "award"`)
+    * [/api/v2/disaster/object_class/loans/](https://github.com/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/api_contracts/contracts/v2/disaster/object_class/loans.md)
+    * [/api/v2/disaster/object_class/spending/](https://github.com/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/api_contracts/contracts/v2/disaster/object_class/spending.md) (when `"spending_type": "award"`)
+
+### Data and Download
+* Fixed a bug that duplicated federal account data from the Small Business Administration (SBA) submission for fiscal year 2020 period 07.
+
+
 ## November 17, 2020
 
 ### Website
@@ -22,6 +46,36 @@ Updates and Fixes
     * Added `etl_update_date` column to `transaction_delta_view`.
     * Renamed the fields `award_description` to `transaction_description` and `transaction_fiscal_year` to `fiscal_year` in the transaction Elasticsearch index.
 * Fixed a bug that was causing duplicate requests to the [API endpoint for disaster award amount](https://api.usaspending.gov/api/v2/disaster/award/amount/) on initial page load on the COVID-19 Profile page.
+
+
+## November 02, 2020
+
+### Website
+__Updates and Fixes__
+* [Advanced Search](https://www.usaspending.gov/search?utm_source=releasenotes&utm_medium=email&utm_campaign=118):
+    * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_11_02_spending_by_award.png" alt="Description column on Advanced Search page results table" width="451" height="241">
+    * Added a "Description" column to our "Spending by Prime Award" results table. In cases where the description exceeds the cell size, hover over the cell to see the full description.
+    * Fixed a bug in the search result URL hash so that it doesn't generate a new hash when the link is pasted in a new tab.
+* [COVID-19 Spending profile](https://www.usaspending.gov/disaster/covid-19?utm_source=releasenotes&utm_medium=email&utm_campaign=118):
+    * Added a search bar to the "Award Spending by Agency" and "Award Spending by CFDA Program" sections.
+    * Fixed a bug in the "Award Spending by CFDA Program" section which, in a small number of cases, had caused rows to be duplicated when relevant awards were updated.
+* Fixed a bug in our State and Recipient Profile pages that prevented the new fiscal year from appearing in the dropdown menu.
+
+### API and Technical Notes
+* Created a new Django management command to populate the Elasticsearch cluster, called `elasticsearch_indexer` to eventually replace the old `es_rapidloader` command.
+    * Increases parallelization by increasing multiprocessing with a process pool.
+    * Removed unnecessary code.
+    * Reorganizes code into smaller files.
+    * Moves `es_rapidloader` command into single file to be removed at a later date.
+* Updated the `universal_transaction_matview` to be broken down into chunks when refreshing to increase parallelization
+    * Adds `chunks` parameter to the `matview_sql_generator` management command
+    * Creates new management command `combine_universal_transaction_matview_chunks`
+* Remove references to the `references_cfda` database table when loading data into any of the Elasticsearch indices to prevent stale data.
+
+### Data and Download
+* Updated the list of agencies that are indexed in the [agency profiles](https://www.usaspending.gov/agency) and which are able to submit data to USAspending via the DATA Act Broker. Agencies will only appear if they have submitted data.
+    * Profile Additions include the [Federal Permitting Improvement Steering Council (FPSIC)](https://www.usaspending.gov/agency/1524) and the [Public Buildings Reform Board (PBRB](https://www.usaspending.gov/agency/1495).
+* Corrected the date field being used to populate the`prime_award_disaster_emergency_fund_codes`, `prime_award_outlayed_amount_funded_by_COVID-19_supplementals`, and `prime_award_obligated_amount_funded_by_COVID-19_supplementals` fields in the subaward download files across the site. The fields will now be populated as originally intended, in cases where 1) the sub-award is associated with a prime award that received COVID-19 supplemental funding; and 2) the subaward action date is after April 1, 2020.
 
 
 ## October 19, 2020
