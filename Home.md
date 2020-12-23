@@ -1,5 +1,35 @@
 # Release Log
 
+## December 14, 2020
+
+### Website
+__Updates and Fixes__
+* New [USAspending metadata](https://www.usaspending.gov/download_center/dataset_metadata) file available in the Download Center.  
+ 
+<img src="https://files.usaspending.gov/docs/release_notes/media/2020_12_14_metadata.png" alt="Screenshot of USAspending Download center page displaying a rectangular blue dataset metadata download button" width="400" height="276">
+
+Metadata is machine readable information that describes the contents of datasets available to the public using standardized vocabulary in a reusable structured format.
+
+In publishing USAspending metadata, we followed the structure and format prescribed by the [Common Core Metadata Schema v1.1](https://resources.data.gov/resources/dcat-us/), which was implemented as a result of the Foundations for Evidence-Based Policymaking Act ("Evidence Act") of 2019. 
+
+The downloadable file follows this federal standard and includes metadata about the following published datasets on USAspending: Award Data Archive, Custom Award Data, Custom Account Data, Agency DATA Act Broker Submission Files (DABS) files, Agency Financial Assistance Broker Submission (FABS) files, database download, and Application Programming Interface (API) codebase.
+
+A JSON file can be viewed with any text editor application. Each dataset includes metadata such as: title, description, keywords, publication frequency, publisher, contact information, access URL, licensing, and distribution/format.  
+
+Bug Fixes: 
+* Fixed a bug to remove three (3) financial assistance awards from Advanced Search that had been removed by an agency when it submitted its data. 
+* Fixed a bug where the Award ID and Transaction Amount columns were not populating on the Keyword Search page. 
+
+
+### API and Technical Notes
+* Created new management command `update_missing_covid_awards` that ensures that records of awards stored in our Elasticsearch cluster are updated correctly when File C data is missing from the most recent period's submission but present in the previous period.
+* Updated the `clone_submissions` and `copy_submission` scripts to include the new `is_final_balances_for_fy`,`submission_windown_id`, and `disaster_emergency_fund_code` fields.
+* Created and populated `reporting_agency_tas` table for the upcoming About the Data page.
+	* Created `populate_reporting_agency_tas` script to populate the table
+* Created and populated `reporting_agency_overview` table for the upcoming About the Data page.
+	* Created `populate_reporting_agency_overview` script to populate the table
+
+
 ## November 30, 2020
 
 ### Website
