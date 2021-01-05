@@ -1,5 +1,35 @@
 # Release Log
 
+## December 28, 2020
+
+### Website
+__Updates and Fixes__
+* [Advanced Search](https://www.usaspending.gov/search?utm_source=releasenotes&utm_medium=email&utm_campaign=122):
+	* Added a download button to the “Spending Over Time” search results. Download options are available for the three selectable time units: Years, Quarters, or Months. 
+	 * <img src="https://files.usaspending.gov/docs/release_notes/media/2020_12_28_spending_over_time.png" alt="Screenshot of USAspending Advanced Search page on the Spending Over Time tab, displaying a bar graph of spending by year" width="400" height="276">
+	* Fixed a bug where the width of the advanced search page was cut off on mobile view. 
+* [About](https://www.usaspending.gov/about?utm_source=releasenotes&utm_medium=email&utm_campaign=122)
+	* Added a “Careers” section to the About page, which is also accessible via the website footer menu.
+	* <img src="https://files.usaspending.gov/docs/release_notes/media/2020_12_28_careers.png" alt="Screenshot of USAspending About page displaying the Career section, plain text with an email link." width="400" height="276">
+
+### API and Technical Notes
+* Created new endpoints to provide data points on agency submission details:
+	* Metrics of reporting differences between File A and File B DABS data: [/api/v2/reporting/agencies/<TOPTIER_CODE\>/differences/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/reporting/agencies/agency_code/differences.md)
+	* Details of DABS for a specific agency across all available time periods: [/api/v2/reporting/agencies/<TOPTIER_CODE\>/overview/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/reporting/agencies/agency_code/overview.md)
+	* Details of DABS across all agencies for a specific time period: [/api/v2/reporting/agencies/overview/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/reporting/agencies/overview.md)
+
+
+### Data and Download
+* Refactored materialized view definitions and Elasticsearch ETL to simplify the data processing and leverage multiprocessing which improved performance for data preparation and reduced the possibilities for introducing bugs to the Elasticsearch data. 
+* Expanded GTAS ETL to pull more account balance fields into USAspending's reference data table.
+
+###  Release of USAspending.gov
+
+For a release note archive and additional details, please see our [wiki](https://github.com/fedspendingtransparency/usaspending-website/wiki#december-28-2020).
+
+To contact the Data Transparency team, please visit the [Service Desk.](https://servicedesk.usaspending.gov/)
+
+
 ## December 14, 2020
 
 ### Website
