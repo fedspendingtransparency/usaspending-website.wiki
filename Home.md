@@ -1,21 +1,26 @@
 # Release Log
 
-## January 13, 2020
+## January 12, 2021
 ### Website
 __Updates and Fixes__
+* Advanced Search:
+	* Fixed a bug in the filters of the "Spending by Geography" visualization that caused the page to go blank when certain filters were applied. 
+	* Fixed a bug that prevented the loading indicator from appearing immediately after submitting a search. 
+* Profile pages:
+	* Updated the Mississippi flag on its state profile page. 
+* About:
+	* Added disclosures about known delays in Department of Defense contract data and aggregated locations in Department of Health and Human Services Medicare data, as requested by the Government Accountability Office.  
+* Legal:
+	* Fixed broken links to our Accessibility, Privacy Policy, and Freedom of Information Act pages. 
 ### API and Technical Notes
 * Created [v2/reporting/total_budgetary_resources/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/references/total_budgetary_resources.md) endpoint for About the Data page
-   * Returns a list of total budgetary resources totaled by fiscal year and period.
+	* Returns a list of total budgetary resources totalled by fiscal year and period.
 * Created [v2/reporting/submission_history/{agency_code}/{fiscal_year}/{fiscal_period}/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/reporting/agencies/agency_code/fiscal_year/fiscal_period/submission_history.md) endpoint for About the Data page
-   * Returns a list of submission publication dates and certification date for the provided agency for the provided fiscal year and period.
+	* Returns a list of submission publication dates and certification date for the provided agency for the provided fiscal year and period.
 * Made minor updates to [/v2/agency/{toptier_code}](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/agency/toptier_code.md)
-   * Added `agency_id` field to response
-   * Changed implementation to improve performance
+	* Added `agency_id` field to response
+	* Changed implementation to improve performance
 * Updated [C to D linkage documentation](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/etl/management/sql/c_file_linkage/C_to_D_Linkage.md)
-### Data and Download
-###  Release of USAspending.gov
-For a release note archive and additional details, please see our [wiki](https://github.com/fedspendingtransparency/usaspending-website/wiki#january-13-2020).
-To contact the Data Transparency team, please visit the [Service Desk.](https://servicedesk.usaspending.gov/)
 
 ## December 28, 2020
 
