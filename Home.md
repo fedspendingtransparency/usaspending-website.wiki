@@ -22,6 +22,7 @@ __Updates and Fixes__
 	* Changed implementation to improve performance
 * Updated [C to D linkage documentation](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/etl/management/sql/c_file_linkage/C_to_D_Linkage.md)
 
+
 ## December 28, 2020
 
 ### Website
@@ -44,12 +45,6 @@ __Updates and Fixes__
 ### Data and Download
 * Refactored materialized view definitions and Elasticsearch ETL to simplify the data processing and leverage multiprocessing which improved performance for data preparation and reduced the possibilities for introducing bugs to the Elasticsearch data. 
 * Expanded GTAS ETL to pull more account balance fields into USAspending's reference data table.
-
-###  Release of USAspending.gov
-
-For a release note archive and additional details, please see our [wiki](https://github.com/fedspendingtransparency/usaspending-website/wiki#december-28-2020).
-
-To contact the Data Transparency team, please visit the [Service Desk.](https://servicedesk.usaspending.gov/)
 
 
 ## December 14, 2020
