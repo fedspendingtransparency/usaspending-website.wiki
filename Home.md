@@ -1,5 +1,16 @@
 # Release Log
 
+ ## February 8, 2021
+### Website
+__Updates and Fixes__
+* [Advanced Search](https://www.usaspending.gov/search?utm_source=releasenotes&utm_medium=email&utm_campaign=2021.02.08):
+	* Fixed a bug that prevented users from clicking the "Download" button for some searches with fewer than 500,000 results.  
+### API and Technical Notes
+* Upgraded and removed numerous Python packages
+* Replaced the `universal_transaction_matview` with the `transaction_search` Django managed table
+* Separate the Delete and Upsert steps of Elasticsearch ETL
+	* Allows the option when running the `elasticsearch_indexer.py` command to only perform deletes. The command currently has the ability to perform deletes, but upserts are also performed. Added a new parameter `--deletes-only` to support this requirement.
+
 ## January 12, 2021
 ### Website
 __Updates and Fixes__
