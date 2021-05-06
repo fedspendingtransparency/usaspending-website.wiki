@@ -1,5 +1,45 @@
 # Release Log
 
+## April 21, 2021
+
+### Website
+__Updates and Fixes__
+* [Sitewide](https://www.usaspending.gov/?utm_source=releasenotes&utm_medium=email&utm_campaign=2021.03.23)
+	* Added DEFC “V” to the website to reflect funding and spending from the American Rescue Plan Act of 2021 (ARPA) as it is reported by agencies. The DEFC V filter is available on [Advanced Search](https://www.usaspending.gov/search) (Note users need to scroll to the bottom of the list) and Custom Account Download. In addition, any new reporting for DEFC V in Period 6 will be incorporated into the totals displayed on the COVID-19 Profile page. 
+	* Updated the filter selection functionality on the [Custom Account Download](https://www.usaspending.gov/download_center/custom_account_data) page to make it more intuitive for users applying the DEFC Filter to understand that Account Balance data does not include DEFC. Now, if a user selects only ‘Account Balances’ under file type, they will not be able to select a DEFC. We also added a note to specify if Account Balances is selected, the DEFC column will not appear in the download.
+	* Implemented a mobile design enhancement to the COVID Profile Page 
+	* Fixed a bug on the Agency Profile pages where the Object Class percentage value was not displaying in the tool tip on the tree map visualization. 
+
+
+### API and Technical Notes
+* Created [Obligations by Award Type](https://github.com/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/api_contracts/contracts/v2/agency/toptier_code/obligations_by_award_category.md) API contract
+* Modified [Agency Budgetary Resources](https://github.com/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/api_contracts/contracts/v2/agency/toptier_code/budgetary_resources.md) endpoint to support new bar chart visualization
+* Optimized [`/api/v2/recipient/duns/`](https://github.com/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/api_contracts/contracts/v2/recipient/duns.md) endpoint DB queries to improve performance
+* Reworked `calculate_last_completed_fiscal_quarter` function across the site to more accurately calculate closed fiscal periods
+* Modified [Spending By Geography](https://github.com/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/api_contracts/contracts/v2/search/spending_by_geography.md) endpoint to return HTTP 500 error if there is no value for name
+* Fixed bug where downloads from Advanced Search page results lead to empty downloads if search text lead with whitespace characters
+* Updated [`/api/v2/federal_accounts/`](https://github.com/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/api_contracts/contracts/v2/federal_accounts.md) endpoint to include agency detail
+
+
+## April 5, 2021
+
+### Website
+__Updates and Fixes__
+* [Sitewide](https://www.usaspending.gov/?utm_source=releasenotes&utm_medium=email&utm_campaign=2021.03.23)
+	* Updated the footnote and description of “Unreported Data” on the [Spending Explorer.](https://www.usaspending.gov/explorer/agency)  
+	* Added a disclosure across website to notify users of the 90-day delay in displaying Department of Defense (DOD) contract award data, subcontract data, and Account Breakdown by Award (File C) data. More information about this delay can be found on the [About](https://www.usaspending.gov/about) page Data Quality section. The disclosure was added to the Custom Award Download page, the COVID Profile, the Spending Explorer, and all Federal Account Profile pages with a DOD agency ID (AID).  Note that the data on the DOD Agency Profile page is not impacted by this delay, as all the data displayed on that page is sourced from Account Balance (File A) and Account Breakdown by Program Activity & Object Class (File B) data. 
+	* Fixed bug with Advanced Search page where the download files were returning empty if the entered filter strings started with whitespace characters. 
+
+
+### API and Technical Notes
+* Optimized  [`/api/v2/recipient/duns/`](https://github.com/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/api_contracts/contracts/v2/recipient/duns.md) endpoint database queries to prevent slowdowns
+* Implemented [`/api/v2/agency/{toptier_code}/budgetary_resources/`](https://github.com/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/api_contracts/contracts/v2/agency/toptier_code/budgetary_resources.md) endpoint changes to support Agency V2 page visualizations
+* Updated time period calculation to use the submission window schedule from Broker
+* Updated [`/api/v2/federal_accounts/`](https://github.com/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/api_contracts/contracts/v2/federal_accounts.md) endpoint to add agency detail
+* Fixed bug with Advanced Search page download which lead to empty downloads if filters strings lead with whitespace characters
+* Updated Spending By Geography [`/api/v2/search/spending_by_geography`](https://github.com/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/api_contracts/contracts/v2/search/spending_by_geography.md) endpoint to return HTTP 500 if no value is provided for the name parameter
+* Added Obligations by Award Type API contract [`/api/v2/agency/{toptier_code}/obligations_by_award_category/`]https://github.com/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/api_contracts/contracts/v2/agency/toptier_code/obligations_by_award_category.md)
+
  ## February 8, 2021
 ### Website
 __Updates and Fixes__
