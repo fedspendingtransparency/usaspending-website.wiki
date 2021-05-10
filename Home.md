@@ -69,6 +69,90 @@ __Updates and Fixes__
 * Updated Spending By Geography [`/api/v2/search/spending_by_geography`](https://github.com/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/api_contracts/contracts/v2/search/spending_by_geography.md) endpoint to return HTTP 500 if no value is provided for the name parameter
 * Added Obligations by Award Type API contract [`/api/v2/agency/{toptier_code}/obligations_by_award_category/`]https://github.com/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/api_contracts/contracts/v2/agency/toptier_code/obligations_by_award_category.md)
 
+## March 23, 2021
+
+### Website
+__Updates and Fixes__
+* [Sitewide](https:/www.usaspending.gov/)
+	* Identified and addressed an issue with multi-year funding and spending calculations on the [COVID-19 Profile](https:/www.usaspending.gov/disaster/covid-19) page and downloads that led to award outlay figures being slightly inflated. Specifically, the issue dealt with accounting for FY 2021 downward adjustments to award outlays. Agencies that reported such adjustments to USAspending now have those numbers incorporated onto the display figures and included in the relevant downloads. Because agencies are not required to submit the downward adjustment fields to USAspending, some figures may still be slightly inflated (i.e., those for which adjustments were made but data was not reported). This will be the case until agencies provide such data. To see an updated version of how our figures are calculated in these sections, please see our [Data Sources and Methodology page.](https:/www.usaspending.gov/disaster/covid-19/data-sources)
+	* Updated the official definition for Disaster Emergency Fund Code in the glossary to include the codes for the Consolidated Appropriations Act of 2020 (P.L. 116-260).
+	* Removed any Financing Accounts data surfaced from SF-133 GTAS data throughout the site to ensure consistency. Financing Accounts data has historically been excluded from USAspending TAS reference data since it does not involve budgetary spending.
+* [COVID-19 Profile](https:/www.usaspending.gov/disaster/covid-19)
+	* Fixed a bug that led the two banners at the top of the profile to overlap upon scrolling back up the page.
+* [Download Center](https:/www.usaspending.gov/download_center/award_data_archive)
+	* Fixed broken links on the sidebar navigation menu for [Agency Submission Files](https:/files.usaspending.gov/agency_submissions/),[Database Download](https:/files.usaspending.gov/database_download/), and [API](https:/api.usaspending.gov/).
+
+
+### API and Technical Notes
+* Updated calculations for award outlay amounts across the site
+	* Elasticsearch COVID-19 Account Index
+	* File D (award-level) downloads
+	* COVID-19 Profile downloads
+	* Custom Account downloads
+	* [`/api/v2/disaster/award/amount`](hhttps:/github.com/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/api_contracts/contracts/v2/disaster/award/amount.md) endpoint
+	* [`/api/v2/disaster/overview`](https:/github.com/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/api_contracts/contracts/v2/disaster/overview.md) endpoint
+	* [`/api/v2/awards/{award_id}`](https:/github.com/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/api_contracts/contracts/v2/awards/award_id.md) endpoint
+* Updated [`/api/v2/disaster/overview`](https:/github.com/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/api_contracts/contracts/v2/disaster/overview.md) endpoint to use new GTAS based calculations
+* Updated filtering on endpoints using the COVID-19 Account Index to ensure awards with negated outlays are filtered out correctly
+* Moved Custom Account download file headers to ensure consistency across files
+
+## March 10, 2021
+
+### Website
+__Updates and Fixes__
+* Sitewide
+	* As of March 3, 2020 data reported under COVID-19 DEFC “U” designated for the Consolidated Appropriations Act, 2021 (Emergency Public Law 116-260) is displaying on the website. Any DEFC U spending that has been reported is incorporated into the COVID-19 Profile page and a DEFC “U” filter was added to the Advanced Search page and Custom Account Download. 
+	* Fixed a bug that led navigation menus on the left side of the screen (example [here](https:/www.usaspending.gov/state/01/latest)) to flicker between different sizes and cover the top header. 
+* [Federal Account Profiles](https:/www.usaspending.gov/federal_account/)
+	* Removed the Account Description field from the profiles given it did not surface information for any account.
+	* Fixed a bug that prevented portions of the page from fully loading unless the user refreshed the page.
+	* Fixed a bug that caused FY 2018 Q3 data to be missing from certain Federal Account profiles’ Spending Over Time charts.
+* [Advanced Search](https:/www.usaspending.gov/search/)
+	* Fixed a bug that prompted a page error when a user closed the date picker without selecting an end date.
+* [State Profiles](https:/www.usaspending.gov/state/)
+	* Updated the profile URLs to include the state name and time period so that they are more easily surfaced by search engines; for example: https://www.usaspending.gov/state/district-of-columbia/latest
+* [API Endpoints](https:/api.usaspending.gov/docs/endpoints/)
+	* Fixed a bug that led the description column to extend beyond the designated content area on the page.
+
+### API and Technical Notes
+* Updated the API UI to correct contents extending past boundaries of table
+* Updated Elasticsearch ETL delete stage to use one `_delete_by_query` per chunk instead of multiple delete queries to increase performance
+* Added unlinked award counts to  [`/api/v2/reporting/agencies/toptier_code/overview/`](https://github.com/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/api_contracts/contracts/v2/reporting/agencies/toptier_code/overview.md)
+* Added fiscal period as a secondary sort for fiscal year on [`/api/v2/reporting/agencies/toptier_code/overview/`](https://github.com/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/api_contracts/contracts/v2/reporting/agencies/toptier_code/overview.md)
+* Added unlinked award counts to [`/api/v2/reporting/agencies/overview/`](https://github.com/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/api_contracts/contracts/v2/reporting/agencies/overview.md)
+* Updated [`/api/v2/reporting/agencies/overview/`](https://github.com/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/api_contracts/contracts/v2/reporting/agencies/overview.md) to include all agencies for Agency Submission Statistics for each Fiscal Period 
+* Updated missing TAS in Agency Submission Statistics endpoints to limit to only those with nonzero obligation
+* Fixed bug in [`/api/v2/subawards/`](https://github.com/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/api_contracts/contracts/v2/subawards.md) endpoint where sorting Sub-Awards would change Amount values
+* Updated `elasticsearch_indexer` to prevent Elasticsearch ETL from deleting index if current snapshot is in progress
+* Created [`api/v2/reporting/agencies/{toptier_code}/{fiscal_year}/{fiscal_period}/unlinked_awards/{type}/`](https://github.com/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/api_contracts/contracts/v2/reporting/agencies/toptier_code/fiscal_year/fiscal_period/unlinked_awards/type.md) endpoint for unlinked award modals
+
+## February 22, 2021
+
+### Website
+__Updates and Fixes__
+* COVID-19 Related Changes:
+	* Added DEFC U to the site in anticipation of agency data submissions for COVID-19 spending funded by the Consolidated Appropriations Act, 2021. This data is expected to appear on USAspending.gov in early March with the close of the next submission period.
+	* Identified and corrected an issue with multi-year funding and spending calculations on the [COVID-19 Profile](https://www.usaspending.gov/disaster/covid-19/) that led to some figures being inflated in the **Overview** and **Total Spending Sections** of the page. Specifically, the issue dealt with adjusting total budgetary resources, obligations, and outlays for FY 2021 de-obligation of unpaid obligations, recovery of prior year paid obligations, and anticipated de-obligation of both paid and unpaid obligations. To see an updated version of how our figures are calculated in these sections, please see our [Data Sources and Methodology page.](https://www.usaspending.gov/disaster/covid-19/data-sources)
+* [Custom Account Download](https://www.usaspending.gov/download_center/custom_account_data/)
+	* Fixed a bug that resulted in the wrong file name for custom account downloads.
+
+### API and Technical Notes
+* Improved API error response from external CFDA Grants API
+* Added Django command `touch_last_period_awards`, which updates the `update_date` of awards changed in the latest revealed submission window in case the `updated_date` was not already updated.
+* Added tests to account for the changes to the Elasticsearch ETL in reponse to award records not being deleted correctly
+* Added unlinked (`unlinked_procurement_c_awards`, `unlinked_assistance_c_awards`, `unlinked_d1_awards`, `unlinked_d2_awards`) and linked award counts (`linked_procurement_awards`, `linked_assistance_awards`) to Reporting Agency Overview table.
+* Updated API documentation to reference toptier_code instead of agency_code. 
+	* Endpoints changed:
+		* [`/api/v2/reporting/agencies/overview/`](https://github.com/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/api_contracts/contracts/v2/reporting/agencies/overview.md)
+		* [`/api/v2/reporting/agencies/publish_dates/`](https://github.com/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/api_contracts/contracts/v2/reporting/agencies/published.md)
+		* [`/api/v2/reporting/agencies/toptier_code/differences/`](https://github.com/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/api_contracts/contracts/v2/reporting/agencies/toptier_code/differences.md)
+		* [`/api/v2/reporting/agencies/toptier_code/discrepancies/`](https://github.com/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/api_contracts/contracts/v2/reporting/agencies/toptier_code/discrepancies.md)
+		* [`/api/v2/reporting/agencies/toptier_code/fiscal_year/fiscal_period/submission_history/`](https://github.com/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/api_contracts/contracts/v2/reporting/agencies/toptier_code/fiscal_year/fiscal_period/submission_history.md)
+		* [`/api/v2/reporting/agencies/toptier_code/overview/`](https://github.com/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/api_contracts/contracts/v2/reporting/agencies/toptier_code/overview.md)
+* Updated Reporting Agency tables to only display data from closed submission periods
+* Updated queries to  `financial_accounts_by_awards` and `appopriation_account_balances` to use the `submission_updates` field `is_final_balances_for_fy` instead of `final_of_fy`
+
+
  ## February 8, 2021
 ### Website
 __Updates and Fixes__
