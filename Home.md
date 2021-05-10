@@ -1,5 +1,34 @@
 # Release Log
 
+## May 4, 2021
+
+### Website
+__Updates and Fixes__
+* **New in Search: American Rescue Plan data** Spending data associated with the American Rescue Plan is starting to be reported. You can now search for awards that were reported in March (Period 6) from the Advanced Search page and under Custom Account Download. Use the Disaster Emergency Fund Code (DEFC) Filters and scroll down to check the “DEFC V” option. [Explore now.](https://www.usaspending.gov/search)
+* **New Page Launched: The [Agency Submission Statistics page](https://www.usaspending.gov/submission-statistics?tab=submissions&fy=2021&period=6)** can now be found under “Resources” in the main navigation. This new feature displays summary information by Fiscal Year, By Period, and By Agency about the data federal agencies submit monthly or quarterly under the 2014 DATA Act.
+	* *Users can explore:*
+		* What portion of all federal budgetary resources an agency has in a given FY or period to understand their relative spending
+		* When an agency last submitted data for additional context on how recent their data on the website may be 
+		* The difference between an agency’s reported account balance data on USAspending and what is reported in the Governmentwide Treasury Account Symbol Adjusted Trial Balance System (GTAS)
+		* The difference between an agency’s reported award data from their financial system and what is reported in financial assistance and procurement systems
+	Visit the [Data Sources & Methodology section](file:///Users/emilybrents/Downloads/Visit the Data Sources & Methodology section) for a full explanation of the how the summary statistics are calculated and how the table can be used to understand USAspending data.  
+
+* **New Content: [“What COVID-19 spending does USAspending track?”](https://www.usaspending.gov/disaster/covid-19/data-sources)** The Data Sources and Methods section of the COVID-19 Profile page now includes this new section that explains the concept of "covered funds" in the CARES Act to make it clear which supplemental appropriation spending related to the coronavirus response Congress intended to be tracked, audited, and published for transparency and accountability purposes and provides some examples of what you can expect to find on USAspending. 
+* **Download Update: Multiple CFDAs** The award and subaward level downloads are updated on Advanced Search, Custom downloads, and on the COVID-19 Profile page to include all CFDAs associated with a given award instead of just the “primary” CFDA. In the download file, you will now find a single column titled, “cfda_numbers_and_titles” with CFDAs listed in numerical order from smallest to largest, followed by their title. This is consistent with how we display multiple CFDAs associated with an award on each award summary page ([Example Award](https://www.usaspending.gov/award/ASST_NON_A91AV00001_1450)). Also see related API updates below.  
+* **Spending Explorer: Updated new data reveal** Implemented a change so that account data displayed on the Spending Explorer will only update when the nightly data pipeline step to load new submissions is complete, to avoid showing incomplete or “unreported” data while it is still loading. This most impacts users on the day after a submission window closes to ensure the period picker is only selectable for a new period when the data is finished loading.  
+* **New Data Disclosure:** Added a statement below the map on Advanced Search that reads: “**NOTE**: Data reported by the Department of Health and Human Services (HHS) related to Medicare payments does not reflect the place where "the majority of the work" occurs, as required by USAspending's data model specifications.”
+
+
+### API and Technical Notes
+* Added validation logic to API endpoint filter to ensure only data from revealed fiscal periods is returned.
+* Created a new command `reveal_dabs_submission_window_schedules` to reveal submission windows in the pipeline.
+* Updated award and subaward level downloads to include all CFDAs associated with a given award.
+* Updated [`/api/v2/agency/{toptier_code}/budgetary_resources`](https://github.com/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/api_contracts/contracts/v2/agency/toptier_code/budgetary_resources.md) endpoint to include breakdown of obligations by period.
+* Updated Submission Statistics endpoints to return NULL instead of zero when agency has no submissions for a period.
+	* [`/api/v2/reporting/agencies/overview/`](https://github.com/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/api_contracts/contracts/v2/reporting/agencies/overview.md)
+	* [`/api/v2/reporting/agencies/<toptier_code>/overview/`](https://github.com/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/api_contracts/contracts/v2/reporting/agencies/toptier_code/overview.md)
+	* [`/api/v2/reporting/agencies/publish_dates/`](https://github.com/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/api_contracts/contracts/v2/reporting/agencies/publish_dates.md)
+
 ## April 21, 2021
 
 ### Website
