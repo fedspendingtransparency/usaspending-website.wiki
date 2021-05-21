@@ -1,5 +1,10 @@
 # Release Log
 
+## May 18, 2021
+
+### API and Technical Notes
+* Fixed bug on [`/v2/reporting/agencies/toptier_code/overview`](https://github.com/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/api_contracts/contracts/v2/reporting/agencies/toptier_code/overview.md) endpoint that was causing a 500 error
+
 ## May 4, 2021
 
 ### Website
