@@ -2,9 +2,21 @@
 
 ## May 18, 2021
 
+### Website
+__Updates and Fixes__
+***Do you use maps on USAspending? We want to hear from you!***
+The USAspending team is working on enhancements to the website and we would love your feedback. Send an email to [usaspending.help@fiscal.treasury.gov](mailto:usaspending.help@fiscal.treasury.gov)and tell us more about how you use the map features on the website and what you would like to see in the future. 
+ 
+*If you are interested in being a volunteer tester, please include that in your message.*
+
+Please include in the body of your email:
+	* My familiarity with federal spending processes and data is [low, medium, or high].
+	* I use USAspending [almost never, sometimes, often].
+	* My professional background is […].
+
+
 ### API and Technical Notes
 * Fixed bug on [`/v2/reporting/agencies/toptier_code/overview`](https://github.com/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/api_contracts/contracts/v2/reporting/agencies/toptier_code/overview.md) endpoint that was causing a 500 error
-
 ## May 4, 2021
 
 ### Website
