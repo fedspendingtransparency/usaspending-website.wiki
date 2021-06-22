@@ -1,5 +1,28 @@
 # Release Log
 
+## June 2nd, 2021
+
+### Website
+__Updates and Fixes__
+* **New Social Sharing Images:** Added new social media preview images for Facebook, Reddit, LinkedIn, and Twitter. Now users will see updated images display when they share pages.
+* **Updates to Advanced Search Results & Downloads with DEFC Filter:** Updated Advanced Search results and downloads to return accurate outlay and obligation data when a DEFC filter is applied. For example, if a user filters only on DEFC V, they will only see award amounts attributed to that DEFC. Previously, if a user selected DEFC V, they would see any awards with the selected DEFC in the results and downloads. 
+* **Updates to how new data is revealed on the website at the end of a submission period:** Made updates to the “reveal date” so that at the end of a submission period when there is a higher volume of data to load onto the website, pages will not update until all of the data is finished loading to avoid displaying incomplete information.  A few ways users may experience this change: 
+	* On Spending Explorer users will be able to select the latest period from the period picker, typically in the morning after a submission window closes, since it is the first data to complete loading. 
+	* On the rest of the site, complete data from the new submission period will not update until all of the data is finished loading, typically a day after the submission window closes. 
+	* Previously, users who went to the site while a large volume of data was still loading may have seen incomplete data on the Spending Explorer, which appeared as a large amount of “unreported data.” 
+* Implemented a fix to the display of headers on mobile so that the fiscal year filter and share buttons are accessible on all profile pages and removed the download button 
+* The footer link for Release Notes now goes to our [wiki](https://github.com/fedspendingtransparency/usaspending-website/wiki) for improved access.
+
+### API and Technical Notes
+* **Updated endpoints to filter on Disaster Emergency Fund Code (DEFC):** Users can now retrieve data by individual DEFC by adding a def_code filter to the disaster endpoints. To learn more about how each DEFC maps to different legislation related to COVID-19, visit our [Data Sources & Methodologies](https://www.usaspending.gov/disaster/covid-19/data-sources) section.
+	* [`/api/v2/disaster/agency/spending`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/disaster/agency/spending.md)
+	* [`/api/v2/disaster/agency/loans`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/disaster/agency/loans.md)
+	* [`/api/v2/disaster/recipient/spending`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/disaster/recipient/spending.md)
+	* [`/api/v2/disaster/recipient/loans`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/disaster/recipient/loans.md)
+	* [`/api/v2/disaster/cfda/spending`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/disaster/cfda/spending.md)
+	* [`/api/v2/disaster/cfda/loans`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/disaster/cfda/loans.md)
+	* [`/api/v2/search/spending_by_award`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/search/spending_by_award.md)
+
 ## May 18, 2021
 
 ### Website
