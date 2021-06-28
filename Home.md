@@ -1,4 +1,38 @@
 # Release Log
+## June 22nd, 2021
+
+### Website
+__Updates and Fixes__
+
+**Updates to COVID-19 content and displays:**
+* Added new resource links under the Treasury on the [USAspending.gov COVID-19 page](https://urldefense.com/v3/__https:/www.usaspending.gov/disaster/covid-19__;): 
+	* https://www.irs.gov/statistics/soi-tax-stats-coronavirus-aid-relief-and-economic-security-act-cares-act-statistics
+	* https://home.treasury.gov/policy-issues/coronavirus  
+* Implemented new designs on homepage as well as the COVID-19 profile page header so users can directly link to the profile from the top of the page. 
+* Implemented a new carousel design on the Overview section bar chart to better display on mobile devices. 
+* Made a fix to the sort functionality for the COVID-19 Obligations and COVID-19 Outlays columns on the Advanced Search results page so that NULLS (“—“) appear at the end of the table when sorting instead of $0 values. 
+* Made minor updates to the body and introductory copy on the COVID-19 profile page.
+* Made an update to the “Data through” date display so that it only updates when new data has completed loading on the page at the end of a nightly refresh.  
+
+**Search for awards with multiple CFDAs:**  Since DAIMS 1.3.1, agencies have been able to submit and track multiple CFDA programs for a single modification number and with OMB M-21-03 agencies will be required to submit multiple CFDA for all new awards. Multiple CFDAs were previously added to the Award Summary Pages and recently to the Advanced Search downloads. 
+* On Advanced Search, we added the ability to search for awards via any of the CFDA under an award, not just the CFDA associated with the most recent transaction. 
+
+**Fixes:**
+* Fixed images on homepage that were not displaying on a Safari browser 
+* Fixed a temporary issue where the download button was disabled on Advanced Search due to styling updates. 
+* Fixed a temporary issue on the Spending Explorer where the agency path was displaying an error due to recent changes in the list of agencies displayed. 
+* Fixed a bug on the Federal Account profile where caches values were being displayed on initial view, and then only updated to the latest period after refresh. 
+* Fixed a bug on the Agency Profile landing page and individual pages where the percent of total government budget was being calculated using a previous period in a quarter instead of the most recent closed period.  
+
+
+### API and Technical Notes
+* **Custom Account Download:** Implemented performance improvements to the Custom Account Download which was failing after 4 hours+ after the addition of the most recent period’s data to the database. Testing results showed the downloads completed in under 4 hours when ‘All Agencies,’ ‘Federal Account’ and ‘All Files’ were selected, and in less time when parameters were limited further.
+* **Multiple CFDAs:** A new filter was added to the [`/api/v2/search/spending_by_award/`](https://api.usaspending.gov/api/v2/search/spending_by_award/) endpoint. In this new filter, all program_numbers is meant to replace program_numbers. The new filter queries all CFDAs associated with an Award, rather than only the CFDA associated with its latest transaction.
+* Created [`/api/v2/agency/{toptier_code}/recipients/`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/agency/toptier_code/recipients.md) endpoint to support Agency v2 Page
+* Created table of pre-aggregated recipient data to support new agency recipient endpoint
+* Fixed bug causing outdated data appearing in downloads by using dates that are set by the Nightly Pipeline to determine "cache" of Downloads
+* Refactored data loaders to change `tas_id` field name to `account_num`
+
 
 ## June 2nd, 2021
 
