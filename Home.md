@@ -1,4 +1,27 @@
 # Release Log
+## July 13th, 2021
+
+### Website
+__Updates and Fixes__
+* Added a resource link to [vaccines.gov](https://www.vaccines.gov/) on our homepage to promote the Department of Health and Human Services new "We Can Do This" COVID-19 vaccine education campaign.
+* Lots of glossary updates:
+* **New terms:** [Unreported Data](https://www.usaspending.gov/?glossary=unreported-data) | [Unlinked Award](https://www.usaspending.gov/?glossary=unlinked-award) | [Account Balance (File A)](https://www.usaspending.gov/?glossary=account-balance-file-a) | [Account Breakdown by Program Activity & Object Class (File B)](https://www.usaspending.gov/?glossary=account-breakdown-by-program-activity-object-class-file-b) | [Account Breakdown by Award (File C)](https://www.usaspending.gov/?glossary=account-breakdown-by-award-file-c) | [Awards Data (File D)](https://www.usaspending.gov/?glossary=awards-data-file-d)
+*  **Updated terms:** [Face Value of Loan](https://www.usaspending.gov/?glossary=face-value-of-loan) | [Loan Subsidy Cost](https://www.usaspending.gov/?glossary=loan-subsidy-cost) | [Program Activity](https://www.usaspending.gov/?glossary=program-activity) | [Federal Account](https://www.usaspending.gov/?glossary=federal-account)
+
+### Bug Fixes
+* **Federal Account Profile Page:** Fixed the Award ID link under the “Spending by Prime Award” section of the Federal Account page. The Award ID link will now navigate users to the Award Profile page.  
+* **Spending Explorer Tooltip:** Removed the following disclaimer from the “Non-Award Spending” tooltip on the Spending Explorer tree view: "The amount shown above is a portion of a larger award that is $0.00." The disclaimer was unnecessary since the tooltip displays a grouping of awards. 
+* **Spending Explorer Link:** Removed the link from the “Non-Award Spending” tree view of the [Spending Explorer award breakdown.](https://www.usaspending.gov/explorer/agency) Users will no longer be sent to a broken page.
+* **API Tutorial Link:** The [API Tutorial link](https://api.usaspending.gov/docs/intro-tutorial) is no longer broken when using a mobile device or smaller browser size. 
+
+### API and Technical Notes
+* **Improved Download Performance:** Increased performance of the [Custom Award Download](https://www.usaspending.gov/download_center/custom_award_data) and Files A and B on the [COVID-19 profile page](https://www.usaspending.gov/disaster/covid-19) by reducing the number of static subqueries that are performed for every row. This resulted in overall lower runtimes. Testing results showed the downloads completed in under 4 hours.
+* **Agency Office Data:** Created a new Django command and ETL job to pull in agency office reference data from Broker to USAspending. Agency office data has also been added to the Elasticsearch Transaction Index to support upcoming website enhancements.
+* **Optimized Matviews:** Improved performance of the ‘mv_agency_autocomplete’ MatView. Refresh times had previously jumped from 4+ hours per pipeline run to nearly 7 hours.
+* **CFDA Filtering in Advanced Search:** Fixed a bug on [Advanced Search](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/search/spending_by_award.md) where the search and download are being filtered by FFATA Subaward Reporting System (FSRS) CFDA numbers, rather than the CFDA number(s) of the parent award. Now, when you search a parent award you will be able to view any sub-awards associated with a given CFDA.
+* **Format Change to Budget Object Class (BOC) Codes:** DAIMS 2.1 requires agencies to stop sending 4-digit BOC codes with the prefix “1” or “2” in front, which used to indicate “Direct” or “Reimbursable” funding.  As of June, the new BOC code format is a 3-digit code that allows a trailing “0” at the end. We’ve updated the USAspending BOC loader process to accommodate this change.
+
+
 ## June 22nd, 2021
 
 ### Website
