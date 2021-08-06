@@ -1,4 +1,35 @@
 # Release Log
+
+## August 2nd, 2021
+
+### Website
+__Updates and Fixes__
+* **Mobile Optimization:** This release includes various styling updates to our homepage to help improve the mobile experience, including:
+	* **Images** - Corrected aspect ratio and resolution for homepage images
+	* **Footer** – Condensed the footer to reduce scrolling and resized footer links to make them more accessible. 
+	* **Header** – Updated header spacing and alignment on the homepage to align with the rest of the page.
+
+### Bug Fixes
+* **Spending Explorer:** Fixed an issue so that in cases where the "Sum of all Federal Accounts after Top 500" is displayed, the calculation is aggregating the value correctly and only when there are more than 500 accounts. 
+* **Award Summary tooltips:** The COVID-19 tooltip on Award Summary pages now displays Disaster Emergency Fund Codes (DEFC’s) in alphabetical order (e.g., L, N, P, U). 
+* **Advanced Search filters:**
+	* Fixed a bug where “No results” was incorrectly displaying when the North American Industrial Classification System (NAICS) checkbox was collapsed. 
+	* Fixed a bug where Treasury Account Symbol (TAS) codes were not being submitted after clicking **Enter.**
+* **Glossary:** Fixed an issue where glossary terms with only Plain Language definitions (but no Official definition) were not displaying if accessed via the “See Also” link under a term with both Plain Language and Official definitions. Terms with only one definition type (Plain Language or Official) will now default to display the definition that is available.
+
+### API and Technical Notes
+* **Endpoints:** Updated the following [endpoints](https://api.usaspending.gov/docs/endpoints) so that Obligation and Outlay totals are based only on the last Fiscal Period, given the filters. If an agency misses the last submission in a Fiscal Year (FY), their latest submission from that FY is used in calculating those totals: 
+	* [`/api/v2/agency/{toptier_code}/budget_function`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/agency/toptier_code/budget_function.md)
+	* [`api/v2/agency/{toptier_code}/federal_account`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/agency/toptier_code/federal_account.md)
+	* [`/api/v2/agency/{toptier_code}/object_class`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/agency/toptier_code/object_class.md)
+	* [`/api/v2/agency/{toptier_code}/program_activity`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/agency/toptier_code/program_activity.md)
+* **DUNS to UEI transition:** Multiple changes were made to prepare for the [upcoming switch from DUNS numbers to Unique Entity Identifier (UEI)](https://www.gsa.gov/about-us/organization/federal-acquisition-service/office-of-systems-management/integrated-award-environment-iae/iae-systems-information-kit/unique-entity-identifier-update) – an effort we’ll be focused on over the next several releases.
+	* Removed UEI name fields from the `transaction_fpds` table
+	* Updated the FABS loader to capture UEI and Parent UEI fields
+	* Updated the DUNS loader to capture UEI and Parent UEI fields
+* **Downloads:** Increased available database memory for bulk downloader jobs to optimize download query plans.
+* **TransactionSearch business logic:** Updated `combine_transaction_search_chunks` job to take column order into account when performing insert from MatViews to ‘transaction_search’ Table. 
+
 ## July 13th, 2021
 
 ### Website
