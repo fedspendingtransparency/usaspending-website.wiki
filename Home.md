@@ -1,5 +1,24 @@
 # Release Log
 
+## August 25th, 2021
+
+### Bug Fixes
+* **Federal Account Profile Page** – Fixed a bug where the quarterly balance endpoint was returning the aggregate values of all quarters, rather than the pre-aggregated value of the last quarter.
+* **Advanced Search:**
+	* **Sub-Awards View Performance** – Improved the performance of Sub-Awards when filtering an Advanced Search by Assistance Listings (formerly “CFDA”) so that results are returned in a timely manner. Previously, Assistance Listing filters with a large number of Sub-Awards were timing out.
+	* **TAS, NAICS, and PSC filters** – Fixed an issue where filters for TAS, NAICS, and PSC were not being retained if users left and then returned to the Advanced Search page from an Award Summary page. Users are now able to change or remove previously selected filters without having to reset their search.
+	* **‘Filter Selected’ Message Bug** – Fixed a bug where the ‘Filter Selected’ message would appear when a filter was removed, rather than just when a filter was added. Updated the message to state “Filter Updated” when users remove filters.
+* **Spending Explorer Link** – Removed the broken link from the “Non-Award Spending” table view of the Spending Explorer award breakdown.
+
+
+### API and Technical Notes
+* **Agency Profile Page V2** Created endpoints to support the Sub-Agencies section of the new Agency Profile Page
+	* Created [`/api/v2/agency/{toptier_code}/awards/`](https://github.com/fedspendingtransparency/usaspending-api/blob/qat/usaspending_api/api_contracts/contracts/v2/agency/toptier_code/awards.md) endpoint to return the total Award Obligations and Number of Transactions for the given agency in the given fiscal year.
+	* Created [`/api/v2/agency/{toptier_code}/sub_agencies`](https://github.com/fedspendingtransparency/usaspending-api/blob/qat/usaspending_api/api_contracts/contracts/v2/agency/toptier_code/sub_agency.md) endpoint for Agency v2 Sub-Agency table
+	* Created [`/api/v2/agency/{toptier_code}/awards/new/count/`]() endpoint to return the number of new awards for the given agency for a provided fiscal year.
+	* Created [`/api/v2/agency/{toptier_code}/sub_agency/count/`](https://github.com/fedspendingtransparency/usaspending-api/blob/qat/usaspending_api/api_contracts/contracts/v2/agency/toptier_code/sub_agency/count.md) endpoint to return the number of Sub-Agencies / Offices for the given agency in the given fiscal year.
+
+
 ## August 2nd, 2021
 
 ### Website
