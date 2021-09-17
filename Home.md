@@ -1,5 +1,21 @@
 # Release Log
 
+## September 14th, 2021
+
+### Website Updates
+* **Mobile optimization**:  Fixed mobile layout issues on Award Summary pages by stacking Award Description sub-sections responsively for an improved mobile view.
+* **General**: Added the term “UEI” to the glossary. 
+
+### Fixes and Improvements
+* **COVID-19 profile page** : Fixed a bug where users were unable to return to the COVID-19 profile page when using their browser’s back button from various pages.
+* **“About Page” scrolling bug**: Clicking on a section of the “About Page” sidebar navigation now brings you to the top of your selected section rather than scrolling past the desired content.
+* **Award Summary Download**: Fixed a recently discovered issue that ensures data included in the Award Summary download file matches the data displayed in the Federal Account Funding table of an Award Summary page.
+
+### API and Technical Notes
+* **Human-readable URL’s** : Added an agency slug to [`/api/v2/references/toptier_agencies/`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/references/toptier_agencies.md) to allow more readable URLs to be generated for new upcoming agency profile pages.
+* **COVID-19 Page Updates** Transitioned the [`/api/v2/disaster/award/amount/`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/disaster/award/amount.md) endpoint to use Elasticsearch to improve query performance. 
+* **DEFC filter functionality** Updated [`/api/v2/disaster/spending_by_geography/`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/disaster/spending_by_geography.md) to allow filtering by recipient location on individual DEFC’s.
+
 ## August 25th, 2021
 
 ### Bug Fixes
