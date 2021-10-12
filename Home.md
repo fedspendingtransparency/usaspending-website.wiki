@@ -1,5 +1,61 @@
 # Release Log
 
+## October 5th, 2021
+
+### Website Updates
+* **Updated Congressional Justification links** for the following [agency profile pages:](https://www.usaspending.gov/agency)
+	* [National Capital Planning Commission](https://www.usaspending.gov/agency/1126)
+	* [U.S. Government Accountability Office](https://www.usaspending.gov/agency/11)
+	* [Executive Office of the President](https://www.usaspending.gov/agency/48)
+	* [Northern Border Regional Commission](https://www.usaspending.gov/agency/1431)
+	* [Advisory Council on Historic Preservation](https://www.usaspending.gov/agency/1144)
+
+### Fixes and Improvements
+* **Agency Profile tree view:** Fixed a bug where clicking on the tree view displayed under the Object Class section of a given agency profile page returned a large grey box rather than the appropriate drill-down tree view.
+* **Agency Profile Landing Page filter:** Fixed an issue impacting filter results functionality where results were being filtered on type but not after selecting Enter or the search button. The filter is now consistent with other profile landing pages.
+
+### API and Technical Notes
+* **Unique Entity Identifier (UEI)**
+	* Added UEI field `recipient_uei` to downloads that already contained DUNS fields
+	* Added UEI field to [`api/v2/recipient/duns/`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/recipient/duns.md), [`/api/v2/recipient/duns/{recipient_hash}/`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/recipient/duns/recipient_id.md), and [`/api/v2/recipient/duns/{recipient_hash}/children/`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/recipient/children/duns.md) endpoints. The UEI will currently always return `null`
+* **COVID-19 Profile Page Updates** 
+	* Added Special Case funds to Disaster Overview endpoint [`/api/v2/disaster/overview/`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/disaster/overview.md)
+	* Added ability to filter Disaster Download to a single DEFC
+* **Award Outlays on Award Pages** Added award outlay information for overall award, rather than just DEFC specific outlay information:
+	* Added Outlays to Award Summary Page endpoint [`/api/v2/awards/{award_id}/`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/awards/award_id.md)
+	* Added Outlays to IDV Award Summary Page endpoint [`/api/v2/idv/amounts/{award_id}/`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/idvs/amounts/award_id.md)
+* **Pipeline Improvements** Fixed recurrent error in `combine_transaction_search_chunks` stage of the pipeline by adding error handling. Attempts to prevent AccessShareLock in Combine Transactions stage of pipeline.
+* **Download Improvments** Added USSGL fields to File B download. Fields added:
+	* obligations_undelivered_orders_unpaid_total
+	* obligations_undelivered_orders_unpaid_total_FYB
+	* USSGL480100_undelivered_orders_obligations_unpaid
+	* USSGL480100_undelivered_orders_obligations_unpaid_FYB
+	* USSGL488100_upward_adj_prior_year_undeliv_orders_oblig_unpaid
+	* obligations_delivered_orders_unpaid_total
+	* obligations_delivered_orders_unpaid_total_FYB
+	* USSGL490100_delivered_orders_obligations_unpaid
+	* USSGL490100_delivered_orders_obligations_unpaid_FYB
+	* USSGL498100_upward_adj_of_prior_year_deliv_orders_oblig_unpaid
+	* gross_outlay_amount_fyb
+	* gross_outlays_undelivered_orders_prepaid_total
+	* gross_outlays_undelivered_orders_prepaid_total_FYB
+	* USSGL480200_undelivered_orders_obligations_prepaid_advanced
+	* USSGL480200_undelivered_orders_obligations_prepaid_advanced_FYB
+	* USSGL488200_upward_adj_prior_year_undeliv_orders_oblig_prepaid
+	* gross_outlays_delivered_orders_paid_total
+	* gross_outlays_delivered_orders_paid_total_FYB
+	* USSGL490200_delivered_orders_obligations_paid
+	* USSGL490800_authority_outlayed_not_yet_disbursed
+	* USSGL490800_authority_outlayed_not_yet_disbursed_FYB
+	* USSGL498200_upward_adj_of_prior_year_deliv_orders_oblig_paid
+	* USSGL487100_downward_adj_prior_year_unpaid_undeliv_orders_oblig
+	* USSGL497100_downward_adj_prior_year_unpaid_deliv_orders_oblig
+	* USSGL487200_downward_adj_prior_year_prepaid_undeliv_order_oblig
+	* USSGL497200_downward_adj_of_prior_year_paid_deliv_orders_oblig
+	* USSGL483100_undelivered_orders_obligations_transferred_unpaid
+	* USSGL493100_delivered_orders_obligations_transferred_unpaid
+	* USSGL483200_undeliv_orders_oblig_transferred_prepaid_advanced
+
 ## September 14th, 2021
 
 ### Website Updates
