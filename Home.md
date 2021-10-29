@@ -1,5 +1,23 @@
 # Release Log
 
+## October 27, 2021
+
+### Website Updates
+* **DAIMS v2.1** includes updated definitions and expanded domain values in the [RSS and IDD](https://fiscal.treasury.gov/data-transparency/resources.html). Therefore, the following were updated on USAspending.gov:
+	* **Data Dictionary:** Added a new “Domain Values” column to the [Data Dictionary page](https://www.usaspending.gov/data-dictionary) and updated the crosswalk download file.
+	* Glossary: Updated the following terms:
+		* [Award Description](https://www.usaspending.gov/?glossary=award-description)
+		* [Catalog of Federal Domestic Assistance (CFDA) Number and Title](https://www.usaspending.gov/?glossary=cfda-program) (now called *“Assistance Listings”*)
+		* [Non-Federal Funding Amount](https://www.usaspending.gov/?glossary=non-federal-funding-amount)
+		* [Period of Performance Current End Date](https://www.usaspending.gov/?glossary=period-of-performance-current-end-date)
+		* [Period of Performance Start Date](https://www.usaspending.gov/?glossary=period-of-performance-start-date)
+* **Improved search results tabs:** Updated table headers on Advanced Search and Federal Account pages so that tab labels are displayed properly on narrow screens or when resizing windows.
+
+### Fixes and Improvements
+* **Custom Award Data download filters:** Fixed an issue in the Custom Award download that caused the Place of Performance filter to be ignored, resulting in large incorrectly filtered downloads. 
+* **Glossary links in Advanced Search:** Fixed a bug that prevented the Advanced Search page from handling glossary links after a search has been performed.
+
+
 ## October 5th, 2021
 
 ### Website Updates
