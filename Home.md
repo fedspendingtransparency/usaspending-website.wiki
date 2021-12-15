@@ -1,4 +1,21 @@
 # Release Log
+## December 7th, 2021
+#### These notes will cover our November 16 and December 7 releases
+
+### Website Updates
+* Added a new webpage “[Analyzing Equity in Federal COVID-19 Spending: The Opportunity Project](https://www.usaspending.gov/disaster/covid-19/the-opportunity-project)” under “Other Resources” on our COVID-19 profile page. The page highlights our collaboration with tech teams, product advisors, user advocates, local government officials and federal data stewards across the country on the mission of analyzing equity in COVID-19 federal funding as part of The Opportunity Project, a public & private sector innovation program led by Census Open Innovation Labs at the U.S. Census Bureau.
+
+### Known Issue(s) 
+* **Download performance:** 
+	* The download result limit has been temporarily changed to 250K while enhancements to our download processes are being implemented.
+
+### Bug Fixes 
+* **COVID-19 Profile:**
+	* Identified an issue on the [COVID-19 profile page](https://www.usaspending.gov/disaster/covid-19?publicLaw=all) that resulted in negative numbers being displayed on the “Unknown Agency (Unlinked Data)” row under the Award Spending by Sub-agency section. The bug has been fixed and the Unknown Agencies row now displays the correct positive numbers for the Award Obligations, Award Outlays, and Number of Awards.
+	* Fixed the text alignment for the Total Spending by Budget Category section under the Federal Accounts tab 
+
+### API and Technical Notes
+* On November 16, Disaster Emergency Funding Code (DEFC) columns were changed to TextField to support more than 2-character DEFCs.
 
 ## October 27, 2021
 
