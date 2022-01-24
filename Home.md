@@ -1,4 +1,36 @@
 # Release Log
+## Janurary 18, 2022
+### Website Updates
+* **Updated Agency Profile pages:** We’ve updated and expanded agency profiles to provide a more detailed view into federal agency spending.
+agency
+	* Each agency profile page can now be filtered to view spending by a specific fiscal year (FY).
+	* Added three new visualizations in the FY Summary section that show high-level totals for a given agency’s spending.
+	* Created a Status of Funds section that shows how an agency’s budgetary resources are distributed among its sub-components (e.g., budgetary resources distributed from the Department of the Treasury to the Bureau of the Fiscal Service) and how much of that money has been spent. Selecting a sub-component updates the chart to display its spending by Federal Account.
+	* Created an Award Spending section with tabs for each award type and a nested display to break down spending by Sub-Agency and Office.
+* **Ending support for Internet Explorer:** Added a warning banner to Internet Explorer (IE) browsers only, alerting users that support for IE will end on Friday, 2/18/2022. IE users should upgrade to one of the following browsers to continue to access USAspending: [Microsoft Edge](https://support.microsoft.com/en-us/microsoft-edge/make-the-switch-from-internet-explorer-to-microsoft-edge-a6f7173e-e84a-36a3-9728-3df20ade9b3c), [Google Chrome](https://support.google.com/chrome/answer/95417?hl=en&co=GENIE.Platform%3DDesktop), [Mozilla Firefox](https://www.mozilla.org/en-US/firefox/new/), [Apple Safari]()
+* **Glossary updates:**
+	* Updated terms: [Budgetary Resources](https://www.usaspending.gov/?glossary=budgetary-resources) | [Assistance Listings (CFDA Program)](https://www.usaspending.gov/?glossary=assistance-listings-cfda-program) | [Loan Subsidy Cost](https://www.usaspending.gov/?glossary=loan-subsidy-cost)
+	* New term: [Submission Period](https://www.usaspending.gov/?glossary=submission-period)
+
+### Bug Fixes 
+* **Advanced Search ‘Recipient’ filter:** Fixed a bug that would cause the Advanced Search page to return an error when searching by Recipient/DUNS for any award containing an alpha character in the ``ultimate_parent_unique_id` field, which was designated to be a numeric DUNS field.
+* **Agency Budgetary Resources Limit** Limited the Agency Budgetary Resources endpoint  [`/api/v2/agency/<toptier_code>/budgetary_resources/`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/agency/toptier_code/budgetary_resources.md) to pull information from quarterly periods prior to Fiscal Year 2022.
+* **Sub Agency Size Limit** Fixed bug that was causing the Agency Sub Agency endpoint to only return 10 results [`/api/v2/agency/<toptier_code>/sub_agency/`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/agency/toptier_code/sub_agency.md)
+### API and Technical Notes
+* **Database Improvements** Updated multiple database columns from text fields to boolean (true/false) fields
+* **UEI** Updated multiple endpoints and database tables to use the UEI field
+	* Added UEI field to be avaliable to be searched on Keyword Search page [`/api/v2/spending_by_transaction/`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/search/spending_by_transaction.md)
+	* Added UEI field to be avaliable to be search in the Keyword filter on the Advanced Search page [`/api/v3/search/spending_by_award`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/search/spending_by_award.md)
+	* Added UEI field to recipient_hash field caluculation
+* **Agency V2 Page Support** Multiple adjustments and adding fields to multiple endpoints to support the new Agency V2 profile pages
+	* Added `agency_slug` field to Award Summary endpoint [`/api/v2/awards/{award_id}/`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/awards/award_id.md)
+	* Added `agency_slug` field to Award Accounts endpoint [`/api/v2/awards/accounts/`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/awards/accounts.md)
+	* Added `agency_slug` field to Award Funding endpoint [`/api/v2/awards/accounts/`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/awards/funding.md)
+	* Added `agency_slug` field to IDV Accounts endpoint [`/api/v2/idvs/accounts/`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/idvs/accounts.md)
+	* Added `agency_slug` field to IDV Funding endpoint [`/api/v2/idvs/accounts/`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/idvs/funding.md)
+	* Added `latest_action_date` field to the Agency Award endpoint [`/api/v2/agency/{toptier_code}/awards`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/agency/toptier_code/awards.md)
+
+
 ## December 7th, 2021
 #### These notes will cover our November 16 and December 7 releases
 
