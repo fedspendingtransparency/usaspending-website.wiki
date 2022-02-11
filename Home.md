@@ -1,8 +1,49 @@
 # Release Log
-## Janurary 18, 2022
+## February 8th, 2022
+### Website Updates
+* **New downloadable data elements: Infrastructure Investment and Jobs Act (IIJA) data:** Added “Infrastructure Spending” filters to the [Custom Account Data download](https://www.usaspending.gov/download_center/custom_account_data) allowing users to filter on DEFC “Z” and “1” to track the infrastructure spending provided in the IIJA.
+	* DEFC “Z”: For funding designated for emergency purposes under Section 251 of the Balanced Budget and Emergency Deficit Control Act of 1985 (BBEDCA) contained in Division J – Appropriations.
+	* DEFC “1”: For non-emergency funding provided in other sections of the IIJA
+* **Unique Entity Identifier (UEI):** Added banner alerting users that UEIs – the alphanumeric codes created in the System for Award Management (SAM) that will replace DUNS as the official identifier for doing business with the government - are being added to the site.
+	* *What changes will you see on USAspending?*
+		* UEIs have been added to recipient endpoints
+		* Download files that currently list DUNS numbers now also include UEIs
+		* You will start seeing UEIs alongside DUNS numbers on the following pages:
+			* Recipient Profiles
+			* Award Profiles
+			* Advanced Search
+			* Keyword Search
+		* You will be able to find federal awards using UEI or DUNS numbers via Keyword Search or by using the 'Keyword' or 'Recipient' filters on Advanced Search
+		* URLs to recipient profile pages will become associated with UEIs rather than DUNS — please update any saved links to these pages to avoid service disruption
+* **Internet Explorer (IE) no longer supported:** Ended support to improve overall site performance. IE users should upgrade to one of the following browsers to continue to access USAspending: [Microsoft Edge](https://support.microsoft.com/en-us/microsoft-edge/make-the-switch-from-internet-explorer-to-microsoft-edge-a6f7173e-e84a-36a3-9728-3df20ade9b3c), [Google Chrome](https://support.google.com/chrome/answer/95417?hl=en&co=GENIE.Platform%3DDesktop), [Mozilla Firefox](https://www.mozilla.org/en-US/firefox/new/), [Apple Safari](https://github.com/fedspendingtransparency/usaspending-website/wiki/)
+* **Award Profile pages:**
+	* Added [outlay amounts](https://www.usaspending.gov/?glossary=outlay) to the Award Amounts table for awards where outlay data has been reported. Additional improvements adding outlays to the Award Amounts chart coming later this year.
+	* Added links to Agency Profile pages via Contract and Indefinite Delivery Vehicle (IDV) Award Profiles:
+		* On IDV Award Profiles – added agency profile links to the “IDV Activity” chart tooltips and the “Orders Made Under this IDV” table for ‘Awarding Agency’.
+		* On Contract Award Profiles – added agency profile links for ‘Parent IDV Agency Name’ in the Parent Award Details accordion under the *Additional Information* section.
+* **Agency Profile pages:**
+	* Added a “Data through” date for each section to clarify which period the obligations displayed come from.
+		* *Overview* and *Status of Funds* sections show data through the end of the latest closed submission period. 
+		* *Award Spending* section shows data through the latest award transaction date for agencies. 
+	* Added ability for negative obligations to be displayed on the *Status of Funds* chart.
+
+### Bug Fixes 
+* **Downloads:** Fixed a bug that caused download results to sometimes produce result files that did not contain the expected result set. Downloads are now returning full results.
+
+### API and Technical Notes
+* **Agency Profile Page** DEV-8368
+	* Changed endpoints to pull Budgetary Resources data from File A and Obligations from File B instead of GTAS to make data sources more consistent across the site:
+		* [/api/v2/agency/{toptier_code}/budgetary_resources/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/agency/toptier_code/budgetary_resources.md)
+		* [/api/v2/agency/{toptier_code}/sub_components/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/agency/toptier_code/sub_components.md)
+		* [/api/v2/agency/{toptier_code}/{bureau_slug}](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/agency/toptier_code/sub_components/bureau_slug.md)
+	* Added ‘agency_slug’ field to multiple endpoints to support linking to the updated Agency Profile pages: 
+		* [/api/v2/awards/{award_id}/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/awards/award_id.md)
+		* [/api/v2/idvs/awards/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/idvs/awards.md)
+		* [/api/v2/idvs/activity/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/usaspending_api/api_contracts/contracts/v2/idvs/activity.md)
+
+## January 18, 2022
 ### Website Updates
 * **Updated Agency Profile pages:** We’ve updated and expanded agency profiles to provide a more detailed view into federal agency spending.
-agency
 	* Each agency profile page can now be filtered to view spending by a specific fiscal year (FY).
 	* Added three new visualizations in the FY Summary section that show high-level totals for a given agency’s spending.
 	* Created a Status of Funds section that shows how an agency’s budgetary resources are distributed among its sub-components (e.g., budgetary resources distributed from the Department of the Treasury to the Bureau of the Fiscal Service) and how much of that money has been spent. Selecting a sub-component updates the chart to display its spending by Federal Account.
