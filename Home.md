@@ -31,7 +31,7 @@
 * **Downloads:** Fixed a bug that caused download results to sometimes produce result files that did not contain the expected result set. Downloads are now returning full results.
 
 ### API and Technical Notes
-* **Agency Profile Page** DEV-8368
+* **Agency Profile Page** 
 	* Changed endpoints to pull Budgetary Resources data from File A and Obligations from File B instead of GTAS to make data sources more consistent across the site:
 		* [/api/v2/agency/{toptier_code}/budgetary_resources/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/agency/toptier_code/budgetary_resources.md)
 		* [/api/v2/agency/{toptier_code}/sub_components/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/agency/toptier_code/sub_components.md)
