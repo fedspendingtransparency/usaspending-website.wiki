@@ -1,4 +1,43 @@
 # Release Log
+## March 4th, 2022
+
+### Website Updates
+* **Infrastructure spending added to Advanced Search:** You can now use the [Disaster Emergency Fund Code (DEFC) filter](https://www.usaspending.gov/search/?hash=c0afd0641e144d8538d791255d7cdcb8) to search for infrastructure spending (DEFC “Z” and DEFC “1”).
+ 
+* **SAM-issued Unique Entity Identifier (UEI) added to site:** As the deadline for the federal government’s official transition from DUNS numbers to the new SAM-issued UEI (scheduled for April 4, 2022) nears, we’ve started adding recipient UEIs to the following pages:
+	* Advanced Search – Search by recipient UEI using the ‘Keyword’ and ‘Recipient’ filters
+		* This currently applies only to prime awards. Sub-award UEIs are scheduled to be added to Advanced Search with our upcoming release.
+	* Keyword Search – Search by UEI to find award spending by transaction
+	* Recipient Profiles
+	* Award Profiles
+* **Increased download result count limit:**  Download limits have been increased from 250K back to the original setting of 500K results.
+* **Ascending sort added to Award Search tables:** Users can now sort by ascending and descending order on Advanced Search and Keyword Search tables. Tables continue to default to descending order.
+* **Outlays added to contract and IDV award profiles:** Outlay amounts for non-COVID-19 related contracts and IDVs have been added to the Award Amounts chart on Award Profile pages (when applicable/reported). The chart has also been updated to accommodate four or more layers (e.g., potential award amount, current award amount, obligated amount, and outlays).
+ 
+
+### Bug Fixes
+* **Duplicate Awards** Fixed but that was preventing awards from being properly deleted, resulting in duplicate awards surfacing in Advanced Search.
+* **COVID-19 Data Sources and Methodology (DS&M) page:** Fixed an issue that caused infrastructure DEFC “Z” and “1” to be incorrectly listed as relevant codes for COVID-19 response funding on the COVID-19 DS&M. This issue impacted only the DS&M page – at no time have the values on the COVID-19 Profile page included infrastructure spending.
+Standardized percentages on Agency Profiles: Updated the percentage figures in the “% of Total” column of the *Award Obligations by Type* chart to round to one decimal place which is consistent with the percentages shown on the chart labels.
+* **Improved tablet and mobile views:**
+	* Fixed formatting issue that caused the Total Obligations Over Time chart to overlap into the Award Obligations by Type chart. Chart is now correctly centered for mobile and tablet devices.
+	* Fixed bug that allowed only a partial view of the UEI banner modal currently displayed across the site. Users are now able to view the full modal
+
+### API and Technical Notes
+* **Expanded DEF Codes** Updated types of DEF codes avaliable for search on the [`/api/v2/spending_by_award/`]() endpoint to include all DEFC, instead of limiting to COVID-19 related codes.
+* **Recipient Endpoints** Several new recipient endpoints were created to replace existing endpoints and allow for searching on the UEI field
+	* Created new [`/api/v2/recipient/`](https://github.com/fedspendingtransparency/usaspending-api/blob/qat/usaspending_api/api_contracts/contracts/v2/recipient.md) endpoint that mimics the [`/api/v2/recipient/duns/`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/recipient/duns.md) endpoint but also allows for searching on UEI.
+	* Added deprecation warnings to [`/api/v2/recipient/duns/`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/recipient/duns.md) as it will be phased out and replaced with [`/api/v2/recipient/`](https://github.com/fedspendingtransparency/usaspending-api/blob/qat/usaspending_api/api_contracts/contracts/v2/recipient.md)
+	* Created new [`/api/v2/search/spending_by_category/recipient`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/search/spending_by_category/recipient.md) endpoint that mimics the [`/api/v2/search/spending_by_category/recipient_duns`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/search/spending_by_category/recipient_duns.md) endpoints but allows for searching on UEI
+	* Added deprecation warnings to [`/api/v2/search/spending_by_category/recipient_duns`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/search/spending_by_category/recipient_duns.md) as it will be phased out and replaced with (https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/search/spending_by_category/recipient.md)
+**Recipient Hashes** Updated the generation of the `recipient_hash` field to prioritized the `UEI` field over the `DUNS` field. Please note that this will change the links to the Recipient Profile pages on the website.
+
+### Help Shape the Future of USAspending.gov
+* When preparing to release new features, our team conducts user testing sessions to ensure we’re creating the features you need! If you are interested in participating in one of our regular testing sessions, send a message to USAspending.Help@fiscal.treasury.gov. Please include the below in your email:
+	* My familiarity with federal spending processes and data is [low, medium, or high].
+	* I use USAspending [almost never, sometimes, often].
+	* My professional background is […].
+
 ## February 8th, 2022
 ### Website Updates
 * **New downloadable data elements: Infrastructure Investment and Jobs Act (IIJA) data:** Added “Infrastructure Spending” filters to the [Custom Account Data download](https://www.usaspending.gov/download_center/custom_account_data) allowing users to filter on DEFC “Z” and “1” to track the infrastructure spending provided in the IIJA.
