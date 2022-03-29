@@ -1,4 +1,30 @@
 # Release Log
+## March 22nd, 2022
+
+### Website Updates
+* **Recipient Profile changes:** Added a banner to [Recipient Profile pages](https://www.usaspending.gov/recipient) notifying users that they have been updated to use UEI instead of DUNS. **Please note that this will change the links to the Recipient Profile pages on the website and you may need to update previously saved links.**
+* **Update to Agency Profiles Award Spending display:** Added introductory text to the [*Award Spending* section on agency profiles](https://www.usaspending.gov/agency) to help users better understand the agency award spending data displayed on the table.
+* **Outlays added for Financial Assistance awards:** Added Outlayed amount (when it is applicable / has been reported) for Financial Assistance awards on the [*Award Amounts* chart displayed on Award Profile pages.](https://www.usaspending.gov/search)
+
+### Bug Fixes 
+* **Duplicate Awards:** Fixed a bug that resulted in multiple awards being surfaced for the same Award ID on Advanced Search. This issue impacted awards only – not transactions. Users will no longer see multiple awards for a given Award ID and Advanced Search downloads will contain the same number of rows as the award count shown on Advanced Search. 
+* **Agency Profile chart update:** The blue “Obligations” bar on the Status of Funds chart is no longer visible when Obligations total $0.
+* **Keyword Search tooltips:** Fixed an issue causing the tooltip on the Loans tab to be hidden behind the table. The tooltip and its content are now visible.
+
+### API and Technical Notes 
+* **Unique Entity Identifier (UEI) updates:**
+	* Created a new endpoint [`/recipient/{recipient_id}/`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/recipient/recipient_id.md) built off of [`/recipient/duns/{recipient_id}/`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/recipient/duns/recipient_id.md) and marked the DUNS endpoint as deprecated
+	* Updated API contract for [`/recipient/children/{duns_or_uei}/`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/recipient/children/duns_or_uei.md) and added ability to search on UEI
+	* Updated Recipient Lookup ETL to utilize UEI in place of DUNS for grouping recipients
+	* Added UEI fields to subaward tables and materialized views
+	* Updated Recipient Profile ETL to include UEI logic
+	* Updated logic used to determine Recipient Level across the site to use UEI instead of DUNS
+
+* **Sub-award UEI added to Advanced Search:**  Updated multiple filters used for the [spending_by_award](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/search/spending_by_award.md), [spending_by_award_count](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/search/spending_by_award_count.md) and [spending_by_category endpoints](https://github.com/fedspendingtransparency/usaspending-api/tree/master/usaspending_api/api_contracts/contracts/v2/search/spending_by_category):
+	* Updated Recipient filter on Advanced Search to allow UEI for subawards
+	* Updated Keyword filter on Advanced Search to allow UEI for subawards
+	* Added UEI fields `prime_awardee_uei` and `subawardee_uei` to subaward downloads
+
 ## March 4th, 2022
 
 ### Website Updates
