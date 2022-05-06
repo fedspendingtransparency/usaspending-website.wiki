@@ -3,7 +3,7 @@
 
 ### Website Updates
 * **Data Lab sunsetting:** Have you heard the news? On September 30, USAspending is realigning with our sister site, Data Lab, to provide an even better user experience! Moving forward, new content will be added on USAspending.
-* **Agency Profile enhancements: Hovering over any row on the Status of Funds bar chart will now show the actual Obligation and Budgetary Resource amounts for a given agency sub-component or Federal Account. 
+* **Agency Profile enhancements:** Hovering over any row on the Status of Funds bar chart will now show the actual Obligation and Budgetary Resource amounts for a given agency sub-component or Federal Account. 
 * **Custom Account Data download enhancements:** We’ve updated the file type names for Files A-C to clarify and improve consistency in how we show our data sources. The file types available for download are now clearly labeled with their business names and corresponding agency submission file names.
 * **Send us your training requests:** You are now able to request training on how to use USAspending.gov by simply clicking the Sign Up link at the bottom of each page. Make sure to provide the requested background information in the body of your email or we will be unable to process your request.
 * **Coming soon:** You may have noticed we’ve changed up our homepage. Stay tuned for updates on some exciting new changes and content we’re working on to help answer even more of your federal spending questions.
