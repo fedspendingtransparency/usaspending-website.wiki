@@ -1,4 +1,21 @@
 # Release Log
+## May 4th, 2022
+
+### Website Updates
+* **Data Lab sunsetting:** Have you heard the news? On September 30, USAspending is realigning with our sister site, Data Lab, to provide an even better user experience! Moving forward, new content will be added on USAspending.
+** Agency Profile enhancements: Hovering over any row on the Status of Funds bar chart will now show the actual Obligation and Budgetary Resource amounts for a given agency sub-component or Federal Account. 
+* **Custom Account Data download enhancements:** We’ve updated the file type names for Files A-C to clarify and improve consistency in how we show our data sources. The file types available for download are now clearly labeled with their business names and corresponding agency submission file names.
+* **Send us your training requests:** You are now able to request training on how to use USAspending.gov by simply clicking the Sign Up link at the bottom of each page. Make sure to provide the requested background information in the body of your email or we will be unable to process your request.
+* **Coming soon:** You may have noticed we’ve changed up our homepage. Stay tuned for updates on some exciting new changes and content we’re working on to help answer even more of your federal spending questions.
+
+
+### API and Technical Notes
+* **UEI Updates** Updated USASpending SQL scripts to account for the renaming of the Broker `duns` table to `sam_recipient`
+* **Agency Profile** Added deprecation warnings to the [`/api/v2/agency/{toptier_code}/recipients/`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/agency/toptier_code/recipients.md) endpoint, which will be removed in the future.
+* **Documentation Updates** Updated documents for the developer bootstrap processes:
+	* [`README.md`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/README.md)
+	* [`CONTRIBUTING.md`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/CONTRIBUTING.md)
+
 ## March 22nd, 2022
 
 ### Website Updates
