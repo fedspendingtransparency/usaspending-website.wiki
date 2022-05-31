@@ -1,4 +1,32 @@
 # Release Log
+## May 24th, 2022
+
+### Website Updates
+* **Glossary changes -** Lots of new and updated terms, including:
+	* **New** terms: [Base Transaction Action Date](https://www.usaspending.gov/?glossary=base-transaction-action-date) | [Latest Transaction Action Date](https://www.usaspending.gov/?glossary=latest-transaction-action-date) | [Deobligation](https://www.usaspending.gov/?glossary=deobligation) | [Indirect Cost Federal Share Amount](https://www.usaspending.gov/?glossary=indirect-cost-federal-share-amount) | [Funding Opportunity Number](https://www.usaspending.gov/?glossary=funding-opportunity-number) | [Funding Opportunity Goals Text](https://www.usaspending.gov/?glossary=funding-opportunity-goals-text)
+        * **Updated** terms: [Assistance Listings (CFDA Program)](https://www.usaspending.gov/?glossary=assistance-listings-cfda-program) | [Budgetary Resources](https://www.usaspending.gov/?glossary=budgetary-resources) | [Ultimate Parent Legal Entity Name](https://www.usaspending.gov/?glossary=ultimate-parent-legal-entity-name) | [Obligation](https://www.usaspending.gov/?glossary=obligation) | [Period of Performance Start Date](https://www.usaspending.gov/?glossary=period-of-performance-start-date) | [Period of Performance Current End Date](https://www.usaspending.gov/?glossary=period-of-performance-current-end-date) | [Period of Performance Potential End Date](https://www.usaspending.gov/?glossary=period-of-performance-potential-end-date) | [Action Date](https://www.usaspending.gov/?glossary=action-date) | [Sub-Award](https://www.usaspending.gov/?glossary=sub-award)
+* **Analyst Guide -** Added a downloadable PDF version of our [Analyst Guide](https://www.usaspending.gov/analyst-guide).
+
+
+### Bug Fixes and Improvements
+* **Advanced Search -** Identified issues impacting the NAICS and PSC filters on [Advanced Search](https://www.usaspending.gov/search): 
+       * Fixed a NAICS bug that prevented users from being able to search on two characters; added a call to clear selected NAICS filters when users reset search.
+       * Changed the PSC filter to start searching on one character.
+
+
+### API and Technical Notes
+* **Data Dictionary -** Added a new `Domain Values Code Description` column and updated several domain values in the [Data Dictionary](https://www.usaspending.gov/data-dictionary). We’ve also updated the Data Dictionary download file.
+* **Award endpoints -** Updated the following endpoints to add non-COVID DEFCs:
+       * The `account_obligations_by_defc` and `acount_outlays_by_defc` lists in the [`/v2/awards/{award_id}`](https://api.usaspending.gov/api/v2/awards/CONT_IDV_TMHQ10C0040_2044/) endpoint now include all DEFCs associated with an award and not just those associated with COVID-19 spending.
+       * The `child_*_by_defc` and `grandchild_*_by_defc` lists in the [`/v2/idvs/amounts/{award_id}`](https://api.usaspending.gov/api/v2/idvs/amounts/CONT_IDV_NNK14MA74C_8000/) endpoint now also include all DEFCs.
+
+
+### Help Shape the Future of USAspending.gov
+* If you are interested in participating in one of our regular user testing sessions, send a message to [USAspending.Help@fiscal.treasury.gov](mailto:USAspending.Help@fiscal.treasury.gov). Please include the below in your email:
+       * My familiarity with federal spending processes and data is [low, medium, or high].
+       *I use USAspending [almost never, sometimes, often].
+       * My professional background is […].
+
 ## May 4th, 2022
 
 ### Website Updates
