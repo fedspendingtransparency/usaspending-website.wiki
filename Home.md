@@ -1,4 +1,40 @@
 # Release Log
+## September 2022
+
+### New Content
+* **See what's new on Fiscal Data:** Our sister site [Fiscal Data](https://fiscaldata.treasury.gov/) recently launched the [Spending](https://fiscaldata.treasury.gov/federal-spending/) explainer, the third of four new concepts from Your Guide to America’s Finances that explores federal spending by category or agency, the different types of spending, and spending trends over time with more newsworthy topics and insights to come. This joins the recently launched [Debt](https://fiscaldata.treasury.gov/national-debt/) and [Deficit](https://fiscaldata.treasury.gov/national-deficit/) explainers and represents another step in Fiscal Data’s journey to answer important questions about federal government finances in new ways.
+
+* **Stay tuned for new USAspending.gov video tutorials:** In the coming weeks we’ll be adding new tutorials on how to find federal contracts for market research. Watch the latest videos on our [YouTube channel](https://www.youtube.com/channel/UCyDn83O-0XC98H3TCV-VCGQ).
+
+### Website Updates
+* Added an additional SF-133 GTAS data element (SF-133 Line 1020 “Adjustment to unobligated balance brought forward”) to the formula used to calculate the COVID-19 profile’s Total Budgetary Resources and Total Obligations across multiple years to include adjustments to the carry-over amounts. Note that in rare cases where an agency makes a current year adjustment to a prior year ending balance, that adjustment will not be included in this total. See our [Data Sources & Methodology page](https://www.usaspending.gov/disaster/covid-19/data-sources) to learn more.
+
+* We’ve added award outlay amounts (when applicable / reported) for infrastructure-related Loan awards. Find this data on relevant Award Profile pages under the Award Amounts section.
+
+* It’s easier to find award and subaward data from any state profile page on USAspending. Check out [federal spending to your state using our state profile pages](https://www.usaspending.gov/state) and click “View awards to this state” to see all relevant awards on our Award Search page. Use the various award search filters to further refine your results.
+
+* We’ve updated several Award Search column headers to provide users more clarity:
+    * When viewing prime award search results on the Table tab:
+        * “Start Date“ has been changed to **"Start Date (Period of Performance)”**
+        * “End Date” has been changed to **“End Date (Period of Performance)“**
+    * When viewing subaward search results on the Table tab:
+        * “Sub-Award Date“ is now **"Action Date"**
+    * The Date Range Time Period filter option includes the following changes:
+        * “Start Date” is now **"Action Date Start"**
+        * “End Date” is now **"Action Date End"**
+
+### Bug Fixes and Improvements
+* Fixed a bug preventing recipients with ‘null’ DUNS numbers from flowing from the Broker system to USAspending.gov. This fix now groups recipients by Unique Entity Identifier (UEI) rather than by DUNS. 
+
+* Fixed a bug in the Advanced Search filter for CFDA Program (Assistance Listing) so that it produces correct results despite any backend differences in formatting with whitespace.
+
+### Help Shape the Future of USAspending.gov
+* If you are interested in participating in one of our regular user testing sessions, send a message to [USAspending.Help@fiscal.treasury.gov](mailto:USAspending.Help@fiscal.treasury.gov). Please include the below in your email:
+
+    * My familiarity with federal spending processes and data is [low, medium, or high].   
+    * I use USAspending [almost never, sometimes, often].   
+    * My professional background is […].
+
 ## August 16, 2022
 
 ### New Content
