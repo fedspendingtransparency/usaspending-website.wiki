@@ -1,4 +1,47 @@
 # Release Log
+## July 2022
+
+### Website Updates
+* **Updated award and transaction labels -** We’ve clarified when an award description refers to a transaction vs. an award summary with the following changes to the website:
+    * **"Description"** headers now read **"Base Transaction Description"** on the following pages:
+        * Award Search - Spending by Prime Award table
+        * Federal Account profile pages - Spending by Prime Award table
+        * IDV award profile page - Child award orders
+
+    * **"Description"** header now reads **"Transaction Description"** on the following prime award transaction level table:
+        * Award profile page - Transaction History table
+
+    * **"Description"** header now reads **"Sub-Award Description"** for the following sub-award level table:
+        * Award profile page - Sub-award table
+
+* **New "Unlinked Award" identifier -** Award profile pages for unlinked awards now include tooltips identifying them as such with information on why an award may be unlinked and why federal account information is unavailable for that award. 
+
+* **Outlay amounts added to agency profiles -** [Check out our agency profile pages](https://www.usaspending.gov/agency) to see how much federal agencies have outlayed (paid out) from their accounts for a given fiscal year. Click the “View Outlays” toggle on our interactive Status of Funds visualization to see the data and learn more.
+
+* **Award Profile updates -** View infrastructure-related spending on relevant award profiles for Grants, Direct Payments, Contracts, Contract IDVs, and “Other” award types.
+
+* **Award Search update -** Based on your feedback, we’ve added a horizontal scrollbar to the [Award Search results table](https://www.usaspending.gov/search/?hash=bccb47d018157039369151bc877b34bd) making it easier to view all displayed columns.
+
+### Bug Fixes and Improvements
+* Fixed a bug preventing COVID-19 obligation and outlay data from appearing on the Award Amounts chart displayed on Award Profile pages.
+
+### API and Technical Notes
+* **Filter on new awards using Award Search -** Fixed an issue impacting https://api.usaspending.gov/api/v2/search/spending_by_award_count/ and https://api.usaspending.gov/api/v2/search/spending_over_time/ such that the time period filter now returns results based on the filtered date and filters out awards that are only active over the selected time period. The API now also includes an option to filter on only new awards.
+
+* **Separate award and transaction descriptions –** We’ve changed the award_description header in several download files to prime_award_base_transaction_description or transaction_description and updated the [Data Dictionary](https://www.usaspending.gov/data-dictionary). This update clarifies when an award description refers to a transaction or an award summary.
+
+* **New elements added to downloads -** 3 new financial assistance elements have been added to the Assistance_PrimeAwardSummaries and Assistance_PrimeTransactions download files ([see our Data Dictionary](https://www.usaspending.gov/data-dictionary) for detailed information on these elements and more):
+    * indirect_cost_federal_share_amount
+    * funding_opportunity_number
+    * funding_opportunity_goals_text
+
+### Help Shape the Future of USAspending.gov
+* If you are interested in participating in one of our regular user testing sessions, send a message to [USAspending.Help@fiscal.treasury.gov](mailto:USAspending.Help@fiscal.treasury.gov). Please include the below in your email:
+
+    * My familiarity with federal spending processes and data is [low, medium, or high].   
+    * I use USAspending [almost never, sometimes, often].   
+    * My professional background is […].
+
 ## May 24th, 2022
 
 ### Website Updates
