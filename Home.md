@@ -1,4 +1,37 @@
 # Release Log
+## August 16, 2022
+
+### New Content
+* Have you seen our recently launched [YouTube channel](https://www.youtube.com/channel/UCyDn83O-0XC98H3TCV-VCGQ)? Find tutorial videos on how to use USAspending features and learn more about federal spending concepts. Check out the following videos and stay tuned for new content being added soon!
+
+    * **[USAspending.gov Origin Story](https://youtu.be/b7SDGhSZ5wM) (3:44)**
+    * **How to Find Government Spending to Your State**
+        * [Tutorial version](https://youtu.be/ZuvZQ33ZvAE) (11:06)
+        * [Quick Start version](https://youtu.be/b9ABwzIyCNI) (4:56)
+    * **How to Find COVID Spending and Infrastructure Spending** 
+        * [Tutorial version](https://youtu.be/b8l-ZBhQ900) (15:15)
+        * [Quick Start version](https://youtu.be/hct0oHSGVHA) (7:14)
+
+* We are excited to announce that our sister site [Fiscal Data](https://fiscaldata.treasury.gov/) is answering top questions about federal government finances in new ways! In addition to bringing key datasets together on one modern site, Fiscal Data has recently launched the first of four new concepts from Your Guide to America’s Finances that explains the topic of the [national debt](https://fiscaldata.treasury.gov/national-debt/), with more topics and insights to come!
+
+### Website Updates
+* Choose to drill down into agency spending with our interactive Status of Funds chart or get straight to the data in table form with the new chart/table toggle we’ve [added to our agency profiles.](https://www.usaspending.gov/agency)
+
+* We’ve made it easier to find to find the awards and subawards [for any recipient on USAspending](https://www.usaspending.gov/recipient). Just click “View awards to this recipient” from any recipient profile page to see all relevant awards on our Award Search page. Refine your search further with the Time Period and other filters.
+
+* Based on your feedback we’ve made it clearer that links to profile pages from Award Search do not maintain your selected search filters. Links from Award Search will now open in separate tabs on your browsers to signal that you have left the search page. Please continue sending your feedback and help us improve USAspending!
+
+### Bug Fixes
+* Fixed the broken back button on our agency profile pages for mobile devices.
+
+### Help Shape the Future of USAspending.gov
+* If you are interested in participating in one of our regular user testing sessions, send a message to [USAspending.Help@fiscal.treasury.gov](mailto:USAspending.Help@fiscal.treasury.gov). Please include the below in your email:
+
+    * My familiarity with federal spending processes and data is [low, medium, or high].   
+    * I use USAspending [almost never, sometimes, often].   
+    * My professional background is […].
+
+
 ## July 2022
 
 ### Website Updates
