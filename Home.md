@@ -2,7 +2,7 @@
 ## September 2022
 
 ### New Content
-* **See what's new on Fiscal Data:** Our sister site [Fiscal Data](https://fiscaldata.treasury.gov/) recently launched the [Spending](https://fiscaldata.treasury.gov/federal-spending/) explainer, the third of four new concepts from Your Guide to America’s Finances that explores federal spending by category or agency, the different types of spending, and spending trends over time with more newsworthy topics and insights to come. This joins the recently launched [Debt](https://fiscaldata.treasury.gov/national-debt/) and [Deficit](https://fiscaldata.treasury.gov/national-deficit/) explainers and represents another step in Fiscal Data’s journey to answer important questions about federal government finances in new ways.
+* **See what's new on Fiscal Data:** Check out the latest [Your Guide to America’s Finances](https://fiscaldata.treasury.gov/americas-finance-guide/) for a breakdown of the trillions of dollars collected and spent by the federal government this year. Learn more about U.S. [Revenue](https://fiscaldata.treasury.gov/americas-finance-guide/government-revenue/), [Spending](https://fiscaldata.treasury.gov/americas-finance-guide/federal-spending/), [Deficit](https://fiscaldata.treasury.gov/americas-finance-guide/national-deficit/), and [Debt](https://fiscaldata.treasury.gov/americas-finance-guide/national-debt/) with interactive explainers that will help answer all your questions about the federal government's finances.
 
 * **Stay tuned for new USAspending.gov video tutorials:** In the coming weeks we’ll be adding new tutorials on how to find federal contracts for market research. Watch the latest videos on our [YouTube channel](https://www.youtube.com/channel/UCyDn83O-0XC98H3TCV-VCGQ).
 
