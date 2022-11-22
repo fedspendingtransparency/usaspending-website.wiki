@@ -1,4 +1,28 @@
 # Release Log
+## October 19, 2022
+
+### New Content
+* **New videos on our [YouTube channel](https://www.youtube.com/channel/UCyDn83O-0XC98H3TCV-VCGQ)**: We are excited to share our latest videos on How to Find Government Contracts for Small Businesses. These videos will show you how to use filters in Advanced Search to find federal contracts and spending totals for small businesses. You can organize this information by location, industry, set-aside, and start/end dates to generate insights relevant to your goals.
+
+  * **How to Find Government Contracts for Small Businesses**
+      * [Tutorial version](https://www.youtube.com/watch?v=jYs3zq3Tvs0) (9:04)
+      * [Quick Start version](https://www.youtube.com/watch?v=Fzl4OIjP73A) (5:03)
+
+### Bug Fixes and Improvements
+* Upgraded d3, d3-scale, d3-hierarchy, and d3-interpolate to mitigate security vulnerabilities in data visualization charts.
+
+* Fixed a bug in the new_awards_over_time endpoint that caused the count of new awards to be higher than the actual count.
+
+* Fixed a bug in the subaward downloads (in Advanced Search, Award Profile Download, and Custom Award Data Download) so that the prime_award_piid and prime_award_fain fields correctly display their code values.
+
+### Help Shape the Future of USAspending.gov
+* If you are interested in participating in one of our regular user testing sessions, send a message to [USAspending.Help@fiscal.treasury.gov](mailto:USAspending.Help@fiscal.treasury.gov). Please include the below in your email:
+
+    * My familiarity with federal spending processes and data is [low, medium, or high].   
+    * I use USAspending [almost never, sometimes, often].   
+    * My professional background is […].
+
+
 ## September 2022
 
 ### New Content
