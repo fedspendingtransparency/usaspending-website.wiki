@@ -1,4 +1,43 @@
 # Release Log
+## November 9, 2022
+### New Video Tutorials
+* **Check out our latest tutorials on our [YouTube channel](https://www.youtube.com/channel/UCyDn83O-0XC98H3TCV-VCGQ)**: Did you know that the federal government obligated over $1.1T for grants in FY2022? Learn how to use Advanced Search to filter for grants in our latest YouTube videos! These videos will show you which filters to select, how to find assistance listing (CFDA program) information in the search results, and how to display different breakdowns of the data. 
+  * **How to Find Federal Grants**
+      * [Tutorial version](https://youtu.be/8-r7aSvl8tY) (10:05)
+      * [Quick Start version](https://youtu.be/apPBqcy6F1k) (3:21)
+
+### Website Updates
+* **New content:** “[USAspending Data Sources](https://www.usaspending.gov/data-sources)” This new interactive feature lets you follow the money from Congress to the American people to learn all about the data displayed on USAspending.gov.
+
+* **COVID-19 Profile update:** In the [COVID-19 Profile’s](https://www.usaspending.gov/disaster/covid-19?publicLaw=all) “Total Spending by Budget Category” section, we’ve changed the labels of the last row under each tab from “Unknown Agency (Unlinked Data)” to the following:
+  * “Unreported Agencies” when the Agencies tab is selected
+  * “Unreported Federal Accounts” when the Federal Accounts tab is selected
+  * “Unreported Object Classes” when the Object Classes tab is selected
+
+  These label changes more accurately reflect that the spending shown in this row represents the Budgetary Resources for federal entities that report to GTAS but not to USAspending. The changes have also been added to the COVID-19 Profile [Data Sources & Methodology page](https://www.usaspending.gov/disaster/covid-19/data-sources?section=total_spending).
+
+* **New feedback button:** We want to hear from you! Use our new feedback button located on the lower right-hand corner of each page to take a brief survey that will help us continue to improve USAspending.gov.
+
+### Bug Fixes
+* Fixed a typo that was causing the Award Search downloads to break when filtering by congressional district.
+* Fixed a bug that caused an error to occur when attempting to view subaward spending under the Time tab on Award Search.
+
+### API and Technical Notes
+* Updated Federal Account endpoint: Updated [/v2/agency/toptier_code/federal_account](https://api.usaspending.gov/api/v2/agency/012/federal_account/) to add a children list and the following fields:
+  * total_budgetary_resources
+  * total_obligations
+  * total_outlays
+  * bureau_name
+  * bureau_slug
+
+
+### Help Shape the Future of USAspending.gov
+* If you are interested in participating in one of our regular user testing sessions, send a message to [USAspending.Help@fiscal.treasury.gov](mailto:USAspending.Help@fiscal.treasury.gov). Please include the below in your email:
+
+    * My familiarity with federal spending processes and data is [low, medium, or high].   
+    * I use USAspending [almost never, sometimes, often].   
+    * My professional background is […].
+
 ## October 19, 2022
 
 ### New Content
