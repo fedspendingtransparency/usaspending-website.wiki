@@ -2,6 +2,7 @@
 ## November 9, 2022
 ### New Video Tutorials
 * **Check out our latest tutorials on our [YouTube channel](https://www.youtube.com/channel/UCyDn83O-0XC98H3TCV-VCGQ)**: Did you know that the federal government obligated over $1.1T for grants in FY2022? Learn how to use Advanced Search to filter for grants in our latest YouTube videos! These videos will show you which filters to select, how to find assistance listing (CFDA program) information in the search results, and how to display different breakdowns of the data. 
+
   * **How to Find Federal Grants**
       * [Tutorial version](https://youtu.be/8-r7aSvl8tY) (10:05)
       * [Quick Start version](https://youtu.be/apPBqcy6F1k) (3:21)
