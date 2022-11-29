@@ -53,7 +53,7 @@
 
 * Fixed a bug in the new_awards_over_time endpoint that caused the count of new awards to be higher than the actual count.
 
-* Fixed a bug in the subaward downloads (in Advanced Search, Award Profile Download, and Custom Award Data Download) so that the prime_award_piid and prime_award_fain fields correctly display their code values.
+* Fixed a bug in the subaward downloads (in Advanced Search, Award Profile Download, and Custom Award Data Download) so that the `prime_award_piid` and `prime_award_fain` fields correctly display their code values.
 
 ### Help Shape the Future of USAspending.gov
 * If you are interested in participating in one of our regular user testing sessions, send a message to [USAspending.Help@fiscal.treasury.gov](mailto:USAspending.Help@fiscal.treasury.gov). Please include the below in your email:
