@@ -25,11 +25,11 @@
 
 ### API and Technical Notes
 * Updated Federal Account endpoint: Updated [/v2/agency/toptier_code/federal_account](https://api.usaspending.gov/api/v2/agency/012/federal_account/) to add a children list and the following fields:
-  * total_budgetary_resources
-  * total_obligations
-  * total_outlays
-  * bureau_name
-  * bureau_slug
+  * `total_budgetary_resources`
+  * `total_obligations`
+  * `total_outlays`
+  * `bureau_name`
+  * `bureau_slug`
 
 
 ### Help Shape the Future of USAspending.gov
