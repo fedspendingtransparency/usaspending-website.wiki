@@ -1,5 +1,29 @@
 # Release Log
+## January 13, 2023
+### Website Updates
+* Find answers to your questions about our data sources and more with the new About the Data feature. The modal can be found under “Resources” on the navigation bar and is conveniently accessible throughout the site.
+* **Award Search improvements:**
+  * Based on your feedback, we’ve updated the Award Search user interface to increase the visibility of the various tab views. 
+  * Added an explanatory tooltip to the Time Period filter on Advanced Search clarifying its functionality, especially for prime award summary 
+    results. 
+  * Added a tooltip to the Location filter explaining the two location field options available: Place of Performance and Recipient Location.
+  * Removed “Small Disadvantaged Business” from the Special Designations Recipient Type filter on Advanced Search. The “Small Disadvantaged 
+    Business” designation has not been supported since 2008.
+
+* **Download Updates:**
+  * Added the new field status_of_budgetary_resources_total_cpe to the Treasury Account level file (All-TAS-AccountBalances) of the COVID-19 download allowing users to use the download file to replicate the calculated amounts on the COVID-19 profile page itself.
+  * Renamed the adjustments_to_unobligated_balance_brought_forward field in the Custom Account download (File A) to adjustments_to_unobligated_balance_brought_forward_cpe.
+
+### Bug Fixes
+* Fixed Award Search bug causing errors in the Categories tab view of Spending by Assistance Listing (CFDA Program).
+* Fixed bug preventing search results from displaying for certain recipients.
+* Fixed Agency Profile bug producing an error message and no data on the Award Spending chart.
+
+### API and Technical Notes
+* Created documentation detailing the rules used to assign earliest and latest transactions within a prime award summary. Find the file on this [github wiki page](https://github.com/fedspendingtransparency/usaspending-api/wiki/Award) in the descriptions of earliest and latest transactions.
+  
 ## November 9, 2022
+
 ### New Video Tutorials
 * **Check out our latest tutorials on our [YouTube channel](https://www.youtube.com/channel/UCyDn83O-0XC98H3TCV-VCGQ)**: Did you know that the federal government obligated over $1.1T for grants in FY2022? Learn how to use Advanced Search to filter for grants in our latest YouTube videos! These videos will show you which filters to select, how to find assistance listing (CFDA program) information in the search results, and how to display different breakdowns of the data. 
 
