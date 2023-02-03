@@ -1,4 +1,22 @@
 # Release Log
+## February 1, 2023
+### Website Updates
+* You can now find all USAspending.gov video tutorials on our [new ‘Training Videos’ page](https://www.usaspending.gov/training-videos)! These tutorials will help you understand federal spending concepts and how to use USAspending features. Keep up-to-date with our latest videos here or by subscribing to the [USAspending.gov YouTube channel](https://www.youtube.com/channel/UCyDn83O-0XC98H3TCV-VCGQ/videos) and let us know in the comments what other topics you would like to see covered in future videos. 
+
+* **Agency Profile improvements:** We’ve updated the interactive Status of Funds chart on our [agency profile pages](https://www.usaspending.gov/agency) to include information on the individual Treasury Account Symbols agencies and agency sub-components use to classify financial transactions. If you prefer your data in tables, we’ve made improvements allowing you to now drill down into agency data using the table view. Stay tuned for more updates to come!
+
+* **Data Sources download:** Have you seen our recently added [Data Sources page](https://www.usaspending.gov/data-sources)? For your convenience we’ve now included a downloadable version of this resource. Follow the money and learn all about how federal dollars move from Congress to the American people and ultimately how that data ends up displayed on USAspending.gov.
+
+### Bug Fixes
+* Fixed a bug preventing the Custom Account Download (‘Federal Account’ selection option) from correctly collapsing rows down from Treasury Account Symbol to Federal Account. Since multiple rows have the same unique key, the result was rows that appeared duplicative. Users should now be able to assign unique record keys to a given File B row.
+
+### Help Shape the Future of USAspending.gov
+* If you are interested in participating in one of our regular user testing sessions, send a message to [USAspending.Help@fiscal.treasury.gov](mailto:USAspending.Help@fiscal.treasury.gov). Please include the below in your email:
+
+    * My familiarity with federal spending processes and data is [low, medium, or high].   
+    * I use USAspending [almost never, sometimes, often].   
+    * My professional background is […].
+
 ## January 13, 2023
 ### Website Updates
 * Find answers to your questions about our data sources and more with the new About the Data feature. The modal can be found under “Resources” on the navigation bar and is conveniently accessible throughout the site.
