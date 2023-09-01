@@ -2,7 +2,7 @@
 ## August 8, 2023
 ### Website Updates
 * **New Award Filter**
-  * Added filter option in [Advanced Search](https://www.usaspending.gov*search) to allow users to search for only new awards. Selecting the “Show New Awards Only” checkbox will display any prime award whose base transaction action date (the date of the first transaction of a prime award) falls within the selected time period.
+  * Added filter option in [Advanced Search](https://www.usaspending.gov/search) to allow users to search for only new awards. Selecting the “Show New Awards Only” checkbox will display any prime award whose base transaction action date (the date of the first transaction of a prime award) falls within the selected time period.
   * This functionality is also available via our API endpoints that accept a time period filter by using “date_type”: “new_awards_only”.
 * Added the ability to filter in Advanced Search by Congressional District “90” (Multiple Congressional Districts) in states with more than one congressional district.
 * Added copy clarifying how loan awards are displayed across the Time, Map, and Categories tab in Advanced Search. Loan awards use the subsidy cost rather than the obligated amount to sum up the value of the loan.
