@@ -1,4 +1,42 @@
 # Release Log
+## August 8, 2023
+### Website Updates
+* New Award Filter
+  * Added filter option in [Advanced Search](https://urldefense.com/v3/__https://hyperlink.services.treasury.gov/?origin=https:**Aurldefense.com*v3*__https:*www.usaspending.gov*search__;!!May37g!OA_6YzOD7VY-vg4Tj4jV41KxDJ071UgH4ua03po1jfJxCKrY0U1QRnCp1HVDJ8JtuOcO162f_Jx6cxrLEnnWYugis20We9yGlck$__;Ly8vLy8v!!May37g!KIAE9VXYwtjt6RkD02Joszy1f_de3J-njML8kDgP0NqefJ5GjQo0S8oma0yUj0G3jA5QD0-Zr1f5Q5rbXo8Lyrgi2Yt82XZx$) to allow users to search for only new awards. Selecting the “Show New Awards Only” checkbox will display any prime award whose base transaction action date (the date of the first transaction of a prime award) falls within the selected time period.
+  * This functionality is also available via our API endpoints that accept a time period filter by using “date_type”: “new_awards_only”.
+* Added the ability to filter in Advanced Search by Congressional District “90” (Multiple Congressional Districts) in states with more than one congressional district.
+* Added copy clarifying how loan awards are displayed across the Time, Map, and Categories tab in Advanced Search. Loan awards use the subsidy cost rather than the obligated amount to sum up the value of the loan.
+* Linked to [Custom Award Data](https://urldefense.com/v3/__https://www.usaspending.gov/download_center/custom_award_data__;!!May37g!KIAE9VXYwtjt6RkD02Joszy1f_de3J-njML8kDgP0NqefJ5GjQo0S8oma0yUj0G3jA5QD0-Zr1f5Q5rbXo8Lyrgi2a2LzLSz$) Download from the Advanced Search Download feature to help navigate users that would like to download more than 500,000 records.
+* Updated the [COVID-19 Profile Page Award Spending by Recipient](https://urldefense.com/v3/__https://www.usaspending.gov/disaster/covid-19?section=award_spending_by_recipient__;!!May37g!KIAE9VXYwtjt6RkD02Joszy1f_de3J-njML8kDgP0NqefJ5GjQo0S8oma0yUj0G3jA5QD0-Zr1f5Q5rbXo8Lyrgi2UHq1ACI$) map with New Congressional District geography layers.
+* Removed the “Obligated Amount” and “Outlayed Amount” rows from the $ Award Amounts section of the Award Profile page to clarify that loan awards only have “Original Subsidy Cost” and “Face Value of Loan” data.
+ 
+### Download/API Updates:
+* Added State and County FIPS (Federal Information Processing Standards) Codes for Prime Award Place of Performance and Recipient Location to the Subaward download files. The following columns were added:
+  * prime_awardee_state_fips_code
+    * location in file: immediately before prime_awardee_state_code
+  * prime_award_primary_place_of_performance_state_fips_code
+    * location in file: immediately before prime_award_primary_place_of_performance_state_code
+  * prime_awardee_county_fips_code
+    * location in file: immediately before prime_awardee_county_name
+  * prime_award_primary_place_of_performance_county_fips_code
+    * location in file: immediately after prime_award_primary_place_of_performance_city_name
+  * prime_award_primary_place_of_performance_county_name
+   * location in file: immediately after prime_award_primary_place_of_performance_county_fips_code
+
+### Bug Fixes
+* Fixed a bug that prevented Advanced Search results to be returned when special characters were used in the recipient filter.
+* Fixed a bug that caused the Custom Account Data download files to return multiple rows associated with the same federal account symbol and submission period.
+* Fixed a bug that caused the tooltip in Spending Explorer to not open in tablet or mobile view.
+* Fixed a bug that caused the main site navigation dropdown to not disappear as a user tabs through the main navigation and then to the rest of the page.
+* Fixed a bug that caused Non-Award Spending to appear in the Spending Explorer breakdown of Recipient by Awards.
+* Fixed a bug the caused the “Download the Data” items to be unclickable on the main site navigation.
+
+
+## June 28, 2023
+### Bug Fixes
+* Fixed a bug in the Agency Profile’s Status of Funds chart that prevented drilldown and display of data for Treasury Account Symbols that include a slash (“/”).
+* Fixed bugs in the Agency Profile’s Status of Funds chart in order to display proper formatting for hover-state pop-ups, lengthy text headers, and bar chart proportions for negative values.
+
 ## April 4, 2023
 ### Announcements
 * [USAspending.gov](http://usaspending.gov/) is excited to announce a customer testimonial campaign that showcases creative and meaningful uses of federal spending data. If you have a story you want to share, [please let us know in this survey](https://urldefense.com/v3/__https://hyperlink.services.treasury.gov/?origin=https:**Aforms.office.com*g*neemMd2J4a__;Ly8vLw!!May37g!KIAE9VXYwtjt6RkD02Joszy1f_de3J-njML8kDgP0NqefJ5GjQo0S8oma0yUj0G3jA5QD0-Zr1f5Q5rbXo8Lyrgi2cfK6Yl5$). Your story could be featured in an upcoming USAspending video!
