@@ -99,6 +99,26 @@ Image
 * Fixed a bug in the Agency Profile’s Status of Funds chart that prevented drilldown and display of data for Treasury Account Symbols that include a slash (“/”).
 * Fixed bugs in the Agency Profile’s Status of Funds chart in order to display proper formatting for hover-state pop-ups, lengthy text headers, and bar chart proportions for negative values.
 
+## April 26, 2023
+### Download Updates
+* Added columns for obligation and outlay amounts funded by the Infrastructure Investment and Jobs Act (IIJA, also known as the Bipartisan Infrastructure Law) to the COVID-19 Spending Profile download (Prime Award Summary files and Subaward files). Please see the release notes from April 4, 2023 for other additions of IIJA data to USAspending downloads.
+* In order to facilitate faster downloads in [Custom Account Data Download](https://urldefense.com/v3/__https://www.usaspending.gov/download_center/custom_account_data__;!!May37g!KIAE9VXYwtjt6RkD02Joszy1f_de3J-njML8kDgP0NqefJ5GjQo0S8oma0yUj0G3jA5QD0-Zr1f5Q5rbXo8Lyrgi2VuOIYfW$), our File C (Account Breakdown by Award) file has been split into three buckets: contract awards (with linked awards between File C and File D1), financial assistance awards (with linked awards between File C and File D2), and unlinked awards (with awards in File C that are not linked to any award in Files D1 or D2). Each bucket will include one or more files, depending on the size of your download request.
+
+Please note that any files with unlinked awards will include the same columns as the files with linked awards; however, the columns that involve data from Files D1 and D2 will be blank in the files with unlinked awards.
+
+This release occurred on April 20, 2023, with the addition of the unlinked awards files on May 1, 2023.
+ 
+### Bug Fixes
+* Fixed a bug affecting the display of the following data elements in prime award transaction downloads:
+  * indirect_federal_sharing
+  * funding_amount
+  * total_funding_amount
+  * non_federal_funding_amount
+* Fixed a bug in the availability of the Database Download’s Subset Database file.
+* Fixed a bug in the click behavior of the Advanced Search “Categories” tab’s dropdown menu.
+* Fixed bugs concerning accessibility in the Advanced Search’s Table/Time/Map/Categories tabs, the Advanced Search’s “Time Period” and “Location” filters, the Agency Profile pages’ “View Outlays” toggle, and the Award Profile pages’ “Additional Information” section.
+* Fixed a bug in the “Learn More” link in the banner at the bottom of each page promoting USAspending training sessions.
+
 ## April 4, 2023
 ### Announcements
 * [USAspending.gov](http://usaspending.gov/) is excited to announce a customer testimonial campaign that showcases creative and meaningful uses of federal spending data. If you have a story you want to share, [please let us know in this survey](https://urldefense.com/v3/__https://hyperlink.services.treasury.gov/?origin=https:**Aforms.office.com*g*neemMd2J4a__;Ly8vLw!!May37g!KIAE9VXYwtjt6RkD02Joszy1f_de3J-njML8kDgP0NqefJ5GjQo0S8oma0yUj0G3jA5QD0-Zr1f5Q5rbXo8Lyrgi2cfK6Yl5$). Your story could be featured in an upcoming USAspending video!
