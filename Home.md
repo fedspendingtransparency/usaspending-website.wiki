@@ -122,6 +122,33 @@ Added a link to the [API tutorial video](https://youtu.be/AEKL2LOkRZY), as well 
 ### Bug Fixes
 * Fixed a bug that affected usability of the “Copy Link” option in the [Glossary](https://www.usaspending.gov/?glossary) module’s share feature within entries.
 
+## May 17, 2023
+### Website Updates
+* Updated our site navigation based on user feedback to better explain the features and data on USAspending.gov. Certain features have been reorganized (e.g., Spending Explorer and Profile pages have been grouped under a new “Explore the Data” category, and the Keyword Search can now be found as a link within “Search Award Data”). All site navigation features now include a short description.
+
+* Renamed the “Analyst’s Guide” to the “[Federal Spending Guide](https://www.usaspending.gov/federal-spending-guide)”, and updated the URL accordingly.
+* Added an additional drilldown layer in the Agency Profile’s Status of Funds chart. Users can now view breakdowns by Program Activity or Object Class within any given the Treasury Account Symbol (TAS).
+* Updated the award transaction-level date filter for Disaster Emergency Fund Code (DEFC) filter selections in Advanced Search. Previously, all results for COVID-19 DEFC filter selections in Advanced Search showed award transactions starting in April 1, 2020, the date when such DEFC tracking began for federal agencies. Now, the date filter is specific to the earliest date of enactment of any supplemental appropriations law applicable to the DEFC value selected. The updated date filter applies to both COVID-19 and Infrastructure DEFC values; it prevents the display of award transactions that could not have been funded by the law associated with the selected DEFC value. Read more about this topic in the updated “[Start Date for Disaster Emergency Fund Code (DEFC) Tracking](https://www.usaspending.gov/?about-the-data=start-date-for-defc-tracking)” article in About the Data.
+
+
+  For reference, below is a list of DEFC values and the earliest date of enactment for their relevant law(s).
+  * DEFC “L”: 3/6/2020
+  * DEFC “M”: 3/18/2020
+  * DEFC “N”: 3/27/2020
+  * DEFC “O”: 03/27/2020
+  * DEFC “P”: 4/24/2020
+  * DEFC “U”: 12/27/2020
+  * DEFC “V”: 3/11/2021
+  * DEFC “Z”: 11/15/2021
+  * DEFC “1”: 11/15/2021
+
+### Download Updates
+* Added columns for Total Outlays to award downloads. Where no outlay data has been submitted, the cell in this column will be blank.
+  * In Award Summary files (found in Advanced Search download and COVID-19 Profile download), this column is labeled “total_outlayed_amount”.
+  * In Award Transaction files (found in Advanced Search download, Award Data Archive download, Award Profile download, and Custom Award Data download), this column is labeled “total_outlayed_amount_for_overall_award”.
+  * In Subaward files (found in Advanced Search download, Award Profile download, COVID-19 Profile download, and Custom Award Data download), this column is labeled “prime_award_total_outlayed_amount”.
+
+
 ## April 26, 2023
 ### Download Updates
 * Added columns for obligation and outlay amounts funded by the Infrastructure Investment and Jobs Act (IIJA, also known as the Bipartisan Infrastructure Law) to the COVID-19 Spending Profile download (Prime Award Summary files and Subaward files). Please see the release notes from April 4, 2023 for other additions of IIJA data to USAspending downloads.
@@ -772,7 +799,7 @@ __Updates and Fixes__
 __Updates and Fixes__
 
 **Updates to COVID-19 content and displays:**
-* Added new resource links under the Treasury on the [USAspending.gov COVID-19 page](https://urldefense.com/v3/__https:/www.usaspending.gov/disaster/covid-19__;): 
+* Added new resource links under the Treasury on the [USAspending.gov COVID-19 page](https:/www.usaspending.gov/disaster/covid-19): 
 	* https://www.irs.gov/statistics/soi-tax-stats-coronavirus-aid-relief-and-economic-security-act-cares-act-statistics
 	* https://home.treasury.gov/policy-issues/coronavirus  
 * Implemented new designs on homepage as well as the COVID-19 profile page header so users can directly link to the profile from the top of the page. 
