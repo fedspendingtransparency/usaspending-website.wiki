@@ -89,8 +89,7 @@ Added a link to the [API tutorial video](https://urldefense.com/v3/__https://you
  
 ### Bug Fixes
 * Fixed a bug that affected the county and congressional district data in the [State profiles for U.S. territories](https://urldefense.com/v3/__https://www.usaspending.gov/state/puerto-rico/latest__;!!May37g!KIAE9VXYwtjt6RkD02Joszy1f_de3J-njML8kDgP0NqefJ5GjQo0S8oma0yUj0G3jA5QD0-Zr1f5Q5rbXo8Lyrgi2U8o0Ob0$). The map for Primary Place of Performance and the Top 5 tables now properly display these location data.
-Image
-Image
+
 * Fixed a bug that caused an incorrect URL path when navigating from the COVID-19 Spending Profile to the Agency Submission Statistics page.
 
 
@@ -98,6 +97,30 @@ Image
 ### Bug Fixes
 * Fixed a bug in the Agency Profile’s Status of Funds chart that prevented drilldown and display of data for Treasury Account Symbols that include a slash (“/”).
 * Fixed bugs in the Agency Profile’s Status of Funds chart in order to display proper formatting for hover-state pop-ups, lengthy text headers, and bar chart proportions for negative values.
+
+## June 7, 2023
+### Website Updates
+* Advanced Search:
+  * Added a column for “Total Outlays to Date”. This column is placed to the right of the column for “Total Obligations to Date” (previously labeled “Award Amount (Total Award Obligations to Date)”). A column value of “--” indicates that no outlay information is available.
+  * Added a Share button to the Advanced Search page. Users have always been able to share the URL for a submitted search to recreate search results—this button makes the share functionality more explicit and noticeable.
+  * Added a note and links to explain how the [download/transactions](https://urldefense.com/v3/__https://hyperlink.services.treasury.gov/?origin=https:**Agithub.com*fedspendingtransparency*usaspending-api*blob*master*usaspending_api*api_contracts*contracts*v2*download*transactions.md__;Ly8vLy8vLy8vLy8v!!May37g!KnaKXnSRPye6tBw9L74YC9MrfhNq9L7m26rD_QyjbTF0Qa-cvOiU_0bCCc3dG4Jt463UTtk-CkyPvTJ7VtAJ1UxcG-8w8RWy$) and [download/awards](https://urldefense.com/v3/__https://hyperlink.services.treasury.gov/?origin=https:**Agithub.com*fedspendingtransparency*usaspending-api*blob*master*usaspending_api*api_contracts*contracts*v2*download*awards.md__;Ly8vLy8vLy8vLy8v!!May37g!KnaKXnSRPye6tBw9L74YC9MrfhNq9L7m26rD_QyjbTF0Qa-cvOiU_0bCCc3dG4Jt463UTtk-CkyPvTJ7VtAJ1UxcGwBVXlGd$) endpoints allow API users to select columns to include in their download package. This approach is currently the best way for users to customize their downloaded columns in Advanced Search.
+* **Agency Profile pages**:
+  * Added the fifth and final drilldown layer to the Status of Funds chart. The fifth layer shows either Object Class breakdowns if the fourth layer selected Program Activity, or Program Activity breakdowns if the fourth layer selected Object Class.
+
+*** Training Videos:**
+  * Added the newest USAspending YouTube video to the [Training Videos landing page](https://urldefense.com/v3/__https://www.usaspending.gov/training-videos__;!!May37g!KnaKXnSRPye6tBw9L74YC9MrfhNq9L7m26rD_QyjbTF0Qa-cvOiU_0bCCc3dG4Jt463UTtk-CkyPvTJ7VtAJ1UxcGzK_Hv8n$). “[Getting Started with USAspending.gov](https://urldefense.com/v3/__https://hyperlink.services.treasury.gov/?origin=https:**Awww.youtube.com*watch*v=z6QwQR_7beM__;Ly8vPw!!May37g!KnaKXnSRPye6tBw9L74YC9MrfhNq9L7m26rD_QyjbTF0Qa-cvOiU_0bCCc3dG4Jt463UTtk-CkyPvTJ7VtAJ1UxcG5vOUB8M$)” is a single video introduction to the data and features on USAspending.gov. It is perfect for anyone who wants a quick overview of what is possible on USAspending.gov.
+
+*** Downloads**:
+  * Standardized the data throughout our award downloads for county FIPS codes and state FIPS codes, affecting both recipient location and place of performance. County FIPS codes now appear in a five-digit format (the first two digits for the state code, and the last three digits for the county code), which is unique for every county in the United States. State FIPS codes will remain in the two-digit format. The following downloads are affected by this change:
+    * Contracts_PrimeAwardSummaries and Assistance_PrimeAwardSummaries
+      * Found in Advanced Search
+    * Contracts_PrimeTransactions and Assistance_PrimeTransactions
+      * Found in Advanced Search, Custom Award Data, and Keyword Search
+    * Contracts_Full, Contracts_Delta, Assistance_Full, Assistance_Delta
+      * Found in Award Data Archive
+ 
+### Bug Fixes
+* Fixed a bug that affected usability of the “Copy Link” option in the [Glossary](https://urldefense.com/v3/__https://www.usaspending.gov/?glossary__;!!May37g!KnaKXnSRPye6tBw9L74YC9MrfhNq9L7m26rD_QyjbTF0Qa-cvOiU_0bCCc3dG4Jt463UTtk-CkyPvTJ7VtAJ1UxcGxS0qcCX$) module’s share feature within entries.
 
 ## April 26, 2023
 ### Download Updates
