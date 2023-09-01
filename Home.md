@@ -44,6 +44,7 @@
     * Award Data Archive download
     * Award Profile download
     * COVID-19 Spending Profile download
+    
     Files generated with the following endpoints will be impacted:
     * /api/v2/download/transactions/
     * /api/v2/download/awards/
@@ -53,6 +54,7 @@
     * /api/v2/download/idv/
     * /api/v2/download/assistance/
     * /api/v2/download/disaster/
+    
     All existing congressional district fields will be removed from these files and replaced with new columns. The values in each column will follow a “XX-##” format (where “XX” represents the state postal code and “##” represents the district number). The new columns names are:
 
     * prime_award_summary_recipient_cd_original
