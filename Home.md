@@ -1,7 +1,7 @@
 # Release Log
 ## August 8, 2023
 ### Website Updates
-* New Award Filter
+* **New Award Filter**
   * Added filter option in [Advanced Search](https://urldefense.com/v3/__https://hyperlink.services.treasury.gov/?origin=https:**Aurldefense.com*v3*__https:*www.usaspending.gov*search__;!!May37g!OA_6YzOD7VY-vg4Tj4jV41KxDJ071UgH4ua03po1jfJxCKrY0U1QRnCp1HVDJ8JtuOcO162f_Jx6cxrLEnnWYugis20We9yGlck$__;Ly8vLy8v!!May37g!KIAE9VXYwtjt6RkD02Joszy1f_de3J-njML8kDgP0NqefJ5GjQo0S8oma0yUj0G3jA5QD0-Zr1f5Q5rbXo8Lyrgi2Yt82XZx$) to allow users to search for only new awards. Selecting the “Show New Awards Only” checkbox will display any prime award whose base transaction action date (the date of the first transaction of a prime award) falls within the selected time period.
   * This functionality is also available via our API endpoints that accept a time period filter by using “date_type”: “new_awards_only”.
 * Added the ability to filter in Advanced Search by Congressional District “90” (Multiple Congressional Districts) in states with more than one congressional district.
@@ -30,6 +30,66 @@
 * Fixed a bug that caused the main site navigation dropdown to not disappear as a user tabs through the main navigation and then to the rest of the page.
 * Fixed a bug that caused Non-Award Spending to appear in the Spending Explorer breakdown of Recipient by Awards.
 * Fixed a bug the caused the “Download the Data” items to be unclickable on the main site navigation.
+
+## July 19, 2023
+### Website Updates
+* New Congressional District Data:
+  * Added filter options in [Advanced Search](https://urldefense.com/v3/__https://www.usaspending.gov/search__;!!May37g!KIAE9VXYwtjt6RkD02Joszy1f_de3J-njML8kDgP0NqefJ5GjQo0S8oma0yUj0G3jA5QD0-Zr1f5Q5rbXo8Lyrgi2RWBs0pg$) to distinguish current congressional districts (based on the 2020 U.S. census and congressional reapportionment) and original congressional districts (based on data received or derived by the USAspending source system Broker). In addition, updated the Map tab to display current congressional district data.
+  * Updated the Award Profile pages to display current congressional district data in the Recipient description at the top of the page, and in the Additional Information section at the bottom of the page.
+  * Updated the [State Profile](https://urldefense.com/v3/__https://www.usaspending.gov/state__;!!May37g!KIAE9VXYwtjt6RkD02Joszy1f_de3J-njML8kDgP0NqefJ5GjQo0S8oma0yUj0G3jA5QD0-Zr1f5Q5rbXo8Lyrgi2WHYewW_$) pages to display current congressional district data in the map for Primary Place of Performance and in the Top 5 table for congressional districts.
+  * Added an explanatory article on [Congressional District Data](https://urldefense.com/v3/__https://www.usaspending.gov/?about-the-data=congressional-district-data__;!!May37g!KIAE9VXYwtjt6RkD02Joszy1f_de3J-njML8kDgP0NqefJ5GjQo0S8oma0yUj0G3jA5QD0-Zr1f5Q5rbXo8Lyrgi2SOCtNv9$) to the About the Data resource module.
+  * Updated congressional district fields in the following downloads:
+    * Advanced Search download
+    * Custom Award Data download
+    * Award Data Archive download
+    * Award Profile download
+    * COVID-19 Spending Profile download
+    Files generated with the following endpoints will be impacted:
+    * /api/v2/download/transactions/
+    * /api/v2/download/awards/
+    * /api/v2/bulk_download/list_monthly_files/
+    * /api/v2/bulk_download/awards/
+    * /api/v2/download/contract/
+    * /api/v2/download/idv/
+    * /api/v2/download/assistance/
+    * /api/v2/download/disaster/
+    All existing congressional district fields will be removed from these files and replaced with new columns. The values in each column will follow a “XX-##” format (where “XX” represents the state postal code and “##” represents the district number). The new columns names are:
+
+    * prime_award_summary_recipient_cd_original
+    * prime_award_summary_recipient_cd_current
+    * prime_award_summary_place_of_performance_cd_original
+    * prime_award_summary_place_of_performance_cd_current
+    * prime_award_transaction_recipient_cd_original
+    * prime_award_transaction_recipient_cd_current
+    * prime_award_transaction_place_of_performance_cd_original
+    * prime_award_transaction_place_of_performance_cd_current
+    * subaward_recipient_cd_original
+    * subaward_recipient_cd_current
+    * subaward_place_of_performance_cd_original
+    * subaward_place_of_performance_cd_current
+    Column names with “prime_award_summary” contain prime award summary level congressional district information.
+
+    Column names with “prime_award_transaction” contain prime award transaction level congressional district information.
+
+    Column names with “subaward” contain subaward level congressional district information.
+
+    Column names with “recipient” contain legal entity recipient congressional district information.
+
+    Column names with “place_of_performance” contain primary place of performance congressional district information.
+
+    Column names with “cd_original” contain congressional districts received or derived by the USAspending source system Broker.
+
+    Column names with “cd_current” contain congressional districts derived using the current congressional district map.
+* **Award Profiles:**
+Updated the display logic of outlay amounts in the Award Profiles so that blank values are now shown as “--".
+* **API:**
+Added a link to the [API tutorial video](https://urldefense.com/v3/__https://youtu.be/AEKL2LOkRZY__;!!May37g!KIAE9VXYwtjt6RkD02Joszy1f_de3J-njML8kDgP0NqefJ5GjQo0S8oma0yUj0G3jA5QD0-Zr1f5Q5rbXo8Lyrgi2QidrRDp$), as well as a link to a new [API tutorial slide deck](https://urldefense.com/v3/__https://www.usaspending.gov/data/Basic-API-Training.pdf__;!!May37g!KIAE9VXYwtjt6RkD02Joszy1f_de3J-njML8kDgP0NqefJ5GjQo0S8oma0yUj0G3jA5QD0-Zr1f5Q5rbXo8Lyrgi2RNxl4zt$), in the [Documentation Index](https://urldefense.com/v3/__https://api.usaspending.gov/docs/__;!!May37g!KIAE9VXYwtjt6RkD02Joszy1f_de3J-njML8kDgP0NqefJ5GjQo0S8oma0yUj0G3jA5QD0-Zr1f5Q5rbXo8Lyrgi2RNiWnyX$) page.
+ 
+### Bug Fixes
+* Fixed a bug that affected the county and congressional district data in the [State profiles for U.S. territories](https://urldefense.com/v3/__https://www.usaspending.gov/state/puerto-rico/latest__;!!May37g!KIAE9VXYwtjt6RkD02Joszy1f_de3J-njML8kDgP0NqefJ5GjQo0S8oma0yUj0G3jA5QD0-Zr1f5Q5rbXo8Lyrgi2U8o0Ob0$). The map for Primary Place of Performance and the Top 5 tables now properly display these location data.
+Image
+Image
+* Fixed a bug that caused an incorrect URL path when navigating from the COVID-19 Spending Profile to the Agency Submission Statistics page.
 
 
 ## June 28, 2023
