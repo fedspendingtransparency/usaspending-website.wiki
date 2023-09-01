@@ -6,8 +6,8 @@
   * This functionality is also available via our API endpoints that accept a time period filter by using “date_type”: “new_awards_only”.
 * Added the ability to filter in Advanced Search by Congressional District “90” (Multiple Congressional Districts) in states with more than one congressional district.
 * Added copy clarifying how loan awards are displayed across the Time, Map, and Categories tab in Advanced Search. Loan awards use the subsidy cost rather than the obligated amount to sum up the value of the loan.
-* Linked to [Custom Award Data](https://www.usaspending.gov/download_center/custom_award_data__;!!May37g!KIAE9VXYwtjt6RkD02Joszy1f_de3J-njML8kDgP0NqefJ5GjQo0S8oma0yUj0G3jA5QD0-Zr1f5Q5rbXo8Lyrgi2a2LzLSz$) Download from the Advanced Search Download feature to help navigate users that would like to download more than 500,000 records.
-* Updated the [COVID-19 Profile Page Award Spending by Recipient](https://www.usaspending.gov/disaster/covid-19?section=award_spending_by_recipient__;!!May37g!KIAE9VXYwtjt6RkD02Joszy1f_de3J-njML8kDgP0NqefJ5GjQo0S8oma0yUj0G3jA5QD0-Zr1f5Q5rbXo8Lyrgi2UHq1ACI$) map with New Congressional District geography layers.
+* Linked to [Custom Award Data](https://www.usaspending.gov/download_center/custom_award_data) Download from the Advanced Search Download feature to help navigate users that would like to download more than 500,000 records.
+* Updated the [COVID-19 Profile Page Award Spending by Recipient](https://www.usaspending.gov/disaster/covid-19?section=award_spending_by_recipient) map with New Congressional District geography layers.
 * Removed the “Obligated Amount” and “Outlayed Amount” rows from the $ Award Amounts section of the Award Profile page to clarify that loan awards only have “Original Subsidy Cost” and “Face Value of Loan” data.
  
 ### Download/API Updates:
@@ -34,10 +34,10 @@
 ## July 19, 2023
 ### Website Updates
 * New Congressional District Data:
-  * Added filter options in [Advanced Search](https://www.usaspending.gov/search__;!!May37g!KIAE9VXYwtjt6RkD02Joszy1f_de3J-njML8kDgP0NqefJ5GjQo0S8oma0yUj0G3jA5QD0-Zr1f5Q5rbXo8Lyrgi2RWBs0pg$) to distinguish current congressional districts (based on the 2020 U.S. census and congressional reapportionment) and original congressional districts (based on data received or derived by the USAspending source system Broker). In addition, updated the Map tab to display current congressional district data.
+  * Added filter options in [Advanced Search](https://www.usaspending.gov/search) to distinguish current congressional districts (based on the 2020 U.S. census and congressional reapportionment) and original congressional districts (based on data received or derived by the USAspending source system Broker). In addition, updated the Map tab to display current congressional district data.
   * Updated the Award Profile pages to display current congressional district data in the Recipient description at the top of the page, and in the Additional Information section at the bottom of the page.
-  * Updated the [State Profile](https://urldefense.com/v3/__https://www.usaspending.gov/state__;!!May37g!KIAE9VXYwtjt6RkD02Joszy1f_de3J-njML8kDgP0NqefJ5GjQo0S8oma0yUj0G3jA5QD0-Zr1f5Q5rbXo8Lyrgi2WHYewW_$) pages to display current congressional district data in the map for Primary Place of Performance and in the Top 5 table for congressional districts.
-  * Added an explanatory article on [Congressional District Data](https://urldefense.com/v3/__https://www.usaspending.gov/?about-the-data=congressional-district-data__;!!May37g!KIAE9VXYwtjt6RkD02Joszy1f_de3J-njML8kDgP0NqefJ5GjQo0S8oma0yUj0G3jA5QD0-Zr1f5Q5rbXo8Lyrgi2SOCtNv9$) to the About the Data resource module.
+  * Updated the [State Profile](https://www.usaspending.gov/state) pages to display current congressional district data in the map for Primary Place of Performance and in the Top 5 table for congressional districts.
+  * Added an explanatory article on [Congressional District Data](https://www.usaspending.gov/?about-the-data=congressional-district-data) to the About the Data resource module.
   * Updated congressional district fields in the following downloads:
     * Advanced Search download
     * Custom Award Data download
@@ -85,10 +85,10 @@
 * **Award Profiles:**
 Updated the display logic of outlay amounts in the Award Profiles so that blank values are now shown as “--".
 * **API:**
-Added a link to the [API tutorial video](https://urldefense.com/v3/__https://youtu.be/AEKL2LOkRZY__;!!May37g!KIAE9VXYwtjt6RkD02Joszy1f_de3J-njML8kDgP0NqefJ5GjQo0S8oma0yUj0G3jA5QD0-Zr1f5Q5rbXo8Lyrgi2QidrRDp$), as well as a link to a new [API tutorial slide deck](https://urldefense.com/v3/__https://www.usaspending.gov/data/Basic-API-Training.pdf__;!!May37g!KIAE9VXYwtjt6RkD02Joszy1f_de3J-njML8kDgP0NqefJ5GjQo0S8oma0yUj0G3jA5QD0-Zr1f5Q5rbXo8Lyrgi2RNxl4zt$), in the [Documentation Index](https://urldefense.com/v3/__https://api.usaspending.gov/docs/__;!!May37g!KIAE9VXYwtjt6RkD02Joszy1f_de3J-njML8kDgP0NqefJ5GjQo0S8oma0yUj0G3jA5QD0-Zr1f5Q5rbXo8Lyrgi2RNiWnyX$) page.
+Added a link to the [API tutorial video](https://youtu.be/AEKL2LOkRZY), as well as a link to a new [API tutorial slide deck](https://www.usaspending.gov/data/Basic-API-Training.pdf), in the [Documentation Index](https://api.usaspending.gov/docs/) page.
  
 ### Bug Fixes
-* Fixed a bug that affected the county and congressional district data in the [State profiles for U.S. territories](https://urldefense.com/v3/__https://www.usaspending.gov/state/puerto-rico/latest__;!!May37g!KIAE9VXYwtjt6RkD02Joszy1f_de3J-njML8kDgP0NqefJ5GjQo0S8oma0yUj0G3jA5QD0-Zr1f5Q5rbXo8Lyrgi2U8o0Ob0$). The map for Primary Place of Performance and the Top 5 tables now properly display these location data.
+* Fixed a bug that affected the county and congressional district data in the [State profiles for U.S. territories](https://www.usaspending.gov/state/puerto-rico/latest). The map for Primary Place of Performance and the Top 5 tables now properly display these location data.
 
 * Fixed a bug that caused an incorrect URL path when navigating from the COVID-19 Spending Profile to the Agency Submission Statistics page.
 
@@ -103,12 +103,12 @@ Added a link to the [API tutorial video](https://urldefense.com/v3/__https://you
 * Advanced Search:
   * Added a column for “Total Outlays to Date”. This column is placed to the right of the column for “Total Obligations to Date” (previously labeled “Award Amount (Total Award Obligations to Date)”). A column value of “--” indicates that no outlay information is available.
   * Added a Share button to the Advanced Search page. Users have always been able to share the URL for a submitted search to recreate search results—this button makes the share functionality more explicit and noticeable.
-  * Added a note and links to explain how the [download/transactions](https://urldefense.com/v3/__https://hyperlink.services.treasury.gov/?origin=https:**Agithub.com*fedspendingtransparency*usaspending-api*blob*master*usaspending_api*api_contracts*contracts*v2*download*transactions.md__;Ly8vLy8vLy8vLy8v!!May37g!KnaKXnSRPye6tBw9L74YC9MrfhNq9L7m26rD_QyjbTF0Qa-cvOiU_0bCCc3dG4Jt463UTtk-CkyPvTJ7VtAJ1UxcG-8w8RWy$) and [download/awards](https://urldefense.com/v3/__https://hyperlink.services.treasury.gov/?origin=https:**Agithub.com*fedspendingtransparency*usaspending-api*blob*master*usaspending_api*api_contracts*contracts*v2*download*awards.md__;Ly8vLy8vLy8vLy8v!!May37g!KnaKXnSRPye6tBw9L74YC9MrfhNq9L7m26rD_QyjbTF0Qa-cvOiU_0bCCc3dG4Jt463UTtk-CkyPvTJ7VtAJ1UxcGwBVXlGd$) endpoints allow API users to select columns to include in their download package. This approach is currently the best way for users to customize their downloaded columns in Advanced Search.
+  * Added a note and links to explain how the [download/transactions](https://hyperlink.services.treasury.gov/) and [download/awards](https://hyperlink.services.treasury.gov/) endpoints allow API users to select columns to include in their download package. This approach is currently the best way for users to customize their downloaded columns in Advanced Search.
 * **Agency Profile pages**:
   * Added the fifth and final drilldown layer to the Status of Funds chart. The fifth layer shows either Object Class breakdowns if the fourth layer selected Program Activity, or Program Activity breakdowns if the fourth layer selected Object Class.
 
 *** Training Videos:**
-  * Added the newest USAspending YouTube video to the [Training Videos landing page](https://urldefense.com/v3/__https://www.usaspending.gov/training-videos__;!!May37g!KnaKXnSRPye6tBw9L74YC9MrfhNq9L7m26rD_QyjbTF0Qa-cvOiU_0bCCc3dG4Jt463UTtk-CkyPvTJ7VtAJ1UxcGzK_Hv8n$). “[Getting Started with USAspending.gov](https://urldefense.com/v3/__https://hyperlink.services.treasury.gov/?origin=https:**Awww.youtube.com*watch*v=z6QwQR_7beM__;Ly8vPw!!May37g!KnaKXnSRPye6tBw9L74YC9MrfhNq9L7m26rD_QyjbTF0Qa-cvOiU_0bCCc3dG4Jt463UTtk-CkyPvTJ7VtAJ1UxcG5vOUB8M$)” is a single video introduction to the data and features on USAspending.gov. It is perfect for anyone who wants a quick overview of what is possible on USAspending.gov.
+  * Added the newest USAspending YouTube video to the [Training Videos landing page](https://www.usaspending.gov/training-videos). “[Getting Started with USAspending.gov](https://hyperlink.services.treasury.gov/)” is a single video introduction to the data and features on USAspending.gov. It is perfect for anyone who wants a quick overview of what is possible on USAspending.gov.
 
 *** Downloads**:
   * Standardized the data throughout our award downloads for county FIPS codes and state FIPS codes, affecting both recipient location and place of performance. County FIPS codes now appear in a five-digit format (the first two digits for the state code, and the last three digits for the county code), which is unique for every county in the United States. State FIPS codes will remain in the two-digit format. The following downloads are affected by this change:
@@ -120,12 +120,12 @@ Added a link to the [API tutorial video](https://urldefense.com/v3/__https://you
       * Found in Award Data Archive
  
 ### Bug Fixes
-* Fixed a bug that affected usability of the “Copy Link” option in the [Glossary](https://urldefense.com/v3/__https://www.usaspending.gov/?glossary__;!!May37g!KnaKXnSRPye6tBw9L74YC9MrfhNq9L7m26rD_QyjbTF0Qa-cvOiU_0bCCc3dG4Jt463UTtk-CkyPvTJ7VtAJ1UxcGxS0qcCX$) module’s share feature within entries.
+* Fixed a bug that affected usability of the “Copy Link” option in the [Glossary](https://www.usaspending.gov/?glossary) module’s share feature within entries.
 
 ## April 26, 2023
 ### Download Updates
 * Added columns for obligation and outlay amounts funded by the Infrastructure Investment and Jobs Act (IIJA, also known as the Bipartisan Infrastructure Law) to the COVID-19 Spending Profile download (Prime Award Summary files and Subaward files). Please see the release notes from April 4, 2023 for other additions of IIJA data to USAspending downloads.
-* In order to facilitate faster downloads in [Custom Account Data Download](https://urldefense.com/v3/__https://www.usaspending.gov/download_center/custom_account_data__;!!May37g!KIAE9VXYwtjt6RkD02Joszy1f_de3J-njML8kDgP0NqefJ5GjQo0S8oma0yUj0G3jA5QD0-Zr1f5Q5rbXo8Lyrgi2VuOIYfW$), our File C (Account Breakdown by Award) file has been split into three buckets: contract awards (with linked awards between File C and File D1), financial assistance awards (with linked awards between File C and File D2), and unlinked awards (with awards in File C that are not linked to any award in Files D1 or D2). Each bucket will include one or more files, depending on the size of your download request.
+* In order to facilitate faster downloads in [Custom Account Data Download](https://www.usaspending.gov/download_center/custom_account_data), our File C (Account Breakdown by Award) file has been split into three buckets: contract awards (with linked awards between File C and File D1), financial assistance awards (with linked awards between File C and File D2), and unlinked awards (with awards in File C that are not linked to any award in Files D1 or D2). Each bucket will include one or more files, depending on the size of your download request.
 
 Please note that any files with unlinked awards will include the same columns as the files with linked awards; however, the columns that involve data from Files D1 and D2 will be blank in the files with unlinked awards.
 
@@ -144,12 +144,12 @@ This release occurred on April 20, 2023, with the addition of the unlinked award
 
 ## April 4, 2023
 ### Announcements
-* [USAspending.gov](http://usaspending.gov/) is excited to announce a customer testimonial campaign that showcases creative and meaningful uses of federal spending data. If you have a story you want to share, [please let us know in this survey](https://urldefense.com/v3/__https://hyperlink.services.treasury.gov/?origin=https:**Aforms.office.com*g*neemMd2J4a__;Ly8vLw!!May37g!KIAE9VXYwtjt6RkD02Joszy1f_de3J-njML8kDgP0NqefJ5GjQo0S8oma0yUj0G3jA5QD0-Zr1f5Q5rbXo8Lyrgi2cfK6Yl5$). Your story could be featured in an upcoming USAspending video!
+* [USAspending.gov](http://usaspending.gov/) is excited to announce a customer testimonial campaign that showcases creative and meaningful uses of federal spending data. If you have a story you want to share, [please let us know in this survey](https://forms.office.com/g/neemMd2J4a). Your story could be featured in an upcoming USAspending video!
 
-* Our sister site, [Fiscal Data](https://urldefense.com/v3/__https://fiscaldata.treasury.gov/__;!!May37g!KIAE9VXYwtjt6RkD02Joszy1f_de3J-njML8kDgP0NqefJ5GjQo0S8oma0yUj0G3jA5QD0-Zr1f5Q5rbXo8Lyrgi2Z6fUwGs$), has just launched a new [Currency Exchange Rates Converter](https://urldefense.com/v3/__https://fiscaldata.treasury.gov/currency-exchange-rates-converter/__;!!May37g!KIAE9VXYwtjt6RkD02Joszy1f_de3J-njML8kDgP0NqefJ5GjQo0S8oma0yUj0G3jA5QD0-Zr1f5Q5rbXo8Lyrgi2fHqtAAg$) tool powered by trusted data from the U.S. Treasury’s Treasury Reporting Rates of Exchange dataset. This tool helps easily calculate conversion rates between foreign currencies and U.S. Dollars to give users the most accurate information available. Check it out today!
+* Our sister site, [Fiscal Data]https://fiscaldata.treasury.gov), has just launched a new [Currency Exchange Rates Converter](https://fiscaldata.treasury.gov/currency-exchange-rates-converter/) tool powered by trusted data from the U.S. Treasury’s Treasury Reporting Rates of Exchange dataset. This tool helps easily calculate conversion rates between foreign currencies and U.S. Dollars to give users the most accurate information available. Check it out today!
 
 ### Website Updates
-* Updated the downloadable list of Congressional Justifications (found at the top of the [Agency Profiles landing page](https://urldefense.com/v3/__https://www.usaspending.gov/agency__;!!May37g!KIAE9VXYwtjt6RkD02Joszy1f_de3J-njML8kDgP0NqefJ5GjQo0S8oma0yUj0G3jA5QD0-Zr1f5Q5rbXo8Lyrgi2Rc243ml$)) based on authoritative information from the Office of Management and Budget (OMB).
+* Updated the downloadable list of Congressional Justifications (https://www.usaspending.gov/agency) based on authoritative information from the Office of Management and Budget (OMB).
 
 * **Award Search improvements:**
   * Updated the Award ID filter so that searches produce the same results regardless of whether upper-case or lower-case letters are used in the query.
