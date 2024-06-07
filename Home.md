@@ -1,4 +1,19 @@
 # Release Log
+## June 6, 2024
+### Website Updates
+  * Updated font color of the non-active links on the Spending by Categories chart.
+* Added to the Spending by Prime Award table a border around award results.
+* Updated Advanced Search Prime Awards and Subawards table column widths.
+* Reverted the page-wide filter on the Advanced Search page to allow selections prior to a user submitting any additional individual search filters. 
+* Updated Result View pagination component on Advanced Search.
+
+### Bug Fixes
+* Fixed a bug where the Awarding Agency filter on Advanced Search would duplicate upon search.
+* Fixed a bug where endpoints https://api.usaspending.gov/api/v2/references/cfda/totals/ and [https://api.usaspending.gov/api/v2/references/cfda/totals/{cfda_code}/](https://api.usaspending.gov/api/v2/references/cfda/totals/%7bcfda_code%7d/) weren’t returning data.
+
+### Download/API Updates:
+* Updated API endpoint, [/api/v2/search/spending_by_transaction_count/](https://api.usaspending.gov/api/v2/search/spending_by_transaction_count/) to include all the filters from the [/api/v2/search/spending_by_transaction/](https://api.usaspending.gov/api/v2/search/spending_by_transaction/) endpoint.
+
 ## August 8, 2023
 ### Website Updates
 * **New Award Filter**
