@@ -1,4 +1,35 @@
 # Release Log
+## June 26, 2024
+### Website Updates
+* Advanced Search results are now accessible in a single-page view (that dynamically loads as you scroll). We have also implemented UI enhancements to each of the results sections, including a table view of each visualization, to enable users to access search results in multiple different formats. Additionally, each results section now has a Data sources & methodology tab that will provide additional context on the results being populated in each section.
+ 
+* Results by Geography
+
+![image](https://github.com/fedspendingtransparency/usaspending-website/assets/85958933/c4165996-8b42-4265-a4a3-d96d8fd5bcb6)
+
+* Results by Category
+
+![image](https://github.com/fedspendingtransparency/usaspending-website/assets/85958933/2eabfc72-2bab-431a-94b3-2e0ca7bec10f)
+
+* Results Over Time
+
+![image](https://github.com/fedspendingtransparency/usaspending-website/assets/85958933/dc4aa284-da46-4d5f-a75e-8d101f8aefbf)
+
+* Prime Award Results
+
+![image](https://github.com/fedspendingtransparency/usaspending-website/assets/85958933/458cb59f-d819-491b-8c60-977adecaa96b)
+
+* Released our second [video](https://www.youtube.com/watch?v=PKFYRaSGKOc) in the Your Data, Your Story series featuring Alicia Wilson-Ahlstrom, a researcher with the Children’s Funding Project. Alicia explores equitable and sustainable opportunities for children and youth across the country leveraging USAspending data. Learn more about how she uses our data in the video!
+
+### Bug Fixes & Improvements
+* Fixed a bug on Advanced Search where the links in the Result by Categories bar chart labels were misaligned.
+* Updated the Results by Categories table’s UEI column to display correct value.
+* Fixed a bug on Advanced Search where data wasn’t switching when toggling *Fixed a bug on Advanced Search that caused the “New Search” image to flicker prior to data loading.
+* Updated Advanced Search Results over Time to combine Month and Quarter columns in the table and the data download.
+* Updated Mobile and Tablet views of Advanced Search to restore the “Learn how *Updated DTUI Table to add horizontal scrolling styling to the Advanced Search mega table.
+* Updated the structure of the COVID-19 FABA index data so that the FABA records are no longer nested underneath their parent award.
+* Removed the required attribute from the keywords filter on the [/v2/search/spending_by_transaction/](https://api.usaspending.gov/api/v2/search/spending_by_transaction/) API endpoint.
+
 ## June 6, 2024
 ### Website Updates
   * Updated font color of the non-active links on the Spending by Categories chart.
