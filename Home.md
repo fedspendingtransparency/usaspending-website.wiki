@@ -1,4 +1,15 @@
 # Release Log
+## July 17, 2024
+### Bug Fixes & Improvements
+* Fixed a bug on Advanced Search downloads where the incorrect zip file was generating when subsequent searches were performed.
+* Fixed a bug where the Federal Account Profile page had overlapping text when viewing the Spending by Category and Spending by Time tables on mobile.
+* Updated [/v2/search/spending_by_category/recipient/](https://api.usaspending.gov/api/v2/search/spending_by_category/recipient/) API endpoint to return results as expected with or without the trailing slash. 
+* Fixed a bug where the Agency Submission Statistics columns at certain widths caused the Tool Tips to not be fully visible. 
+* Fixed a bug on the Data Sources page where graphics were covering text on the Data Types section.
+* Updated [/v2/search/spending_by_category/recipient/](https://api.usaspending.gov/api/v2/search/spending_by_category/recipient/) API endpoint to include a UEI field for each recipient returned in the results section.
+* Updated State Profile map to include Area Type filter of Counties and Congressional Districts.
+* Updated [/v2/search/spending_over_time/](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/search/spending_over_time.md) API endpoint to include the breakdown of different obligations (loans, IDVs, grants, etc.) used to calculate the aggregate for a given time period and to add a new element to the group field in the request calendar_year.
+
 ## June 26, 2024
 ### Website Updates
 * Advanced Search results are now accessible in a single-page view (that dynamically loads as you scroll). We have also implemented UI enhancements to each of the results sections, including a table view of each visualization, to enable users to access search results in multiple different formats. Additionally, each results section now has a Data sources & methodology tab that will provide additional context on the results being populated in each section.
