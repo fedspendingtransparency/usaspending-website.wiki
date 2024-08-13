@@ -1,4 +1,26 @@
 # Release Log
+## August 07, 2024
+### Bug Fixes & Improvements
+* Fixed a bug on the Federal Account Profile page that prevented users from filtering on the Spending by Category and Spending by Time tables when using mobile.
+* Added external link modal to the Release Notes and USAspending Github under the “Find Resources” section of the navigation menu.
+* Fixed a bug where the map filters on the Advanced Search Results, COVID-19 Spending Profile, and State Profile pages were not functioning when using tab + enter.
+* Adjusted the alignment on main navigation headers.
+* Added “Making a Privacy Request” section on the Privacy Policy page to include how to write a Privacy Act request.
+* Updated Recipient Profile index in Elasticsearch to support searching for recipients by their DUNS value.
+* Migrated subaward downloads to Elasticsearch to improve performance.
+* Created new database table for COVID-19 related spending grouped by different “levels” and DEFC value.
+* Advanced Search Improvements: 
+  * Updated Advanced Search Award Amount filter with new inline error message.
+  * Updated Advanced Search Location filter with new tab component.
+  * Updated Advanced Search Agency filter to no longer display an error message after only typing a few letters of an agency.
+  * Updated the visual appearance of the mobile headers for Advanced Search Prime Award Results by adding a clickable arrow icon
+* State Profile Improvements: 
+  * Updated State Profile page with single row display of Primary Place of Performance map.
+  * Updated State Profile page to include a Summary Stats section showing the Obligated Amount and Face Value of Loans.
+* API Improvements: 
+  * Updated  API endpoints, [/api/v2/disaster/award/amount/](https://api.usaspending.gov/api/v2/disaster/award/amount/), [/api/v2/disaster/award/count/](https://api.usaspending.gov/api/v2/disaster/award/count/), [/api/v2/disaster/object_class/loans/](https://api.usaspending.gov/api/v2/disaster/object_class/loans/), [/api/v2/disaster/object_class/spending/](https://api.usaspending.gov/api/v2/disaster/object_class/spending/), [/api/v2/disaster/federal_account/loans/](https://api.usaspending.gov/api/v2/disaster/federal_account/loans/), [/api/v2/disaster/federal_account/spending/](file:///C:/api/v2/disaster/federal_account/spending/), [/api/v2/disaster/agency/spending/](https://api.usaspending.gov/api/v2/disaster/agency/spending/), and [/api/v2/disaster/agency/loans/](https://api.usaspending.gov/api/v2/disaster/agency/loans/) to use new database table model for COVID FABA spending.
+  * Updated API endpoint, [/api/v2/autocomplete/program_activity/](https://api.usaspending.gov/api/v2/disaster/award/count/) in support to the new improvements to the State Profile and Advanced Search page.
+
 ## July 17, 2024
 ### Bug Fixes & Improvements
 * Fixed a bug on Advanced Search downloads where the incorrect zip file was generating when subsequent searches were performed.
