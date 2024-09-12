@@ -1,4 +1,27 @@
 # Release Log
+## August 27, 2024
+### Bug Fixes & Improvements
+* Resolved an issue on the Federal Account Profile page where the Spending Over Time chart legend overflowed the viewpoint on mobile devices.
+* Fixed a bug where an exception was being raised when performing an Elasticsearch query with “AND” or “OR” in the search text.  
+* Updated USAspending site with old references to “DATA Act Broker” with new name of Data Accountability Broker Submission” (DABS) to align with the rebranding of DAIMS to GDSM.
+* Updated the Training Videos page to include the second video in the Your Data, Your Story series featuring Alicia Wilson-Ahlstrom, a researcher with the Children’s Funding Project.
+* Advanced Search Improvements: 
+  * Updated Advanced Search Award Amount filter with new inline error message.
+  * Updated Advanced Search Fiscal Year Time Period filter with new filter component.
+  * Updated Advanced Search Time Period filter with new tab component.
+  * Updated Agency Filters, Treasury Account Symbol (TAS) filter, and Assistance Listing (CFDA Program) with new autocomplete error message.
+  * Updated the Advanced Search recipient_search_text filter to include Parent Recipient equivalents.
+  * Updated the Advanced Search Award ID filter field to accept a comma delimited list of Award IDs.
+* State Profile Improvements:
+  * Updated the State Profile page to include Awards in the Top Five section.
+  * Updated the State Profile Top 5 table to accommodate the table style differences.
+  * Updated the State Profile grid component to move the tree map and details section to same row on page.
+  * Updated tooltip styling on State Profile maps and Transaction over Time bar chart.
+* API Improvements:
+  * Updated API endpoints, [/api/v2/search/spending_by_category/awarding_subagency/](https://api.usaspending.gov/api/v2/search/spending_by_category/awarding_subagency/) and [/api/v2/search/spending_by_category/funding_subagency/](https://api.usaspending.gov/api/v2/search/spending_by_category/funding_subagency/) to support the new improvements to the State Profile and Advanced Search page.
+  * Updated API endpoint, [/api/v2/autocomplete/recipient/](https://api.usaspending.gov/api/v2/autocomplete/recipient/) to include the ability to search for recipients by their DUNS value.
+  * Removed the Covid19-FABA index from Elasticsearch to facilitate the implementation of the new database table model for COVID FABA spending.
+
 ## August 07, 2024
 ### Bug Fixes & Improvements
 * Fixed a bug on the Federal Account Profile page that prevented users from filtering on the Spending by Category and Spending by Time tables when using mobile.
