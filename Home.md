@@ -1,4 +1,33 @@
 # Release Log
+## September 18, 2024
+### Bug Fixes & Improvements
+* Fixed a bug on the Advanced Search Program Activity filter that was causing an error when searching.
+* Fixed a bug on the Advanced Search Results view to prevent the page from automatically scrolling when a user selects a “View spending by” card on the homepage.
+* Fixed a bug where the escape key was not closing the Advanced Search filter outlay at smaller screen sizes.
+* Updated the Archive Download Job records older than 30 days to improve performance of downloads and the site in general. 
+* State Profile Improvements:
+  * Updated the State Profile map by adding Awarding Agency, DEFC, Program activity, Assistance Listings filters.
+  * Updated the State Profile page by adding the Disaster Emergency Fund Codes (DEFCs) to the Top 5 section.
+  * Updated the State Profile page to include a “What is this” link explaining outlays.
+  * Updated the State Profile Top 5 section to include a View in Award Search link within the section column.
+  * Updated the State profile Awarding Agency, Program Activity, and Assistance Listing map filters with autocomplete component.
+  * Updated the State profile page to reword instances of “Amount” or “Obligated” to label as Obligations for consistency. 
+  * Update instances of the word “Amount” and “Obligated” to Obligations for consistency on the tree map and Transaction over Time bar chart.
+  * Updated the State Profile map to include a legend.
+* API Improvements:
+  * Updated API endpoint, [/api/v2/autocomplete/recipient/](https://api.usaspending.gov/api/v2/autocomplete/recipient/) to include the ability to conduct partial queries.
+  * Created new API endpoint, [/api/v2/search/spending_by_category/defc/](https://api.usaspending.gov/api/v2/search/spending_by_category/defc/) in order to support the Top 5 section in the State Profile page as well as the Advanced Search Spending by Category section.
+  * Updated API endpoints, [/api/v2/recipient/state/<FIPS>/](https://api.usaspending.gov/api/v2/recipient/state/51/) and [/api/v2/recipient/state/awards/<FIPS>/](https://api.usaspending.gov/api/v2/recipient/state/awards/51/) to include additional total_outlays field.
+  * Updated Advanced Search endpoints to include program_activity filter in support of the changes to the State Profile and Advanced Search pages.
+  * Updated API endpoints, [/api/v2/search/spending_by_category/awarding_subagency/](https://api.usaspending.gov/api/v2/search/spending_by_category/awarding_subagency/) and [/api/v2/search/spending_by_category/funding_subagency/](https://api.usaspending.gov/api/v2/search/spending_by_category/funding_subagency/) to replace the agency_code field with a new agency_abbreviation field.
+  * Updated API endpoint, [/api/v2/autocomplete/program_activity/](https://api.usaspending.gov/api/v2/autocomplete/program_activity/) to return distinct results with a search_text value.
+* Advanced Search Improvements:
+  * Updated current Congressional Districts to 00 for single CD states so totals match when selecting a state with a single congressional district and when selecting congressional district 00 for that state.
+  * Updated Advanced Search Agency and Assistance Listings filter with autocomplete component.
+  * Updated Advanced Search to implement keyboard accessibility on the tab component for Location and Time Period filters.
+  * Updated Advanced Search to make the “Show New Awards Only” checkbox on the Time Period FY filter keyboard accessible.
+  * Updated Advanced Search Time Period filter error message to be consistent with the Award Amount filter message.
+
 ## August 27, 2024
 ### Bug Fixes & Improvements
 * Resolved an issue on the Federal Account Profile page where the Spending Over Time chart legend overflowed the viewpoint on mobile devices.
