@@ -1,4 +1,23 @@
 # Release Log
+## October 8, 2024
+### Bug Fixes & Improvements
+* Fixed a bug on the COVID-19 Spending page map to enable focus color on filters.
+* Fixed a bug on the State Profile where an error message would appear when tabbing on the Top 5 section.
+* Fixed a bug on Advanced Search Date Range filter where deleting a date range chip caused the FY tab to show.
+* Fixed a bug on Advanced Search Prime Award table where the height container displayed issues when adjusting desktop sizes.
+* Fixed a bug on the Submission Statistics page that caused the table width to exceed the page edge.
+* Fixed a bug on the State Profile map where the loading indicator was missing from the message.
+* Fixed a bug on Advanced Search Tired Period filter to update the error message in the Data Range section.
+* Updated download link pop-up to include message regarding temporary links.
+* Updated Recipient Profile page Top 5 section component, replacing previous one.
+* API Improvements:
+  * Updated API endpoint, [/api/v2/download/count](https://api.usaspending.gov/api/v2/download/count/) to support a new filter value of Awards, Transactions, and Subawards.
+* Advanced Search Improvements:
+  * Updated the Result by Geography DS&M with “Learn about Medicare Location Data” link.
+  * Updated autocomplete text to align with both the text and the dropdown option in the input field.
+  * Updated Award Type filter to use accordion checkbox component.
+  * Updated the restyling of the Time Period filter start and end date input fields and search button.
+
 ## September 18, 2024
 ### Bug Fixes & Improvements
 * Fixed a bug on the Advanced Search Program Activity filter that was causing an error when searching.
