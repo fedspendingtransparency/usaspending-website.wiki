@@ -1,4 +1,13 @@
 # Release Log
+## October 30, 2024
+### Bug Fixes & Improvements
+*
+*
+*
+*
+*
+*
+
 ## October 8, 2024
 ### Bug Fixes & Improvements
 * Fixed a bug on the COVID-19 Spending page map to enable focus color on filters.
