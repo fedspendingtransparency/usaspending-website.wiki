@@ -1,13 +1,29 @@
 # Release Log
 ## October 30, 2024
 ### Bug Fixes & Improvements
-*
-*
-*
-*
-*
-*
-
+* Fixed console errors on the Advanced Search homepage, State Profile, and Advanced Search due to type mismatches.
+* Fixed a bug on the Award Profile page where the API endpoint call, [/api/v2/subawards/](https://api.usaspending.gov/api/v2/subawards/) was not canceled when switching tabs in the Award History section.
+* Corrected a formatting error in the details section on the Recipient Profile page.
+* Updated the Federal Accounts table to display as a stacked table.
+* Fixed a bug on Advanced Search where tabbing on the Award Amount filter caused the checkboxes to not show focus with corresponding visual indicator.
+* Fixed a bug on the Advanced Search Date Range section where the submit button was not disabled after entering a date or date range.
+* Fixed a bug on the Advanced Search Time Period filter that caused the Date Range tab indicator to display incorrectly after refreshing the page.
+* Updated the verbiage on the “Your Data, Your Story” Featured Content card on the Homepage.
+* Fixed a bug in the Advanced Search Categories chart where labels for some negative values were not displaying.
+* Fixed a bug that caused discrepancies in report downloads.
+* Updated the Award Profile Award History table with DTUI table common component.
+* Updated Database download documentation with reference to new links.
+* Fixed a bug on the State Profile Primary Place of Performance map where changing the Fiscal Year was not updating the map without refreshing the page.
+* Updated the State Profile Top 5 section to hide the section when no data is available.
+* Updated styling for the “What is this” modules on the State and Agency Profile pages.
+* Updated Agency Submission Statistics table border for consistency.
+* API Improvements:
+  * Updated API Dockerfile to use a current supported base.
+* Advanced Search Improvements:
+  * Updated the Advanced Search Extent Completed filter to include a new checkbox component and added search functionality.
+  * Updated the Time Period filter Date Range tab to now be displayed as the default tab named Custom Dates.
+  * Updated the Advanced Search Award Type filter to include a new checkbox component and added search functionality.
+  * Updated Location filter to include autocomplete component with dropdown showing the geographic boundaries for the matching results on both the Place of Performance and Recipient Location tabs.
 ## October 8, 2024
 ### Bug Fixes & Improvements
 * Fixed a bug on the COVID-19 Spending page map to enable focus color on filters.
