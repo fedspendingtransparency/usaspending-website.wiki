@@ -1,4 +1,21 @@
 # Release Log
+## November 20, 2024
+### Bug Fixes & Improvements
+* Resolved a keyboard accessibility issues where checkboxes lacked visual focus indication when tabbing through filters.
+* Addressed additional migrations being needed to Align Django/DB/Codebase states.
+* Resolved a bug on the Federal Accounts Profile page that eliminates the extra white space appearing at the bottom of the Federal Accounts table.
+* Resolved an issue on Advanced Search that caused NAICS code searches to not match the subaward files when downloaded.
+* Updated Advanced Search and Award Profile tables to eliminate the fade effect when a user scroll to the right.
+* Updated the Award Profile table to include rows per page dropdown.
+* Updated usages of "DATA Act Information Model Schema"/"DAIMS" on the Data Sources page.
+* Updated Training Videos page to include banner module to inform users of recent changes to videos.
+* API Improvements:
+  * Updated API endpoint, [/api/v2/search/spending_over_time/](https://api.usaspending.gov/api/v2/search/spending_over_time/) to separate Awards and Transactions.
+* Advanced Search Improvements:
+  * Updated Type of Contract Pricing, Type of Set Asides and Extent Competed filters with search functionality.
+  * Update to the results module copy to display “Subaward Results” when the subaward page-wide filter is selected.
+  * Update to Type of Contract Pricing filter to include a new checkbox component.
+  * Updated Treasury Account Symbol filter to include a deprecation notice to the top of the TAS Component tab.
 ## October 30, 2024
 ### Bug Fixes & Improvements
 * Fixed console errors on the Advanced Search homepage, State Profile, and Advanced Search due to type mismatches.
