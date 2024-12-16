@@ -1,4 +1,17 @@
 # Release Log
+## December 13, 2024
+### Bug Fixes & Improvements
+* Fixed a bug that caused the “Read More” accordion on the Award Results table to close after opening when scrolling vertically or horizontally
+* Fixed a bug that caused Subaward results to be displayed for a new award search when filtered on Prime Awards. 
+* Updated Recipient Profile and State Profile page to use grid container and updated margins.
+* API Improvements:
+  * Update API endpoint, [/api/v2/autocomplete/location](https://qat-api.usaspending.gov/api/v2/autocomplete/location) endpoint and receive the FIPS associated with the returned county.
+  * Update to API endpoint, [/api/v2/search/spending_by_geography/](https://api.usaspending.gov/api/v2/search/spending_by_geography/) and /api/v2/search/spending_by_category/ endpoints to separate Awards and Transactions.
+  * Update to Award, Transaction, and Subaward ES indexes to add program_activity_name and program_activity_code fields.
+  * Updated File B (published_object_class_program_activity) and File C (published_award_financial) to include new field, prior_year_adjustment.
+  * Update to File B Covid Obligation and Outlay Calculations on Disaster API Endpoints, [/api/v2/disaster/agency/spending/](https://api.usaspending.gov/api/v2/disaster/agency/spending/), [/api/v2/disaster/federal_account/spending/](https://api.usaspending.gov/api/v2/disaster/federal_account/spending/), and [/api/v2/disaster/object_class/spending/](https://api.usaspending.gov/api/v2/disaster/object_class/spending/) to take new Prior Year Adjustment (PYA) field into account.
+* Advanced Search Improvements:
+  * Update to Time Period Filter to allow multiple date ranges to be selected.
 ## November 20, 2024
 ### Bug Fixes & Improvements
 * Resolved a keyboard accessibility issues where checkboxes lacked visual focus indication when tabbing through filters.
