@@ -1,4 +1,20 @@
 # Release Log
+## January 2, 2025
+### Bug Fixes & Improvements
+* Resolved an issue where the Agency filter autocomplete doesn’t accept selections in several cases.
+* Fixed a bug in Award Search, Award Results table and the Award Profile Award History table that caused the “Read More” accordion to close upon scroll.
+* Fixed a bug on Advanced Search Categories chart where large negative values caused overlapping with y-axis labels.
+* Fixed a bug on Advanced Search that caused the Submit button to stay active after a date range chip was deleted.
+* Updated File B Non-Covid Obligations and Outlay calculations to take new PYA field into account.
+* Updated the Data Sources, Federal Spending Guide, Download Center, and Federal Account Profile pages with updated margins and to use grid system.
+* Update Federal Account Profile page to default to quarters on the Spending over Time section.
+* API Improvements:
+  * Updated Award endpoint to support adding Funding Opportunity Goals and Number to the Award Profile page.
+  * Update API endpoint, [/api/v2/search/spending_by_geography/](https://api.usaspending.gov/api/v2/search/spending_by_geography/) to return outlays for Awards.
+  * Update API endpoint, [/api/v2/search/spending_by_geography/](https://api.usaspending.gov/api/v2/search/spending_by_geography/) to separate Awards and Transactions
+* Advanced Search Improvements:
+  * Implemented decoupling enhancements to the start/end date fields, date range dropdown, and add buttons on the Custom date range filter.
+  * Update the Location Filter to use county FIPS (five-digit code).
 ## December 13, 2024
 ### Bug Fixes & Improvements
 * Fixed a bug that caused the “Read More” accordion on the Award Results table to close after opening when scrolling vertically or horizontally
