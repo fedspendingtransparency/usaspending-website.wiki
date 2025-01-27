@@ -1,4 +1,21 @@
 # Release Log
+## January 22, 2025
+### Bug Fixes & Improvements
+* Fixed a bug on the Award Amount filter where multiple checkboxes could be selected at once.
+* Fixed a bug on Advanced Search that caused the submit button to remain active after removing a Fiscal Year or Custom Date Range.
+* Fixed a bug that where selecting a single county in the Location filter caused the page to crash.
+* Update USAspending tables in support of Broker PARK columns update.
+* Update to Award Profile page to include Pre-Awards Details section. 
+* Update Featured Content card on homepage with link to new API Feedback Survey.
+* Addressed update to the PSC table with the most recent PSC Excel file.
+* Completed the upgrade to Python 3.10
+* API Improvements:
+  * New award description filter created in support of Advanced Search.
+  * Addressed re-enabling support for program activity codes in the spending_by_geography endpoint.
+  * Update spending_by_category endpoints to separate Awards and Transactions in support of Advanced Search filtering.
+* Advanced Search Improvements:
+  * Updated the initial Recipient filter view which includes an autocomplete message, along with a fade treatment.
+
 ## January 2, 2025
 ### Bug Fixes & Improvements
 * Resolved an issue where the Agency filter autocomplete doesn’t accept selections in several cases.
