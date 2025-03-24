@@ -1,4 +1,26 @@
 # Release Log
+## March 04, 2025
+### Bug Fixes & Improvements
+* Fixed a bug in the Advanced Search where submit button is enabled on Date range filter after same date range is re-added. 
+* Fixed a bug where the pipeline does not correctly update Award when Subaward count changes to zero.
+* Update to query that populates transaction_search table to use the office table when populating the different Office Name values
+* API Improvements:
+   * Improvements to API endpoint, [/api/v2/autocomplete/location](https://api.usaspending.gov/api/v2/autocomplete/location), to more closely match search results near the top of each category such as city or county.
+   * Update API endpoint spending_by_category endpoints to return outlays for Awards
+   * Update API endpoints spending_over_time and spending_by_geography to use Elasticsearch for querying for Subawards instead of Postgres.
+   * Update to API_MAX_DATE in the USAspending API’s file to be incremented by 3 years so warning in log no longer defaults.
+   * Refactor methods in query_with_filters.py to be more generic instead of having separate methods for each query type.
+* Advanced Search Improvements:
+   * Update Data Sources and Methodology with link to Subaward Data Quality.
+
+## February 11, 2025
+### Bug Fixes & Improvements
+* Released our third [video](https://youtu.be/5N7u7VNOYmo?si=EF4u0sZAVUvCkqi8) in the Your Data, Your Story series featuring Maura Beatty, a VP of Business Development with Deluxe Delivery Systems & Logistics. Maura explores leveraging USAspending data as a guide to uncover past trends and inform future possibilities within business. Learn more about how she uses our data in the video!
+* Fixed a bug in the Advanced Search Location filter that caused an issue when selecting original congressional districts.
+* Advanced Search Improvements:
+   * Update to the Recipient filter to include “Clear all” button.
+   * Update to the “Add search filters” button to stay visible when viewing on mobile and tablet devices.
+
 ## January 22, 2025
 ### Bug Fixes & Improvements
 * Fixed a bug on the Award Amount filter where multiple checkboxes could be selected at once.
