@@ -1,4 +1,24 @@
 # Release Log
+## March 25, 2025
+### Bug Fixes & Improvements
+* Updated Federal Spending Guide to remove pop up module from FAQ page link.
+* Updated link on Agency Profile page in the text about 90-day delay to the About the Data.
+* Updated Calculations on Agency Submissions Statistics to include Prior Year Adjustment information.
+* Addressed adding foreign cities to location autocomplete index.
+* Update to Featured Content on homepage to include Interest Expense insight.
+* Updated Federal Spending Guide with updated margins.
+* Updated Agency Submissions Stats, and landing pages to use grid system with updated margins.
+* Removed Agency comments column from Agency Submission Statistics page.
+* API Improvements:
+   * Improvements to API endpoint, to address API endpoint [Spending_by_award_count](https://api.usaspending.gov/api/v2/search/spending_by_award_count/) being called multiple times.
+   * Update to API contracts to call out recipient_id filter not being supposed when filtering by subawards.
+   * Update to subaward_search to NULL values for subaward_report_month and subaward_report_year.
+   * Updates to the API endpoint [spending_by_transaction_grouped](https://api.usaspending.gov/api/v2/search/spending_by_transaction_grouped/) in  support of updates to Advanced Search.
+   * Update API endpoint [spending_by_award](https://api.usaspending.gov/api/v2/search/spending_by_award/) to accept new unique_award_id filter for subawards.
+   * Update API endpoint [spending_by_award_count](https://api.usaspending.gov/api/v2/search/spending_by_award_count/) to use Elasticsearch for subawards.
+   * Created new API endpoint [spending_by_subawards_grouped](https://api.usaspending.gov/api/v2/search/spending_by_subaward_grouped/).
+* Advanced Search Improvements:
+   * Update Data Sources and Methodology with link to Subaward Data Quality.
 ## March 04, 2025
 ### Bug Fixes & Improvements
 * Fixed a bug in the Advanced Search where submit button is enabled on Date range filter after same date range is re-added. 
