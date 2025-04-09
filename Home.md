@@ -1,4 +1,32 @@
 # Release Log
+## DEPLOYMENT DATE APRIL 15, 2025
+We are excited to announce several enhancements to Advanced Search.
+* Advanced Search Improvements:
+  * New Filter Categories: The new filter module organizes filters into categories, providing additional context for filter selections.
+  * Documentation and Support: Each category and individual filter include Data Sources and Methodologies (DS&M) sections to assist users in understanding their options.
+  * Expandable/Collapsible Filter Module: The new filter module is now expandable and collapsible, providing the ability to easily view and edit selected filters from anywhere on the page, and also expand result tables and visualizations when needed.
+  * Three Levels of Analysis: Introduces three distinct levels of analysis: awards, transactions, and subawards, replacing the previous Keyword Search feature for transaction searches.
+  * New Award Description filter: This filter allows users to search through award descriptions, and in combination with the Award ID filter, NAICS filter, PSC filter, and Recipient filter, it replaces the functionality of the previous Keyword filter.
+### Bug Fixes & Improvements
+* Created New Agency page for Southwest Border Regional Commission.
+* Addressed API endpoint, spending_by_award being called multiple times upon sorting on Advanced Search.
+* Addressed populating subaward total and count values correctly based on data for each Award.
+* Addressed Glossary panel remaining open after the About the data is opened.
+* Fixed a bug that caused the Results by Geography to not display two counties.
+* Address issues with missing published FABs id.
+* Fixed a bug that caused Spending Explorer to be unresponsive when gathering data.
+* Update download columns to refer to data as SAM instead of FSRS.
+* Address breaking out DEFC obligations and outlays that are allocated to an award.
+* Address updating SF133 for calculation on the COVID-19 Spending page. 
+* Update to State Profile page to add outlay toggle to Transactions over Time chart.
+* Update to Agency Profile page to use standard page margins.
+* Update to Status of Funds table row focus when using Tab and Enter to select a row.
+* API Improvements:
+  * Update to the API endpoint, spending_by_award_count to accept spending_level.
+  * Update spending_by_transaction to accept new unique_award_id filter.
+  * Add additional elements to the API endpoints spending_by_transaction, spending_by_award endpoint for awards, and subawards in support of Advanced Search.
+  * Update API endpoint spending_by_category to use Elasticsearch for subaward querying.
+
 ## March 25, 2025
 ### Bug Fixes & Improvements
 * Updated Federal Spending Guide to remove pop up module from FAQ page link.
