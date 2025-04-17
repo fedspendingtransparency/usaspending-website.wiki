@@ -1,5 +1,5 @@
 # Release Log
-## DEPLOYMENT DATE APRIL 15, 2025
+## APRIL 15, 2025
 We are excited to announce several enhancements to Advanced Search.
 * Advanced Search Improvements:
   * New Filter Categories: The new filter module organizes filters into categories, providing additional context for filter selections.
@@ -16,7 +16,6 @@ We are excited to announce several enhancements to Advanced Search.
 * Address issues with missing published FABs id.
 * Fixed a bug that caused Spending Explorer to be unresponsive when gathering data.
 * Update download columns to refer to data as SAM instead of FSRS.
-* Address breaking out DEFC obligations and outlays that are allocated to an award.
 * Address updating SF133 for calculation on the COVID-19 Spending page. 
 * Update to State Profile page to add outlay toggle to Transactions over Time chart.
 * Update to Agency Profile page to use standard page margins.
