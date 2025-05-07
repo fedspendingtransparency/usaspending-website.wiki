@@ -1,4 +1,23 @@
 # Release Log
+## May 06, 2025
+### Bug Fixes & Improvements
+* Resolved an issue with the loading screen on the Recipients Page that was causing the content to be misaligned.
+* Fixed an API endpoint issue related to spending_by_award failing for subawards when using the new spending_level_filter.
+* Addressed a bug that triggered an error upon reloading the Advanced Search page when selecting a Treasury Account Symbol (TAS) filter.
+* Resolved an issue where the Spending Explorer became unresponsive with gathering data when searching for a recipient.
+* Fixed a typo in the location autocomplete feature in the Delta view.
+* Addressed issues with missing published FABs id.
+* Updated usages of "DATA Act Information Model Schema"/"DAIMS".
+* Enhanced the footer link event tracking to ensure accurate event action reporting in Google Analytics.
+* Updated the code snippet for the USAspending survey to improve functionality.
+* Updated awards and subawards table to include additional columns in Advanced Search.
+* Updated the State Profile Awards Over Time chart to incorporate a time period picker.
+* API Improvements:
+  * Updated API endpoint, [spending_over_time](https://api.usaspending.gov/api/v2/search/spending_over_time/) to remove the object class filter value.
+  * Updated API endpoint, [award_id](https://api.usaspending.gov/api/v2/awards/CONT_IDV_TMHQ10C0040_2044/) to enable users to search for awards using the legacy unique award key.
+  * Enhanced API endpoints, [spending_by_award](https://api.usaspending.gov/api/v2/search/spending_by_award/) to support sorting of awards and subawards along with the [spending_by_transaction](https://api.usaspending.gov/api/v2/search/spending_by_transaction/) endpoint.
+  * Updated API endpoint, spending_by_award by incorporating additional elements.
+
 ## APRIL 15, 2025
 We are excited to announce several enhancements to Advanced Search.
 * Advanced Search Improvements:
