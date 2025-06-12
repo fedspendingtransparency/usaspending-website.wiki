@@ -1,4 +1,16 @@
 # Release Log
+## May 28, 2025
+### Bug Fixes & Improvements
+* Resolved an issue where the Search Award Data section of the homepage would navigate to the incorrect section of Advanced Search.
+* Resolved a display issue with the date range on the time period filter in Advanced Search.
+* Fixed a bug that caused the years on the Spending Over Time graph on Advanced Search to display out of order.
+* Updated the Time Period Filter error warning for invalid date formats on Advanced Search.
+* Updated mobile view to add a “View Additional Details” button on the results module.
+* Update to the NewPicker component for the dropdowns on Advanced Search, and profile pages.
+* Address an error that would return when sorting subaward fields on Advanced Search.
+* Updated glossary link for Budget Authority Appropriated.
+* Fixed a bug on the Agency Profile page where the total outlays the Status of Funds section were not updating with changes to the Fiscal Year filter.
+
 ## May 06, 2025
 ### Bug Fixes & Improvements
 * Resolved an issue with the loading screen on the Recipients Page that was causing the content to be misaligned.
