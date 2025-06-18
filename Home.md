@@ -1,4 +1,21 @@
 # Release Log
+## June 17, 2025
+### Bug Fixes & Improvements
+* Update to Advanced Search Time period filter to include notification when searching for a time period outside of the scope of data
+* Fixed a bug on Agency Profile Status panel that caused it to not update with the time period pagewide filter.
+* Addressed an issue on the State Profile page where all DEFC appeared in the Top 5 rather than COVID-19 and Infrastructure only.
+* Updated Mapbox tilesets for congressional districts, counties, and countries.
+* Fixed a bug that caused the Search filter input fields to not clear upon clicking “Add”.
+* Update to download modal and bar text for improved user guidance. 
+* Update to Training Videos page to include Your Data, Your Story customer testimonial.
+* Addressed being able to view all possible Product and Service Codes when filtering.
+* Fixed a bug on Advanced Search that caused users to not be able to filter to all available Fiscal Years and see those represented in the Spending Over Time visualization.
+* Addressed a bug that caused sorting issues on the Agency Page Subcomponent chart.
+* Addressed leveraging reference data for Location autocomplete endpoint by loading zips_grouped table into USAspending.
+* Update to Elasticsearch Indexer to Check Last Load Dates for Full Reindex.
+* API Improvements:
+  * Update to API endpoint, [spending_by_category/defc](https://api.usaspending.gov/api/v2/search/spending_by_category/defc) to query with specific Diester Emergency Fund Codes and only receive those DEFC back.
+
 ## May 28, 2025
 ### Bug Fixes & Improvements
 * Resolved an issue where the Search Award Data section of the homepage would navigate to the incorrect section of Advanced Search.
