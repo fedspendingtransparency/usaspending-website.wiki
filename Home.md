@@ -1,4 +1,22 @@
 # Release Log
+## July 8, 2025
+### Bug Fixes & Improvements
+* Addressed removing additional click on mobile stacked table.
+* Addressed grant results not displaying correctly on the Spending by Prime Award on the Federal Account Profile page.
+* Addressed Federal Spending Over Time card navigating to Results Over Time by month rather than year.
+* Update to Subaward Data Quality language in the About the Data.
+* Update to content text on the Federal Account, Recipient, Agency, and State Profile pages. 
+* Addressed console errors on Spending Explorer, Recipient landing page, and Recipient profile pages.
+* Addressed Agency overview endpoint returning none when there is only assistance or contracts from Files C or D. 
+* Fix a bug that is causing information on the API endpoint page to be pushed to the right half of the screen
+* API Improvements:
+  * Update to API endpoint, [spending_over_time](https://api.usaspending.gov/api/v2/search/spending_over_time/) to fix calendar_year/fiscal_year when requesting group by month.
+  * Update to the assistance generated_unique_id fields in USAspending.
+  * Addressed improvements to the performance of the load_offices command.
+* Advanced Search Improvements: 
+  * Update to Advanced Search Time Period filter to add error checking or warning for invalid date format. 
+  * Update to mobile table view to add sorting.
+
 ## June 17, 2025
 ### Bug Fixes & Improvements
 * Update to Advanced Search Time period filter to include notification when searching for a time period outside of the scope of data
