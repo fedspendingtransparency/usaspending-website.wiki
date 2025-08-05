@@ -1,4 +1,18 @@
 # Release Log
+## July 29, 2025
+### Bug Fixes & Improvements
+* Fixed a bug that addressed correcting Google Analytics tracking on Time Period filter.
+* Addressed DTUI version update for mobile table fix
+* Addressed adding Google Analytics event to calculate Advanced Search first time to query KPI
+* Update to add leaving government site modal to share.
+* Update to content on Covid-19 Spending Profile.
+* Address issue with Elasticsearch subaward zip filter inconsistencies.
+* API Improvements:
+  * Update to API endpoint, [spending_by_transaction](https://api.usaspending.gov/api/v2/search/spending_by_transaction/) to add recipient_id field.
+* Advanced Search Improvements:
+  * Update to add sort functionality to Results by Category mobile and desktop view.
+  * Update to Keyword Search Accordion to expand on default.
+
 ## July 8, 2025
 ### Bug Fixes & Improvements
 * Addressed removing additional click on mobile stacked table.
