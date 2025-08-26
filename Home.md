@@ -1,4 +1,27 @@
 # Release Log
+## August 19, 2025
+### Bug Fixes & Improvements
+* Resolved an issue where glossary terms were not functioning correctly on the Award Summary page.
+* Fixed sorting for the “Subaward Action Date” in the table data, ensuring the active sort indicator reflects the current sort status accurately.
+* Corrected the Recipient Name hyperlink in the Transactions table, which was previously returning an invalid recipient error.
+* Addressed the lack of results when searching in the Agency Submission Statistics table.
+* Fixed a bug that addressed correcting Google Analytics tracking on Time Period filter.
+* Updated the label from “Awarding Sub Agency Code” to “Award Agency Code” for ASST awards - Grants, Direct Payment, Loan and Other)
+* Updated new code snippet for the Verint Survey.
+* Modified the styling of the leave government site modal based on new mockup designs.
+* Added a Program Activity Reporting Key entry in the “About the Data”.
+* Implemented Google Analytics tracking for title links on the Spending Breakdown banner in the homepage.
+* Linked keyword search functionality from Federal Spending Breakdown banner titles on the homepage.
+* Addressed Elasticsearch Award index failing to delete award documents.
+* Addressed loading the program_activity_park table into USAspending.
+* API Improvements:
+  * Addressed issue with limit parameter on API endpoints, [spending_by_transaction_grouped](https://api.usaspending.gov/api/v2/search/spending_by_transaction_grouped/) and [spending_by_subaward_grouped](https://api.usaspending.gov/api/v2/search/spending_by_subaward_grouped/).
+  * Created new API endpoint, [federal_accounts/<ACCOUNT_CODE>/program_activities/](https://api.usaspending.gov/api/v2/federal_accounts/020-0550/program_activities/) to support the addition of PARK to the current PAC/PAN calculations for Program Activity.
+  * Update to API endpoint, [agency/treasury_account/tas/program_activity](https://api.usaspending.gov/api/v2/agency/treasury_account/001-X-0000-000/program_activity/) to include PARK
+* Advanced Search Improvements: 
+  * Adjusted the order of the Time Period filter in Advanced Search to place the Fiscal Years tab before Custom Dates.
+  * Introduced Google Analytics tracking to calculate Advanced Search first time query KPIs from homepage.
+
 ## July 29, 2025
 ### Bug Fixes & Improvements
 * Fixed a bug that addressed correcting Google Analytics tracking on Time Period filter.
