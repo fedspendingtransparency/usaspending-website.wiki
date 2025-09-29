@@ -1,4 +1,16 @@
 # Release Log
+## September 10, 2025
+### Bug Fixes & Improvements
+* Addressed issue with multiple DEF Codes displayed in the Award tables.
+* Addressed issue with glossary appending multiple query strings in URL.
+* Fixed a bug that caused Active sort indicator to not work for Subaward Action Date column in Group By table.
+* Updated About the Data to include update on Unique Award Key.
+* Updated Map on Federal Spending to Communities Card.
+* Fixed a bug that caused Results by Category links to Recipients to not work on Advanced Search.
+* Addressed removal of the subawards Redux state from usaspending-website.
+* API Improvements:
+  * Addressed updating program_activities object in each Elasticsearch Index to include PARK.
+  * Created new API endpoint, [/api/v2/federal_accounts/{FEDERAL_ACCOUNT_CODE}/program_activities/total](https://api.usaspending.gov/api/v2/federal_accounts/020-0550/program_activities/total/) to return federal account totals for object classes.
 ## August 19, 2025
 ### Bug Fixes & Improvements
 * Resolved an issue where glossary terms were not functioning correctly on the Award Summary page.
