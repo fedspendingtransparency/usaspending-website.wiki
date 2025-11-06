@@ -1,4 +1,18 @@
 # Release Log
+## October 21, 2025
+### Bug Fixes & Improvements
+* Addressed Geography selection Issue on Spending by Geography.
+* Added Exploring America's Finances video to Training Videos page.
+* Updated navigation bar with link to Governmentwide spending data model (GSDM).
+* Load updated About the Data PDF.
+* Addressed issues with selecting and add styling to parent checkboxes.
+* Address Spark download supporting ability to specify columns in API request.
+* Implemented a queue for Spark based downloads.
+* Addressed transaction search load query improvements.
+* Addressed upsert 2022 NAICS to database.
+* API Improvements:
+  * Created new API Assistance listing endpoint, [/api/v2/references/assistance_listing/{CODE}?filter=](https://github.com/fedspendingtransparency/usaspending-website/wiki/Home/api.usaspending.gov/api/v2/references/assistance_listing/), to retrieve a list of all Assistance Listing stored by USAspending.
+
 ## September 10, 2025
 ### Bug Fixes & Improvements
 * Addressed issue with multiple DEF Codes displayed in the Award tables.
