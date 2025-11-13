@@ -1,4 +1,28 @@
 # Release Log
+## November 12, 2025
+### Bug Fixes & Improvements
+* Resolved an issue where filters were not populating when zoomed in and out.
+* Fixed the glossary link that was not opening on the Spending Explorer page.
+* Addressed a problem of the Advanced Search page going blank when opening the DS&M slider.
+* Updated the global banner to manage 7-day cookies effectively.
+* Reverted Contract and Financial Assistance Award Type filters back to a single filter.
+* Reverted DEFC Infrastructure and COVID filters back to a single DEFC filter on Advanced Search.
+* Added Google Analytics events for the Featured Content landing and articles pages.
+* Updated the rotation of the homepage Featured Content cards.
+* Created a refresh token and added session ID to Google Analytics events.
+* Updated the mega menu to add Featured Content page link under Find Resources.
+* Updated the Country label for clarity.
+* Fixed issues related with selecting and styling to parent checkboxes.
+* Improved assistance listing number formatting.
+* Enhanced the Spark Download Zipping Process.
+* API Improvements:
+  * Updated the API endpoint /api/v2/spending to accept only supported types.
+  * Resolved an error with spending by grouped endpoints.
+  * Introduced a new query parameter, “flat”, for the endpoint [/api/v2/references/assistance_listing](https://api.usaspending.gov/api/v2/references/assistance_listing/), which returns results more effectively.
+* Advanced Search Improvements:
+  * Implemented updates to filter functionality and filter order.
+  * Redesigned the side panel that allows users to view and adjust selected filters from anywhere on the page.
+
 ## October 21, 2025
 ### Bug Fixes & Improvements
 * Addressed Geography selection Issue on Spending by Geography.
@@ -25,6 +49,7 @@
 * API Improvements:
   * Addressed updating program_activities object in each Elasticsearch Index to include PARK.
   * Created new API endpoint, [/api/v2/federal_accounts/{FEDERAL_ACCOUNT_CODE}/program_activities/total](https://api.usaspending.gov/api/v2/federal_accounts/020-0550/program_activities/total/) to return federal account totals for object classes.
+
 ## August 19, 2025
 ### Bug Fixes & Improvements
 * Resolved an issue where glossary terms were not functioning correctly on the Award Summary page.
