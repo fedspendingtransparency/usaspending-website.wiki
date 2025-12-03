@@ -1,4 +1,23 @@
 # Release Log
+## December 2, 2025
+### Bug Fixes & Improvements
+* Fixed a bug that causes a user to click browser back button multiple times after viewing glossary term.
+* Fixed a bug on the Recipient page causing the aggregated amount to not reflect on the bar chart on the Transactions Overtime section.
+* Addressed loading updated “About the Data” PDF to module.
+* Created custom hook to detect desktop / mobile viewport across Agency Profile, Advanced Search, and Federal Spending Guide.
+* Fixed a bug that caused award outlays to be incorrectly filtered out on the Award Profile IDV page.
+* Created new delta table schema for transaction downloads.
+* Addressed improvements to the award search load query.
+* Updated location index to use reference data for international locations.
+* Updated Featured Content homepage card rotation.
+* Updated Featured Content page with new article.
+* Updated the About the Data section with Filter Descriptions related to Advanced Search.
+* Updated the About the Data with updated PDF.
+* Advanced Search Improvements:
+  * Implemented updates to Location filter to include an “All Foreign Locations” option.
+  * Updated mobile with top active filter section.
+  * Update NAICS filter with nested checkbox tree component on Advanced Search.
+
 ## November 12, 2025
 ### Bug Fixes & Improvements
 * Resolved an issue where filters were not populating when zoomed in and out.
