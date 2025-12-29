@@ -1,4 +1,17 @@
 # Release Log
+## December 23, 2025
+### Bug Fixes & Improvements
+* Addressed a typo in the total budgetary resources contract documentation.
+* Resolved issues with caching for downloads that were not functioning as expected.
+* Implemented a new delta table schema for transaction downloads
+* Added the ability to initiate a job on EMR via API.
+* Corrected the preview text on a Featured Content article to align with the requirements.
+* Advanced Search Improvements:
+  * Added a link to the Keyword Search page at the bottom of the side panel on Advanced Search.
+  * Updated the placeholder and filter header text on Advanced Search for improved clarity.
+  * Adjustment made on Advanced Search to prevent the info icon on the Time Period filter section from overlapping when showing new awards only.
+  * Integrated Google Analytics events to track clicks on Advanced Seach features.
+
 ## December 2, 2025
 ### Bug Fixes & Improvements
 * Fixed a bug that causes a user to click browser back button multiple times after viewing glossary term.
