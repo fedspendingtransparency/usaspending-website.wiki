@@ -68,6 +68,22 @@
 * Addressed upsert 2022 NAICS to database.
 * API Improvements:
   * Created new API Assistance listing endpoint, [/api/v2/references/assistance_listing/{CODE}?filter=](https://github.com/fedspendingtransparency/usaspending-website/wiki/Home/api.usaspending.gov/api/v2/references/assistance_listing/), to retrieve a list of all Assistance Listing stored by USAspending.
+## September 30, 2025
+### Bug Fixes & Improvements
+* Resolved an issue where filters (NAICS, TAS, and PSC) would unexpectedly show a loading state after a search.
+* Fixed a bug that prevented table data from displaying correctly for “Results by Category” in certain cases.
+* Addressed an issue where the “About the Data” panel opened without a URL in the query string and removal of the hash upon closing.
+* Updated the About page and Federal Spending Guide to include guidelines on citing USAspending.gov.
+* Updated references to FSRS in the “About the Data” and COVID Profile pages to accurately reflect SAM.gov.
+* Modified the State Profile to change the “Awards Over Time” chart to “Transactions Over Time.”
+* Fixed a bug that caused the “Results by Category: Assistance Listing” display to overlap with the category name.
+* Addressed an issue where the “Show New Awards Only” option was not disabled for subawards.
+* Resolved an issue where “Show New Awards Only” on Advanced Search was not being disabled for Subawards.
+* Resolved an issue that prevented filtering subawards by NAICS.
+* Fixed issues related to adding new USSGLs to Files B and C.
+* Improved response handling for cases where a download is initiated during Databricks upgrades.
+* Updated the database to include full descriptions for NAICS codes
+* Added a new year_retired field to the NAICS table and updated API endpoints, [/api/v2/search/spending_by_category/naics](https://api.usaspending.gov/api/v2/search/spending_by_category/naics/), [/api/v2/autocomplete/naics](https://api.usaspending.gov/api/v2/autocomplete/naics/), and [/api/v2/references/naics](https://api.usaspending.gov/api/v2/references/naics/)
 
 ## September 10, 2025
 ### Bug Fixes & Improvements
