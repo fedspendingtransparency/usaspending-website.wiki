@@ -1,4 +1,21 @@
 # Release Log
+## January 15, 2026
+### Bug Fixes & Improvements
+* Removed “Share Your Story” section from homepage footer. 
+* Resolved issue with sorting on Recipient UEI.
+* Resolved an issue that caused numerical values in Advanced Search to be inconsistent when sorting.
+* Resolved an issue that caused the in-page navigation to not highlight selected item on the Featured Content page. 
+* Added Your Data, Your Story testimonial to Training Video page.
+* Created management command for ad-hoc EMR queries.
+* Updated filter_tree endpoint counts to accurately reflect child counts on filters.
+* Corrected a typo in total_budgetary_resources contract documentation. 
+* Added new featured content articles to Featured Content page.
+* Advanced Search Improvements:
+  * Implemented nested checkbox tree component to the TAS filter.
+  * Implemented Recipient autocomplete filter and updates to Assistance Listing.
+  * Added About the Data filter descriptions link.
+  * Updated filter_tree endpoint counts to accurately reflect child counts on filters.
+
 ## December 23, 2025
 ### Bug Fixes & Improvements
 * Addressed a typo in the total budgetary resources contract documentation.
