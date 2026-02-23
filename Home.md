@@ -1,4 +1,16 @@
 # Release Log
+## February 4, 2026
+### Bug Fixes & Improvements
+* Resolved an issue in Spending by Category table where Program Activity was not retrievable after clicking “Show next five”. 
+* Added Featured Content articles. 
+* Adapted the article page template for infographics in Featured Content. 
+* Reviewed and addressed remaining 508 compliance issues from scans. 
+* Implemented updates to usaspending-api to use ruff in support of the GitHub Actions workflow. 
+* Advanced Search Improvements:
+  * Replaced the “Filter By” dropdown with a toggle. 
+  * Addressed removal of dead code. 
+  * Added “No results” messages for Recipient and Assistance Listing filters. 
+
 ## January 15, 2026
 ### Bug Fixes & Improvements
 * Removed “Share Your Story” section from homepage footer. 
