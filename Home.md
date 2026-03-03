@@ -1,4 +1,17 @@
 # Release Log
+## February 24, 2026
+### Bug Fixes & Improvements
+* Fixed an issue causing missing data on Agency Profile Page under Status of Funds graph. 
+* Resolved Award amounts charts not showing for awards with non-Federal funding. 
+* Corrected 508 compliance issues related to links on Loan Award Profile and missing accessible names on IDV Award Profile. 
+* Addressed update to Assistance Type sent to API. 
+* Refreshed Featured Content page with updated articles. 
+* Updated Stay in Touch banner with new title, link, description, and added USAspending ideas link. 
+* Addressed an issue with sorting on Obligations and Outlays on Advanced Search. 
+* Updated API to support new Assistance Type codes.
+* Advanced Search Improvements:
+  * Updated mega menu to include links for Award Search, Subaward Search, and Keyword Search. 
+
 ## February 4, 2026
 ### Bug Fixes & Improvements
 * Resolved an issue in Spending by Category table where Program Activity was not retrievable after clicking “Show next five”. 
