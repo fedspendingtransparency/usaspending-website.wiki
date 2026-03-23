@@ -1,4 +1,17 @@
 # Release Log
+## March 18, 2026
+### Bug Fixes & Improvements
+* Fixed an issue where the View Outlays toggle on the State Profile page did not function as expected for FY 2026. 
+* Adopted Featured Content articles across the site. 
+* Updated the homepage Featured Content card rotation for improved visibility and engagement. 
+* Updated download and share button components to meet 508 compliance requirements. 
+* Updated the Recipient filter to properly include and recognize special characters, such as “&”. 
+* Addressed inconsistencies where Custom Account Downloads did not match expected results. 
+* Updated the GTAS loader and associated table to incorporate new columns delivered from the Broker. 
+* Updated Custom Account Downloads to include the program_activity_reporting_key field. 
+* Advanced Search Improvements:
+  * Updated the empty states for Recipients and Assistance Listing filters to include a link for submitting user feedback. 
+
 ## February 24, 2026
 ### Bug Fixes & Improvements
 * Fixed an issue causing missing data on Agency Profile Page under Status of Funds graph. 
