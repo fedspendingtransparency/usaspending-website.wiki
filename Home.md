@@ -1,4 +1,19 @@
 # Release Log
+## April 7, 2026
+### Bug Fixes & Improvements
+* Fixed an issue on the Data Sources page where selected items were not being highlighted in the inpage navigation. 
+* Updated the Featured Content section with new articles. 
+* Improved 508 compliance by updating the loading message and enhancing the color contrast for the Featured Content header, and additional body copy styling updates. 
+* Removed the “Looking for the Keyword Search Page?” box from Advanced Search. 
+* Resolved 508 compliance issues affecting tooltips on table tabs. 
+* Updated the Active Filters display in the Advanced Search results view for improved clarity and usability. 
+* Addressed issue on Custom account download where zip names weren’t showing agency. 
+* Updated the Glossary panel with content updates. 
+* Addressed implementation of download factory creation for transactions. 
+* Advanced Search Improvements:
+  * Updated the Active Filters display in the Advanced Search results view for improved clarity and usability. 
+  * Updated UI module for downloads. 
+
 ## March 18, 2026
 ### Bug Fixes & Improvements
 * Fixed an issue where the View Outlays toggle on the State Profile page did not function as expected for FY 2026. 
