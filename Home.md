@@ -1,4 +1,21 @@
 # Release Log
+## April 28, 2026
+### Bug Fixes & Improvements
+* Improved in-page navigation on profile pages so the selected section is clearly highlighted.
+* Fixed an issue with a broken FAQ link from the Keyword Search page.
+* Improved layout and alignment in the Advanced Search sidebar for a more consistent experience.
+* Fixed an issue where Active Filters updated unexpectedly when using nested checkbox filters.
+* Corrected tooltip values in the Spending over Time chart on Federal Account Profile pages when filters are applied.
+* Improved the Data Sources page for better clarity and readability.
+* Updated header styles across the site for improved consistency and accessibility.
+* Enhanced the layout of download center pages for a more streamlined experience.
+* Added breadcrumbs to profile pages to make navigation back to landing pages easier.
+* Refreshed the Featured Content page with updated articles.
+* Fixed issues with missing/inconsistent active filter tags for Recipient & Award Description filters.
+* API Improvements:
+  * Introduced a new /api/v2/download/search endpoint to support downloading Awards, Transactions, and Subawards together.
+  * Added a new process to generate core monthly downloads more efficiently.
+
 ## April 7, 2026
 ### Bug Fixes & Improvements
 * Fixed an issue on the Data Sources page where selected items were not being highlighted in the inpage navigation. 
