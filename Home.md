@@ -1,4 +1,33 @@
 # Release Log
+## May 20, 2026
+### Bug Fixes & Improvements
+* Implemented Recipient and Assistance Listing autocomplete search test functionality. 
+* Added Recipient and Assistance Listing filter chips. 
+* Updated Featured Content section with new articles and refreshed homepage cards. 
+* Updated Training Videos page, including the addition of the YDYS Customer Testimonial Video – Jean-Claude. 
+* Updated banner on the Training Videos landing page. 
+* Updated banner styling on the Featured Content landing page. 
+* Restyled several Custom Award Download filters. 
+* Restyled the Custom Award Download Agency filter. 
+* Added delta table creation functionality to support scalable and optimized Spark data processing workflows. 
+* Added threading to part files for performance improvements. 
+* Improved API request handling on the homepage and Spending Explorer to reduce duplicate calls and improve responsiveness.
+* Fixed issue where the Fed Spending Guide URL generated a blank page.
+* Updated broken links in the About page (“FAQs” and “Community Page”).
+* Fixed an issue on mobile where in‑page navigation was hidden on State and Recipient Profiles after scrolling.
+* Fixed Glossary Panel issue preventing “More Resource” links from opening on certain glossary terms (tablets and desktops).
+* Updated Keyword Search: results table now displays dashes for missing data.
+* Corrected pagination on the Advanced Search page when viewing awards for a recipient on the Recipient Profile page.
+* Addressed issues preventing the glossary and About the Data sections from opening properly on mobile and tablet.
+* Fixed sorting for Award Type on Assistance Awards and added sorting support for Loans in Advanced Search.
+* Fixed an issue where an API user could request a download using invalid JSON.
+* Updated Featured Content and homepage cards with refreshed articles.
+* Improved display and performance reliability across several UI components.
+* Advanced Search Improvements:
+  * Updated integration and UI alignment for the download modal.
+  * Improved side panel alignment.
+  * Improved results handling through optimized award data fetching and state management
+
 ## April 28, 2026
 ### Bug Fixes & Improvements
 * Improved in-page navigation on profile pages so the selected section is clearly highlighted.
