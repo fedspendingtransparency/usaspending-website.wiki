@@ -1,4 +1,55 @@
 # Release Log
+## July 22, 2026
+### Bug Fixes & Improvements
+* Improved Download Center behavior so pressing Enter on a radio button no longer triggers the download pop‑up
+* Re‑enabled the React compiler to support ongoing development work
+* Updated featured content display
+* Improved performance for Award Data Archive by refactoring data retrieval
+* Reorganized State Profiles data fetching code for clarity and maintainability
+* Added visual enhancements to the Award Data Archive section
+* Added remaining new banner components
+* Fixed an issue where the spending_by_award endpoint did not correctly return a 422 error
+* Added a check for empty request bodies before caching
+* Removed stack trace output from the download status endpoint
+* Added deletion vector support to Delta Tables
+* Updated local development environment for EMR upgrade compatibility
+* Upgraded Django framework to version 5.2
+* Advanced Search Improvements:
+  * Resolved an Advanced Search error that occurred when selecting both "New Awards Only" and "Subawards"
+  * Built the new Advanced Search landing page sections: “Learn How…” and “More Resources”
+  * Corrected date‑range handling when “New Awards Only” is not selected
+  * Updated initial Advanced Search API calls to use TanStack Query
+  * Updated Advanced Search download logic for scenarios with more than 500k prime awards or transactions
+
+## June 30, 2026
+### Bug Fixes & Improvements
+* Fixed blank page shown when navigating between State Profile and it’s landing page.
+* Fixed blanked page when clicking a Congressional District on the COVID-19 spending map.
+* Fixed an issue where COVID-19 filter selections persisted when switching between B and A download files.
+* Fixed flashing/visual glitch when opening inline glossary links in featured content articles.
+* Resolved duplicated rows appearing in download files.
+* Included object class filters in query results.
+* Optimized the DuckDB based downloads process
+* Implemented delta monthly downloads using Spark to support refactored monthly download workflows.
+* Added new Assistance Type codes to API contracts.
+* Pinned Python version in pyproject.toml for reproducible builds.
+* Download Center Improvements:
+  * Added visible focus indicators to Download Center filter radio buttons.
+  * Restyled Custom Award and Account pages in the Download center.
+  * Added a download summary card to the Award Data Archive.
+
+## June 9, 2026
+### Bug Fixes & Improvements
+* Fixed a bug that caused the Word of the Day to incorrectly appear in the Find Resources section.
+* Corrected an issue where the "spending_level" value in the search download response was incorrect.
+* Fixed sorting behavior for Award Type on Assistance Awards and added sorting support for Loans.
+* Updated Featured Content, including refreshed articles and updated homepage cards.
+* Restyled filters for Custom Award Downloads, including Time Period, Location, and Date Range.
+* Restyled the Fiscal Years and Budget Function filters for Custom Account Downloads.
+* Adopted TanStack Query for the Advanced Search – Results by Award section to improve performance and data handling.
+* Added React Router pre-fetching for mega menu items to improve navigation responsiveness.
+* Updated the Data Dictionary to reflect upcoming schema changes.
+
 ## May 20, 2026
 ### Bug Fixes & Improvements
 * Implemented Recipient and Assistance Listing autocomplete search test functionality. 
