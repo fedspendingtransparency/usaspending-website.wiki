@@ -1,4 +1,21 @@
 # Release Log
+## August 11, 2026
+### Bug Fixes & Improvements
+* Fixed an issue where the Trailing 12 Months dropdown on the Recipient Profile was missing a scroll bar.
+* Resolved mobile layout issues, including banner resizing and misaligned elements on the Download Center.
+* Fixed banner resizing and layout issues in the Download Center. 
+* Updated Custom Account Data Download so the default/current fiscal year now appears correctly. 
+* Updated Custom Award Download filters to use the grid system and addressed several design inconsistencies. 
+* Added code “-1” to the Other Financial Assistance Award type to support reporting accuracy.
+* Refreshed Sprint 224 Featured Content with updated articles.
+* Improved the internal data fetching code for State Profiles to enhance stability and performance.
+* Redesigned the Award Data Archive table for better readability.
+* Addressed various internal updates to the local development environment in preparation for the EMR upgrade.
+* Resolved a bug on mobile that prevented users from selecting filters below TAS on Advanced Search.
+* Fixed an issue where download column order appeared incorrectly.
+* Advanced Search Improvements:
+  * Updated the Advanced Search landing page for both mobile and desktop, improving layout and navigation.
+
 ## July 22, 2026
 ### Bug Fixes & Improvements
 * Improved Download Center behavior so pressing Enter on a radio button no longer triggers the download pop‑up
