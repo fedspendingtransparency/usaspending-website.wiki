@@ -1,4 +1,24 @@
 # Release Log
+## September 1, 2026
+### Bug Fixes & Improvements
+* Added browser‑friendly download behavior for file downloads.
+* Fixed an issue where combo box dropdowns did not populate in Firefox.
+* Corrected mobile display so Featured Content articles show fully.
+* Fixed the OMB Circular A‑11 link so it no longer returns a 404 error.
+* Corrected filter tag alignment and removed duplicate close icons on the Federal Account Profile.
+* Updated the Spending Explorer About link to open the About the Data page.
+* Updated Featured Content for Sprint 225.
+* Updated Custom Account Download filters to align with the grid layout.
+* Updated the Pre‑Award Details label to “Funding Opportunity Goal Description.”
+* Added a new endpoint to provide a complete list of countries. 
+* Added a new endpoint to provide a complete list of states.
+* Advanced Search Improvements
+  * Restored the “# selected” indicator for the Award Amount filter on Advanced Search.
+  * Added a carousel to the mobile version of the Advanced Search landing page.
+  * Implemented single‑click search buttons on the Advanced Search landing page.
+  * Removed unused code related to the Advanced Search download modal.
+  * Adopted TanStack Query for faster, more reliable loading in the Spending by Category section of Advanced Search.
+
 ## August 11, 2026
 ### Bug Fixes & Improvements
 * Fixed an issue where the Trailing 12 Months dropdown on the Recipient Profile was missing a scroll bar.
