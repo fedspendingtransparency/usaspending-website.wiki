@@ -1,4 +1,17 @@
 # Release Log
+## September 22, 2026
+* Fixed a broken link on the Agency Profile page so you can access OMB Circular A-11 Appendix C guidance without encountering an error. This makes it easier to find additional information about federal agencies and budgeting.
+* Improved how obligated amounts are sorted in Spending Explorer so dollar values appear in the correct order. 
+* Improved how USAspending loads and updates data to provide a smoother browsing experience alleviating loading delays and unexpected errors.
+* Improved the loading indicator in Advanced Search, making it easier to see when a search is being processed.
+* Publish of new featured content article, “Tracking Emergency Government Spending,” to help you better understand and explore information about federal emergency spending.
+* Improved how state and country information is retrieved and displayed across USAspending. This helps provide more consistent information when exploring spending by location and when using maps, filters, and search tools.
+* Updated Bulk Download to make required fields easier to identify and removed potentially confusing default sections, helping you select the information you need and avoid errors when preparing a download.
+* Updated the systems that support USAspending to improve stability and reliability.
+* Advanced Search Improvements:
+  * Updated Advanced Search so the filter panel stays visible as you scroll through search results making it easier to adjust your filters without losing your place.
+
+### Bug Fixes & Improvements
 ## September 1, 2026
 ### Bug Fixes & Improvements
 * Added browser‑friendly download behavior for file downloads.
