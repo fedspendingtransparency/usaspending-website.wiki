@@ -1,5 +1,24 @@
 # Release Log
+## October22, 2026
+### Bug Fixes & Improvements
+* Corrected an issue that redirected users to the State Profiles page instead of the U.S. Virgin Islands Profile.
+* Updated header spacing to better align with page content for a more consistent browsing experience.
+* Updated page navigation functionality to provide a more consistent experience when moving between sections of a page.
+* Updated underlying navigation functionality to support a more consistent experience when jumping between sections of a page and to support continued site performance and reliability.
+* Updated action type labels on Award Profile pages to make award information easier to understand
+* Updated the homepage banner to improve how featured information is presented to visitors.
+* Added additional sitewide data source discloses in About the Data section, providing users with access to additional reference materials.
+* Updated the underlying data processing to help keep agency information accurate and consistent across USAspending.
+* Corrected an issue where new award data was grouped by calendar year instead of federal fiscal year, ensuring spending trends reflect the appropriate reporting periods.
+* Updated internal development tools to support ongoing site maintenance and improvements.
+* Fixed an issue where downloaded file names did not reflect the selected award type, making it easier for users to identify and organize their downloads.
+* Advanced Search Improvements:
+  * Adjusted heading sizes in Advanced Search to improve readability and maintain a consistent page layout.
+  * Updated the Award Type filters in Advanced Search to reflect the latest data classifications.
+  * Updated how spending data is retrieved and managed in the Advanced Search Results Over Time view to support a more reliable search experience.
+
 ## September 22, 2026
+### Bug Fixes & Improvements
 * Fixed a broken link on the Agency Profile page so you can access OMB Circular A-11 Appendix C guidance without encountering an error. This makes it easier to find additional information about federal agencies and budgeting.
 * Improved how obligated amounts are sorted in Spending Explorer so dollar values appear in the correct order. 
 * Improved how USAspending loads and updates data to provide a smoother browsing experience alleviating loading delays and unexpected errors.
@@ -11,7 +30,7 @@
 * Advanced Search Improvements:
   * Updated Advanced Search so the filter panel stays visible as you scroll through search results making it easier to adjust your filters without losing your place.
 
-### Bug Fixes & Improvements
+
 ## September 1, 2026
 ### Bug Fixes & Improvements
 * Added browser‑friendly download behavior for file downloads.
