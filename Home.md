@@ -1,4 +1,19 @@
 # Release Log
+## November 3, 2026
+### Bug Fixes & Improvements
+* Platform Maintenance and Performance
+  * Updated how data is retrieved across Award Search and Profile pages to support more consistent performance and reliability.
+  * Improved how the site processes large search requests and handles related errors to provide a more reliable search experience.
+* Content and Navigation
+  * Added navigation buttons to the interactive homepage banner, making it easier to explore featured spending topics.
+  * Updated Featured Content to provide additional information and resources about federal spending.
+  * Updated the appearance of external links in Featured Content Articles to make them easier to identify and distinguish from buttons.
+* Fixed an issue that caused the Award Data Archive page to stop working when users changed their filter selections.
+* Fixed an issue that caused an error when viewing Product or Service Code (PSC) data in the Advanced Search Results by Geography table.
+* Fixed an issue where a previously selected state remained in Custom Award Downloads after users removed the corresponding filter.
+* Fixed an issue that caused an error when users reselected fiscal year 2026 on State Profile pages.
+* Fixed an issue where selecting "Reset Filters" in Advanced Search did not clear the Place of Performance and Recipient Location fields.
+
 ## October22, 2026
 ### Bug Fixes & Improvements
 * Corrected an issue that redirected users to the State Profiles page instead of the U.S. Virgin Islands Profile.
