@@ -1,4 +1,33 @@
 # Release Log
+## December 24, 2026
+### Bug Fixes & Improvements
+* Content and Resources
+  * Refreshed Featured Content with new educational articles and resources, including topics such as how federal spending works, grants versus contracts, search tips and best practices, and understanding key government data systems.
+  * Enhanced the Award Profile description tooltip to provide additional context about award descriptions, where the information originates, and how award modifications may affect the details displayed.
+* Bug Fixes:
+  * Fixed an issue where the OMB Circular A-11 link could direct users to a page-not-found error, ensuring the resource is now accessible.
+  * Resolved an issue in Advanced Search where Congressional District map data within the Results by Geography section was not displayed after refreshing the page.
+  * Updated Advanced Search input field styling on tablet devices to improve usability and provide a more consistent experience across screen sizes.
+  * Fixed an issue on Profile pages where the in-page navigation menu did not always highlight the selected section, making navigation more intuitive and easier to follow.
+
+## November 24, 2026
+### Bug Fixes & Improvements
+* Content and Communication
+  * Updated email sharing links within Featured Content articles to include a direct link to the selected article, making it easier to share and access information.
+  * Refreshed Featured Content with new articles and resources to provide users with the latest federal spending information.
+* Search Performance and Reliability
+  * Updated several Advanced Search components, including filter submission, location autocomplete, Product and Service Code (PSC) filters, and award search data retrieval, to improve performance, responsiveness, and reliability.
+  * Enhanced how search requests are processed behind the scenes to support a more consistent and efficient search experience.
+* Bug Fixes:
+  * Fixed an issue on Recipient Profile pages where the Share by Email option did not include a direct link to the selected recipient.
+  * Fixed a header alignment issue that could affect page appearance on larger monitors.
+  * Fixed an issue in Download Center where resetting Custom Account Data filters did not clear the selected Fiscal Year.
+  * Fixed an issue that prevented the "Results by Category" links from working correctly on the Search Award Data homepage cards for NAICS and PSC data.
+  * Fixed an issue that caused a 404 error when viewing the Congressional Districts table in the Advanced Search Results by Geography section.
+  * Fixed an issue in Download Center where the Custom Account Data download button could become available before all required fields were completed.
+  * Fixed an issue that prevented Custom Account Data downloads from processing correctly when only a single COVID Disaster Emergency Fund Code (DEFC) was selected.
+  * Fixed an issue where transaction details did not load properly for records containing transaction IDs with decimal values.
+
 ## November 3, 2026
 ### Bug Fixes & Improvements
 * Platform Maintenance and Performance
